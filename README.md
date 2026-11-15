@@ -39,6 +39,8 @@ graph LR
     D6 --> E
     E --> F["11 Projects<br/>Hands-on"]
     F --> G["12 Code Templates<br/>Production-ready"]
+    G --> H["13 Agent Systems<br/>Agentic AI"]
+    H --> I["14 Daily Learning<br/>Study Logs"]
 ```
 
 ---
@@ -47,30 +49,31 @@ graph LR
 
 ### Foundations
 
-| # | Section | Description | Status |
-|---|---|---|---|
-| 01 | [Fundamentals](./01-fundamentals/) | Computer Science foundations: OOP, SOLID, Data Structures, Networking, OS, Git, Security. | In Progress |
-| 02 | [Concepts](./02-concepts/) | Architecture patterns: Caching, Messaging, Resilience, Event-driven, Scalability. | Planned |
-| 03 | [Technologies](./03-technologies/) | Deep dives: Spring Boot, Redis, Kafka, PostgreSQL, Docker, AWS, etc. | Planned |
+| # | Section[Fundamentals](01-fundamentals-overview.md)|
+| 01 | [Fundamentals](./01-fundamentals/01-fundamentals-overview.md) | Computer Science foundations: OOP, SOLID, Data Structures, Networking, OS, Git, Security. | In Progress |
+| 02 | [Concepts](./02-concepts/02-concepts-overview.md) | Architecture patterns: Caching, Messaging, Resilience, Event-driven, Scalability. | In Progress |
+| 03 | [Technologies](./03-technologies/03-technologies-overview.md) | Deep dives: Spring Boot, Redis, Kafka, PostgreSQL, Docker, AWS, etc. | In Progress |
 
 ### Learning Paths
 
 | # | Section | Description | Status |
 |---|---|---|---|
-| 04 | [Frontend Engineering](./04-frontend-engineering/) | ReactJS, Next.js, TypeScript, State Management, Styling. | Planned |
-| 05 | [Backend Engineering](./05-backend-engineering/) | API Design, Architecture, Testing, Production Readiness. | Planned |
-| 06 | [Data Engineering](./06-data-engineering/) | ETL/ELT, Data Pipelines, Spark, Airflow, Data Governance. | Planned |
-| 07 | [DevOps Engineering](./07-devops-engineering/) | CI/CD, Kubernetes, Terraform, Monitoring, Site Reliability Engineering. | Planned |
-| 08 | [Cloud Engineering](./08-cloud-engineering/) | AWS Deep Dive, Serverless architecture, Multi-region strategies, Cost Optimization. | Planned |
-| 09 | [AI Engineering](./09-ai-engineering/) | Machine Learning, Deep Learning, LLM, RAG, MLOps. | Planned |
+| 04 | [Frontend Engineering](./04-frontend-engineering/04-frontend-engineering-overview.md) | ReactJS, Next.js, TypeScript, State Management, Styling. | In Progress |
+| 05 | [Backend Engineering](./05-backend-engineering/05-backend-engineering-overview.md) | API Design, Architecture, Testing, Production Readiness. | In Progress |
+| 06 | [Data Engineering](./06-data-engineering/06-data-engineering-overview.md) | ETL/ELT, Data Pipelines, Spark, Airflow, Data Governance. | In Progress |
+| 07 | [DevOps Engineering](./07-devops-engineering/07-devops-engineering-overview.md) | CI/CD, Kubernetes, Terraform, Monitoring, Site Reliability Engineering. | In Progress |
+| 08 | [Cloud Engineering](./08-cloud-engineering/08-cloud-engineering-overview.md) | AWS Deep Dive, Serverless architecture, Multi-region strategies, Cost Optimization. | In Progress |
+| 09 | [AI Engineering](./09-ai-engineering/09-ai-engineering-overview.md) | Machine Learning, Deep Learning, LLM, RAG, MLOps. | Planned |
 
-### Practical Application
+### Practical Application & Agent Systems
 
 | # | Section | Description | Status |
 |---|---|---|---|
-| 10 | [System Design](./10-system-design/) | Case studies: Chat systems, Payment gateways, E-commerce platforms. | Planned |
-| 11 | [Projects](./11-projects/) | Hands-on integration projects combining multiple technologies. | Planned |
-| 12 | [Code Templates](./12-code-templates/) | Production-ready boilerplate code accompanied by usage guides. | Planned |
+| 10 | [System Design](./10-system-design/10-system-design-overview.md) | Case studies: Chat systems, Payment gateways, E-commerce platforms. | In Progress |
+| 11 | [Projects](./11-projects/11-projects-overview.md) | Hands-on integration projects combining multiple technologies. | In Progress |
+| 12 | [Code Templates](./12-code-templates/12-code-templates-overview.md) | Production-ready boilerplate code accompanied by usage guides. | In Progress |
+| 13 | [Autonomous Agent Systems](./13-autonomous-agent-systems/13-autonomous-agent-systems-overview.md) | Agentic AI architectures, MCP Protocol, Evals, OpenRouter, and Multi-Agent workflows. | Active |
+| 14 | [Daily Learning](./14-daily-learning/14-daily-learning-overview.md) | Daily study logs, practice notes, and personal learning progress. | Active |
 
 ---
 

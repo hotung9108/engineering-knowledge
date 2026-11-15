@@ -1,0 +1,50 @@
+{
+  "name": "engineering-knowledge-agent",
+  "description": "Agent supporting the construction of an Engineering Knowledge Base - covering technology best practices from foundational theory to advanced practical applications.",
+  "version": "2.0.0",
+  "rules": [
+    "rules/content-standards.md",
+    "rules/project-structure.md",
+    "rules/code-quality.md",
+    "rules/obsidian-engineering-standard.md"
+  ],
+  "skills": [
+    "skills/create-knowledge-document/SKILL.md",
+    "skills/create-code-template/SKILL.md",
+    "skills/create-section-overview/SKILL.md",
+    "skills/goal-tools/SKILL.md",
+    "skills/thang-niem-tin/SKILL.md",
+    "skills/verification/SKILL.md",
+    "skills/guardrail-cung/SKILL.md",
+    "skills/chia-viec-va-pr-nho/SKILL.md",
+    "skills/viet-skill-va-eval/SKILL.md",
+    "skills/pair-programming/SKILL.md",
+    "skills/harvest-daily-learning/SKILL.md"
+  ],
+  "workflows": [
+    "workflows/add-new-content.md",
+    "workflows/create-code-template.md",
+    "workflows/create-section-overview.md",
+    "workflows/review-update-content.md"
+  ],
+  "context": {
+    "language": "Formal English with Vietnamese translations in details toggles",
+    "primary_stack": ["Java 17+", "Spring Boot 3.x", "React 18+", "TypeScript 5.x", "Python 3.11+"],
+    "content_template": "ELI5 + 6-layer (Summary -> ELI5 -> What -> Why -> Compare -> Use Cases -> Deep Practice -> Code Templates)",
+    "learning_paths": [
+      "01-fundamentals (CS foundations)",
+      "02-concepts (Architecture patterns)",
+      "03-technologies (Deep dive technologies)",
+      "04-frontend-engineering",
+      "05-backend-engineering",
+      "06-data-engineering",
+      "07-devops-engineering",
+      "08-cloud-engineering",
+      "09-ai-engineering",
+      "10-system-design",
+      "11-projects (Hands-on)",
+      "12-code-templates (Runnable boilerplate)",
+      "13-autonomous-agent-systems (Agentic design)"
+    ]
+  }
+}

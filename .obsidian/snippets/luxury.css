@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Obsidian Luxury Engineering Theme Snippet
+   Aesthetic: Minimalist, Editorial, High-End Typography, Champagne & Slate Accents
+   ========================================================================== */
+
+:root {
+  --luxury-gold: #c5a059;
+  --luxury-gold-hover: #d8b26e;
+  --luxury-gold-dim: rgba(197, 160, 89, 0.12);
+  --luxury-gold-border: rgba(197, 160, 89, 0.35);
+  --luxury-slate: #8e9aa8;
+  --luxury-border-hairline: rgba(255, 255, 255, 0.08);
+}
+
+.theme-light {
+  --luxury-gold: #9d7835;
+  --luxury-gold-hover: #b0883e;
+  --luxury-gold-dim: rgba(157, 120, 53, 0.08);
+  --luxury-gold-border: rgba(157, 120, 53, 0.3);
+  --luxury-slate: #5a6573;
+  --luxury-border-hairline: rgba(0, 0, 0, 0.08);
+}
+
+/* --- Clean Typography & Headings --- */
+.markdown-rendered h1,
+.cm-header-1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--luxury-border-hairline);
+}
+
+.markdown-rendered h2,
+.cm-header-2 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-top: 1.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.markdown-rendered h3,
+.cm-header-3 {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* --- Hairline Horizontal Rule --- */
+.markdown-rendered hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--luxury-gold-border), transparent);
+  margin: 2.5rem 0;
+}
+
+/* --- Editorial Bilingual Details/Summary Accordion --- */
+.markdown-rendered details {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.4rem;
+  background: var(--luxury-gold-dim);
+  border-left: 2px solid var(--luxury-gold);
+  border-radius: 0 8px 8px 0;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.markdown-rendered details[open] {
+  background: rgba(197, 160, 89, 0.07);
+  padding-bottom: 1.2rem;
+}
+
+.markdown-rendered details summary {
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--luxury-gold);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.2s ease;
+}
+
+.markdown-rendered details summary:hover {
+  color: var(--luxury-gold-hover);
+}
+
+.markdown-rendered details summary::-webkit-details-marker {
+  display: none;
+}
+
+.markdown-rendered details summary::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid var(--luxury-gold);
+  border-bottom: 1.5px solid var(--luxury-gold);
+  transform: rotate(-45deg);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-right: 0.2rem;
+}
+
+.markdown-rendered details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.markdown-rendered details summary b,
+.markdown-rendered details summary strong {
+  font-weight: 600;
+}
+
+/* --- Sleek Obsidian Callouts (No heavy garish backgrounds) --- */
+.callout {
+  border-radius: 6px;
+  border-left-width: 3px;
+  padding: 1rem 1.25rem;
+  margin: 1.4rem 0;
+}
+
+.callout-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* --- Refined Minimalist Tables --- */
+.markdown-rendered table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  border: 1px solid var(--luxury-border-hairline);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.markdown-rendered th {
+  background: var(--luxury-gold-dim);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--luxury-gold-border);
+}
+
+.markdown-rendered td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--luxury-border-hairline);
+  font-size: 0.92rem;
+}
+
+.markdown-rendered tr:last-child td {
+  border-bottom: none;
+}
