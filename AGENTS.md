@@ -104,3 +104,5 @@ Agents operating in this workspace have access to the following skills in `.agen
 - `chia-viec-va-pr-nho`: Scope parallel tasks, git worktrees, and atomic diffs.
 - `viet-skill-va-eval`: Convert repeated failure modes into reusable skills and evals.
 - `pair-programming`: Pair-programming habits that preserve human understanding.
+- `harvest-daily-learning`: Automated daily capture of cross-workspace Antigravity sessions into the daily learning vault.
+- `brainstorm-va-ket-noi-tri-thuc`: Interactive brainstorming, atomic knowledge deconstruction, multi-module distribution, and dense bidirectional graph weaving.
