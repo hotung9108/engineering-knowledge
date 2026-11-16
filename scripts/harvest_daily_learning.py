@@ -198,12 +198,9 @@ def harvest_day(target_date, brain_dir, output_vault_dir):
     doc.append("> [!NOTE]")
     doc.append(f"> **Automated Synthesis from Antigravity Brain**: Analyzed **{len(sessions_found)} verified engineering sessions** executed strictly between `00:00:00` and `23:59:59` on `{target_date}` across all machine workspaces.\n")
     
-    doc.append("<details>")
-    doc.append("<summary>Vietnamese Translation — Executive Summary</summary>")
-    doc.append("<br>\n")
-    doc.append(f"Hôm nay hệ sinh thái Antigravity đã đồng hành cùng kỹ sư trên **{len(by_workspace)} dự án trọng điểm**.")
-    doc.append("Mọi thay đổi kiến trúc, lệnh kiểm thử, và tài liệu thiết kế đều được đối soát và chuẩn hóa tự động vào kho tri thức.\n")
-    doc.append("</details>\n")
+    doc.append("> [!NOTE]- Vietnamese Translation — Executive Summary")
+    doc.append(f"> Hôm nay hệ sinh thái Antigravity đã đồng hành cùng kỹ sư trên **{len(by_workspace)} dự án trọng điểm**.")
+    doc.append("> Mọi thay đổi kiến trúc, lệnh kiểm thử, và tài liệu thiết kế đều được đối soát và chuẩn hóa tự động vào kho tri thức.\n")
     doc.append("---\n")
     
     doc.append("## I. Workspaces Breakdown & Technical Interactions\n")

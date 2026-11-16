@@ -21,7 +21,7 @@ module: "14-daily-learning"
 
 ```mermaid
 graph LR
-    D["📅 Daily Note<br/>(Mục tiêu & Thực hành)"] --> F["01 Fundamentals<br/>(Nền tảng CS)"]
+    D["Daily Note<br/>(Mục tiêu & Thực hành)"] --> F["01 Fundamentals<br/>(Nền tảng CS)"]
     D --> C["02 Concepts<br/>(Kiến trúc hệ thống)"]
     D --> T["03 Technologies<br/>(Công nghệ thực chiến)"]
     D --> A["13 Agent Systems<br/>(Hệ thống AI Agent)"]
