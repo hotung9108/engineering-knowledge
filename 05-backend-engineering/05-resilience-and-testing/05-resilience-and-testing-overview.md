@@ -1,3 +1,16 @@
+---
+title: "05 — Resilience & Testing"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 05-resilience-and-testing/05-resilience-and-testing-overview
+aliases:
+  - 05-resilience-and-testing-overview
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # 05 — Resilience & Testing
 
 > Advanced practices for ensuring production readiness, system observability, and preventing regression in distributed architectures.
@@ -8,8 +21,8 @@
 
 | # | File | Description |
 |---|---|---|
-| 1 | [Consumer-Driven Contract Testing](./consumer-driven-contract-testing.md) | Preventing breaking API changes across microservices using Spring Cloud Contract / Pact. |
-| 2 | [JVM Tuning & Observability](./jvm-tuning-and-observability.md) | Graceful shutdown in Kubernetes, OpenTelemetry distributed tracing, and JVM tuning for containerized environments. |
+| 1 | [[consumer-driven-contract-testing|Consumer-Driven Contract Testing]] | Preventing breaking API changes across microservices using Spring Cloud Contract / Pact. |
+| 2 | [[jvm-tuning-and-observability|JVM Tuning & Observability]] | Graceful shutdown in Kubernetes, OpenTelemetry distributed tracing, and JVM tuning for containerized environments. |
 
 ---
 

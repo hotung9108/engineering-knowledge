@@ -1,23 +1,33 @@
-# 📅 {{date}} — Nhật Ký Học Tập Kỹ Thuật
+---
+title: "{{date}} — Nhật Ký Học Tập Kỹ Thuật"
+date: 2026-11-16
+tags:
+  - module/14-daily-learning
+  - templates/daily-template
+aliases:
+  - daily-template
+difficulty: Intermediate
+status: Evergreen
+module: "14-daily-learning"
+---
 
-<details>
-<summary>🇻🇳 <b>Thông tin chung (Metadata)</b></summary>
+# {{date}} — Nhật Ký Học Tập Kỹ Thuật
 
-- **Ngày ghi chép**: {{date}} ({{time}})
-- **Trạng thái**: #status/in-progress
-- **Tags**: #daily-learning #engineering
-</details>
+> [!NOTE]- Vietnamese Translation — Metadata
+> - **Ngày ghi chép**: {{date}} ({{time}})
+> - **Trạng thái**: #status/in-progress
+> - **Tags**: #daily-learning #engineering
 
 ---
 
-## 🎯 1. Mục Tiêu Hôm Nay (Daily Objectives)
+## 1. Mục Tiêu Hôm Nay (Daily Objectives)
 - [ ] Hoàn thành tìm hiểu chủ đề: `[[Tên chủ đề]]`
 - [ ] Thực hành viết code / test template: `[[Đường dẫn template]]`
 - [ ] Review kiến thức cũ & ghi chú đúc kết
 
 ---
 
-## 💡 2. Kiến Thức Tiếp Thu (Key Takeaways)
+## 2. Kiến Thức Tiếp Thu (Key Takeaways)
 
 ### Chủ đề chính: 
 > *Ghi lại các ý tưởng cốt lõi, cơ chế hoạt động, hoặc sơ đồ tư duy vừa học.*
@@ -33,7 +43,7 @@
 
 ---
 
-## 💻 3. Thực Hành & Code Snippets (Hands-on Practice)
+## 3. Thực Hành & Code Snippets (Hands-on Practice)
 
 ```bash
 # Lệnh thực thi / test
@@ -45,7 +55,7 @@
 
 ---
 
-## ⚠️ 4. Vấn Đề Gặp Phải & Cách Xử Lý (Troubleshooting)
+## 4. Vấn Đề Gặp Phải & Cách Xử Lý (Troubleshooting)
 
 | Vấn đề / Lỗi (Issue) | Nguyên nhân (Root Cause) | Giải pháp (Solution) |
 |---|---|---|
@@ -53,7 +63,7 @@
 
 ---
 
-## 📝 5. Đánh Giá Cuối Ngày (Daily Reflection)
+## 5. Đánh Giá Cuối Ngày (Daily Reflection)
 - **Điểm làm tốt**: 
 - **Điểm cần cải thiện**: 
 - **Câu hỏi mở cho ngày mai**: 

@@ -1,12 +1,20 @@
+---
+title: "AWS Well-Architected Framework"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 03-cloud-architecture/well-architected-framework
+aliases:
+  - well-architected-framework
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # AWS Well-Architected Framework
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Bộ 6 nguyên tắc vàng của AWS giúp bạn xây dựng hệ thống đám mây an toàn, hiệu suất cao, kiên cường và tiết kiệm. Đây không phải là code, đây là tư duy thiết kế (Mindset) bắt buộc phải có đối với mọi Kỹ sư Đám mây.
-
-</details>
 
 > **Summary**: The 6 Golden Pillars of AWS that help you build secure, high-performing, resilient, and efficient infrastructure. This is not about code; this is the mandatory architectural mindset for every Cloud Engineer.
 
@@ -14,19 +22,14 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Giả sử bạn xây một tòa lâu đài (Hệ thống Cloud):
-1. **Vận hành xuất sắc**: Bạn có lính gác đi tuần mỗi giờ và hệ thống báo cháy tự động không? (Có giám sát và tự động hóa không?)
-2. **Bảo mật**: Cửa thành có khóa chắc chắn không? Lính gác có kiểm tra giấy tờ mọi người ra vào không?
-3. **Độ tin cậy**: Nếu một góc tường bị sập do động đất, tòa lâu đài có đứng vững không, hay sụp đổ toàn bộ?
-4. **Hiệu suất**: Khi có 10,000 khách đến dự tiệc, lâu đài có đủ bếp và nhà vệ sinh để phục vụ nhanh chóng không?
-5. **Tối ưu chi phí**: Bạn có đang thắp sáng 100 căn phòng trống không ai ở không? (Lãng phí tiền điện).
-6. **Bền vững**: Lâu đài của bạn có xả rác ra sông và phá hủy môi trường xung quanh không?
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Giả sử bạn xây một tòa lâu đài (Hệ thống Cloud):
+> 1. **Vận hành xuất sắc**: Bạn có lính gác đi tuần mỗi giờ và hệ thống báo cháy tự động không? (Có giám sát và tự động hóa không?)
+> 2. **Bảo mật**: Cửa thành có khóa chắc chắn không? Lính gác có kiểm tra giấy tờ mọi người ra vào không?
+> 3. **Độ tin cậy**: Nếu một góc tường bị sập do động đất, tòa lâu đài có đứng vững không, hay sụp đổ toàn bộ?
+> 4. **Hiệu suất**: Khi có 10,000 khách đến dự tiệc, lâu đài có đủ bếp và nhà vệ sinh để phục vụ nhanh chóng không?
+> 5. **Tối ưu chi phí**: Bạn có đang thắp sáng 100 căn phòng trống không ai ở không? (Lãng phí tiền điện).
+> 6. **Bền vững**: Lâu đài của bạn có xả rác ra sông và phá hủy môi trường xung quanh không?
 
 Assume you are building a medieval Castle (Your Cloud Infrastructure):
 1. **Operational Excellence**: Do you have guards patrolling every hour and automatic fire alarms? (Do you monitor logs and automate deployments?)
@@ -40,21 +43,16 @@ Assume you are building a medieval Castle (Your Cloud Infrastructure):
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**AWS Well-Architected Framework** là một tập hợp các phương pháp hay nhất (Best Practices) được AWS đúc kết từ việc phục vụ hàng triệu khách hàng. Nó giúp các Kiến trúc sư phần mềm (Cloud Architects) đánh giá hệ thống của họ và thiết kế ra những kiến trúc có khả năng mở rộng tốt.
-
-Nó bao gồm **6 Trụ cột (6 Pillars)**:
-1. Operational Excellence (Vận hành xuất sắc)
-2. Security (Bảo mật)
-3. Reliability (Độ tin cậy)
-4. Performance Efficiency (Hiệu suất)
-5. Cost Optimization (Tối ưu chi phí)
-6. Sustainability (Bền vững)
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **AWS Well-Architected Framework** là một tập hợp các phương pháp hay nhất (Best Practices) được AWS đúc kết từ việc phục vụ hàng triệu khách hàng. Nó giúp các Kiến trúc sư phần mềm (Cloud Architects) đánh giá hệ thống của họ và thiết kế ra những kiến trúc có khả năng mở rộng tốt.
+>
+> Nó bao gồm **6 Trụ cột (6 Pillars)**:
+> 1. Operational Excellence (Vận hành xuất sắc)
+> 2. Security (Bảo mật)
+> 3. Reliability (Độ tin cậy)
+> 4. Performance Efficiency (Hiệu suất)
+> 5. Cost Optimization (Tối ưu chi phí)
+> 6. Sustainability (Bền vững)
 
 The **AWS Well-Architected Framework** is a set of best practices distilled by AWS from reviewing millions of customer architectures. It provides a consistent approach for Cloud Architects to evaluate architectures and implement scalable designs.
 
@@ -70,16 +68,11 @@ It is composed of **6 Pillars**:
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Đám mây mang lại sức mạnh to lớn, nhưng "Quyền lực lớn đi kèm trách nhiệm lớn". 
-Một Junior Developer có thể viết code rất giỏi, lên AWS bấm nút tạo máy chủ rất nhanh. Nhưng nếu họ tạo máy chủ mở port công khai 22 (Lỗi Bảo mật), mua ổ cứng quá to không dùng hết (Lỗi Chi phí), và chỉ đặt máy chủ ở 1 tòa nhà duy nhất (Lỗi Độ tin cậy), thì dự án đó sẽ trở thành thảm họa khi ra mắt thực tế.
-
-Framework này tồn tại để làm một "Bảng kiểm tra sức khỏe" (Checklist). Trước khi hệ thống Go-Live, Giám đốc Công nghệ (CTO) sẽ dùng Framework này để rà soát toàn bộ kiến trúc, đảm bảo không có lỗ hổng chết người nào.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đám mây mang lại sức mạnh to lớn, nhưng "Quyền lực lớn đi kèm trách nhiệm lớn". 
+> Một Junior Developer có thể viết code rất giỏi, lên AWS bấm nút tạo máy chủ rất nhanh. Nhưng nếu họ tạo máy chủ mở port công khai 22 (Lỗi Bảo mật), mua ổ cứng quá to không dùng hết (Lỗi Chi phí), và chỉ đặt máy chủ ở 1 tòa nhà duy nhất (Lỗi Độ tin cậy), thì dự án đó sẽ trở thành thảm họa khi ra mắt thực tế.
+>
+> Framework này tồn tại để làm một "Bảng kiểm tra sức khỏe" (Checklist). Trước khi hệ thống Go-Live, Giám đốc Công nghệ (CTO) sẽ dùng Framework này để rà soát toàn bộ kiến trúc, đảm bảo không có lỗ hổng chết người nào.
 
 The Cloud provides immense power, but "With great power comes great responsibility".
 A Junior Developer might write excellent code and provision an EC2 instance in 5 minutes. But if they leave SSH Port 22 open to the world (Security Failure), provision a massively oversized hard drive they don't need (Cost Failure), and deploy the server in only a single Availability Zone (Reliability Failure), the project will be a catastrophic disaster in Production.
@@ -90,13 +83,8 @@ This Framework exists as a structural Checklist. Before a system goes live, Clou
 
 ## Layer 3 & 4: Deep Dive into the 6 Pillars
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy đi sâu vào từng trụ cột và cách áp dụng chúng vào thực tế.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy đi sâu vào từng trụ cột và cách áp dụng chúng vào thực tế.
 
 Let's break down exactly what each pillar means and how to apply them.
 
@@ -160,20 +148,15 @@ Let's break down exactly what each pillar means and how to apply them.
 
 ## Layer 5: Deep Practice (The Well-Architected Tool)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**AWS Well-Architected Tool**
-AWS cung cấp một công cụ miễn phí ngay trong giao diện điều khiển. Nó là một bài kiểm tra gồm khoảng 50 câu hỏi trắc nghiệm siêu khó.
-Ví dụ câu hỏi Trụ cột Bảo mật: "Làm thế nào bạn quản lý thông tin xác thực cho máy chủ (Database Passwords)?"
-- A) Tôi ghi trực tiếp mật khẩu vào code (Hardcode). (Hệ thống đánh dấu: LỖI NGHIÊM TRỌNG HRI - High Risk Issue).
-- B) Tôi lưu mật khẩu trong file `.env` trên EC2.
-- C) Tôi dùng dịch vụ AWS Secrets Manager. (Vượt qua bài kiểm tra).
-
-Kỹ sư Cloud cấp cao sẽ phải trả lời 50 câu hỏi này, lấy báo cáo các lỗi HRI, và lên kế hoạch sửa chữa chúng.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **AWS Well-Architected Tool**
+> AWS cung cấp một công cụ miễn phí ngay trong giao diện điều khiển. Nó là một bài kiểm tra gồm khoảng 50 câu hỏi trắc nghiệm siêu khó.
+> Ví dụ câu hỏi Trụ cột Bảo mật: "Làm thế nào bạn quản lý thông tin xác thực cho máy chủ (Database Passwords)?"
+> - A) Tôi ghi trực tiếp mật khẩu vào code (Hardcode). (Hệ thống đánh dấu: LỖI NGHIÊM TRỌNG HRI - High Risk Issue).
+> - B) Tôi lưu mật khẩu trong file `.env` trên EC2.
+> - C) Tôi dùng dịch vụ AWS Secrets Manager. (Vượt qua bài kiểm tra).
+>
+> Kỹ sư Cloud cấp cao sẽ phải trả lời 50 câu hỏi này, lấy báo cáo các lỗi HRI, và lên kế hoạch sửa chữa chúng.
 
 ### The AWS Well-Architected Tool (Console Service)
 AWS provides a free tool inside the AWS Management Console to run this audit. It is a grueling, 50-question architectural exam about your specific workload.
@@ -190,13 +173,8 @@ Senior Cloud Architects use this tool to generate a PDF report of High Risk Issu
 
 ## Layer 6: Code Templates & Integration (Security Pillar Example)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là ví dụ áp dụng Trụ cột Bảo mật (Security Pillar): Không bao giờ lưu mật khẩu trong code. Hãy dùng AWS Secrets Manager và code Terraform để tự động sinh mật khẩu ngẫu nhiên cho Database.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là ví dụ áp dụng Trụ cột Bảo mật (Security Pillar): Không bao giờ lưu mật khẩu trong code. Hãy dùng AWS Secrets Manager và code Terraform để tự động sinh mật khẩu ngẫu nhiên cho Database.
 
 ### Applying the Security Pillar (Infrastructure as Code)
 
@@ -240,6 +218,6 @@ resource "aws_db_instance" "prod_db" {
 
 ## Related Topics
 
-- [High Availability & Disaster Recovery](./ha-and-disaster-recovery.md) — Deep dive into the *Reliability* Pillar.
-- [Cost Optimization Strategies](./cost-optimization.md) — Deep dive into the *Cost Optimization* Pillar.
-- [AWS IAM](../02-aws-deep-dive/aws-iam.md) — The fundamental foundation of the *Security* Pillar.
+- [[ha-and-disaster-recovery|High Availability & Disaster Recovery]] — Deep dive into the *Reliability* Pillar.
+- [[cost-optimization|Cost Optimization Strategies]] — Deep dive into the *Cost Optimization* Pillar.
+- [[aws-iam]] — The fundamental foundation of the *Security* Pillar.

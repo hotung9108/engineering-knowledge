@@ -1,12 +1,20 @@
+---
+title: "AWS ElastiCache"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 02-aws-deep-dive/aws-elasticache
+aliases:
+  - aws-elasticache
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # AWS ElastiCache
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Bí quyết để ứng dụng chạy nhanh như chớp. Tìm hiểu về Caching (bộ nhớ đệm) trong bộ nhớ (In-Memory), cách giảm tải cho Database chính bằng ElastiCache for Redis và Memcached, và chiến lược lưu cache hiệu quả.
-
-</details>
 
 > **Summary**: The secret to lightning-fast applications. Learn about In-Memory caching, how to offload heavy read traffic from your primary Database using ElastiCache for Redis and Memcached, and effective caching strategies.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Bạn là một thủ thư (Web Server).
-- **Không có Cache (Truy cập Database)**: Khách hỏi bạn: "Năm 1945 xảy ra chuyện gì?". Bạn phải chạy bộ xuống tầng hầm (Database), tìm cuốn sách Lịch sử, giở từng trang tìm câu trả lời, rồi chạy lên trả lời khách (Mất 5 phút). 100 khách liên tục hỏi cùng một câu, bạn phải chạy lên chạy xuống 100 lần. Bạn kiệt sức (Database sập).
-- **Có Cache (ElastiCache)**: Bạn mua một cuốn sổ tay nhỏ để ngay trên bàn làm việc (ElastiCache). Lần đầu tiên khách hỏi câu đó, bạn vẫn phải chạy xuống hầm. Nhưng khi lên, bạn chép ngay câu trả lời vào sổ tay. 99 khách sau hỏi lại, bạn chỉ cần liếc nhìn cuốn sổ tay và trả lời trong 1 giây! Khách vui, bạn khỏe. 
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Bạn là một thủ thư (Web Server).
+> - **Không có Cache (Truy cập Database)**: Khách hỏi bạn: "Năm 1945 xảy ra chuyện gì?". Bạn phải chạy bộ xuống tầng hầm (Database), tìm cuốn sách Lịch sử, giở từng trang tìm câu trả lời, rồi chạy lên trả lời khách (Mất 5 phút). 100 khách liên tục hỏi cùng một câu, bạn phải chạy lên chạy xuống 100 lần. Bạn kiệt sức (Database sập).
+> - **Có Cache (ElastiCache)**: Bạn mua một cuốn sổ tay nhỏ để ngay trên bàn làm việc (ElastiCache). Lần đầu tiên khách hỏi câu đó, bạn vẫn phải chạy xuống hầm. Nhưng khi lên, bạn chép ngay câu trả lời vào sổ tay. 99 khách sau hỏi lại, bạn chỉ cần liếc nhìn cuốn sổ tay và trả lời trong 1 giây! Khách vui, bạn khỏe.
 
 You are a Librarian (The Web Server).
 - **Without Cache (Querying the Database)**: A customer asks: "What happened in 1945?". You have to walk down into the deep basement (the RDS Database), find the heavy History encyclopedia, flip through the pages, and walk back up to give the answer (Takes 5 minutes). If 100 people ask the exact same question, you run up and down the stairs 100 times. You collapse from exhaustion (The Database crashes).
@@ -32,18 +35,13 @@ You are a Librarian (The Web Server).
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Amazon ElastiCache** là một dịch vụ lưu trữ dữ liệu trong bộ nhớ (In-Memory Data Store) hoàn toàn được quản lý, tương thích với mã nguồn mở Redis và Memcached.
-Vì nó lưu dữ liệu trên RAM thay vì Ổ cứng (SSD/HDD), tốc độ phản hồi của nó tính bằng micro-giây (phần triệu của giây), nhanh hơn Database truyền thống hàng ngàn lần.
-
-**Các Engine hỗ trợ:**
-- **Redis**: Rất mạnh mẽ. Hỗ trợ cấu trúc dữ liệu phức tạp (Lists, Sets, Hashes), hỗ trợ lưu trữ vĩnh viễn (Persistence) để không mất dữ liệu khi sập nguồn, và sao chép Multi-AZ.
-- **Memcached**: Rất đơn giản. Chỉ lưu Key-Value đơn thuần, chạy đa luồng (Multi-threaded). Mất điện là mất hết dữ liệu. (Đa số mọi người hiện nay chọn Redis).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Amazon ElastiCache** là một dịch vụ lưu trữ dữ liệu trong bộ nhớ (In-Memory Data Store) hoàn toàn được quản lý, tương thích với mã nguồn mở Redis và Memcached.
+> Vì nó lưu dữ liệu trên RAM thay vì Ổ cứng (SSD/HDD), tốc độ phản hồi của nó tính bằng micro-giây (phần triệu của giây), nhanh hơn Database truyền thống hàng ngàn lần.
+>
+> **Các Engine hỗ trợ:**
+> - **Redis**: Rất mạnh mẽ. Hỗ trợ cấu trúc dữ liệu phức tạp (Lists, Sets, Hashes), hỗ trợ lưu trữ vĩnh viễn (Persistence) để không mất dữ liệu khi sập nguồn, và sao chép Multi-AZ.
+> - **Memcached**: Rất đơn giản. Chỉ lưu Key-Value đơn thuần, chạy đa luồng (Multi-threaded). Mất điện là mất hết dữ liệu. (Đa số mọi người hiện nay chọn Redis).
 
 **Amazon ElastiCache** is a fully managed, in-memory data store and caching service that is compatible with open-source Redis and Memcached.
 Because it stores data in RAM rather than on Disk (SSD/HDD), its response times are measured in microseconds (millionths of a second), making it thousands of times faster than traditional disk-based databases.
@@ -56,15 +54,10 @@ Because it stores data in RAM rather than on Disk (SSD/HDD), its response times 
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hầu hết các ứng dụng Web có tỷ lệ Đọc/Ghi là 10:1 (Khách vào xem hàng 10 lần mới có 1 lần đặt mua).
-Database truyền thống (RDS) đọc dữ liệu từ ổ cứng. Dù bạn có tăng kích thước (Scale Up) máy chủ Database lên lớn nhất, khi gặp đợt Flash Sale với hàng triệu lượt truy cập cùng xem 1 trang sản phẩm, Database vẫn sẽ sập vì quá tải.
-Thay vì mua cái Database giá $1,000/tháng để gánh tải Đọc, bạn chỉ cần mua cái Database nhỏ $50/tháng và đặt phía trước nó một con ElastiCache giá $30/tháng. Cache sẽ đỡ 90% đạn (traffic) cho Database. Hệ thống vừa chạy nhanh hơn, vừa rẻ hơn rất nhiều!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hầu hết các ứng dụng Web có tỷ lệ Đọc/Ghi là 10:1 (Khách vào xem hàng 10 lần mới có 1 lần đặt mua).
+> Database truyền thống (RDS) đọc dữ liệu từ ổ cứng. Dù bạn có tăng kích thước (Scale Up) máy chủ Database lên lớn nhất, khi gặp đợt Flash Sale với hàng triệu lượt truy cập cùng xem 1 trang sản phẩm, Database vẫn sẽ sập vì quá tải.
+> Thay vì mua cái Database giá $1,000/tháng để gánh tải Đọc, bạn chỉ cần mua cái Database nhỏ $50/tháng và đặt phía trước nó một con ElastiCache giá $30/tháng. Cache sẽ đỡ 90% đạn (traffic) cho Database. Hệ thống vừa chạy nhanh hơn, vừa rẻ hơn rất nhiều!
 
 The vast majority of Web applications have a Read-to-Write ratio of 10:1 (Users browse 10 product pages for every 1 purchase they make).
 Traditional Databases (RDS) retrieve data from block storage (Disk). Even if you Scale Up your Database to the largest EC2 instance type, during a massive Flash Sale where millions of users repeatedly view the exact same "Top 10 Deals" page, the Database will inevitably crash due to I/O exhaustion.
@@ -75,25 +68,20 @@ Instead of provisioning a massive $1,000/month RDS Database just to survive read
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Không có Cache:**
-1. User yêu cầu xem Top 10 bài hát.
-2. Web Server gọi Database.
-3. Database chạy lệnh SQL phức tạp `SELECT ... ORDER BY ... LIMIT 10`, mất 200ms.
-4. Trả kết quả cho User.
-*(Nếu 100k user gọi cùng lúc, DB tính toán lại câu lệnh SQL đó 100k lần, mất 200ms x 100k -> Sập).*
-
-**Có Cache (Mô hình Lazy Loading):**
-1. User yêu cầu xem Top 10 bài hát.
-2. Web Server hỏi ElastiCache trước.
-3. Nếu Cache có dữ liệu (Cache Hit), trả về ngay lập tức trong **1ms**.
-4. Nếu Cache KHÔNG CÓ (Cache Miss), Web Server mới gọi Database (200ms), lấy kết quả, **GHI** vào Cache, rồi trả cho User.
-*(100k user gọi cùng lúc, chỉ có user đầu tiên phải đợi 200ms, 99,999 user sau nhận kết quả trong 1ms. DB chỉ tính toán đúng 1 lần!).*
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Không có Cache:**
+> 1. User yêu cầu xem Top 10 bài hát.
+> 2. Web Server gọi Database.
+> 3. Database chạy lệnh SQL phức tạp `SELECT ... ORDER BY ... LIMIT 10`, mất 200ms.
+> 4. Trả kết quả cho User.
+> *(Nếu 100k user gọi cùng lúc, DB tính toán lại câu lệnh SQL đó 100k lần, mất 200ms x 100k -> Sập).*
+>
+> **Có Cache (Mô hình Lazy Loading):**
+> 1. User yêu cầu xem Top 10 bài hát.
+> 2. Web Server hỏi ElastiCache trước.
+> 3. Nếu Cache có dữ liệu (Cache Hit), trả về ngay lập tức trong **1ms**.
+> 4. Nếu Cache KHÔNG CÓ (Cache Miss), Web Server mới gọi Database (200ms), lấy kết quả, **GHI** vào Cache, rồi trả cho User.
+> *(100k user gọi cùng lúc, chỉ có user đầu tiên phải đợi 200ms, 99,999 user sau nhận kết quả trong 1ms. DB chỉ tính toán đúng 1 lần!).*
 
 ### Without Cache (Raw Database Queries)
 1. User requests the "Top 10 Songs".
@@ -113,18 +101,13 @@ Instead of provisioning a massive $1,000/month RDS Database just to survive read
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Database Caching**: Lưu trữ tạm thời các câu Query nặng, các bảng xếp hạng (Leaderboards), danh sách sản phẩm phổ biến.
-2. **Session Store (Lưu phiên đăng nhập)**: Khi dùng nhiều Web Server (Load Balancer), nếu User đăng nhập ở Server 1, sau đó bị đẩy sang Server 2, Server 2 sẽ không biết User này. Ta dùng ElastiCache làm nơi lưu trạng thái chung ở giữa. Cả 2 Server đều đọc chung 1 Cache.
-3. **Giới hạn tốc độ (Rate Limiting)**: Chống Spam/DDoS. Lưu số lần một IP gọi API vào Redis (vì Redis hỗ trợ tăng biến số tự động cực nhanh - `INCR`). Nếu IP gọi quá 100 lần/phút, block IP đó.
-
-**Không nên làm (Anti-patterns):**
-- **Dùng Cache làm Database chính (Source of Truth)**: ElastiCache được thiết kế để lưu dữ liệu "bốc hơi" (tạm thời). RAM rất đắt. Đừng bao giờ lưu dữ liệu duy nhất chưa từng backup (ví dụ: giỏ hàng chưa thanh toán của khách) VĨNH VIỄN trên Cache. Nếu máy chủ Redis khởi động lại, bạn sẽ mất trắng dữ liệu. Luôn có RDS/DynamoDB đằng sau làm hậu phương vững chắc.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Database Caching**: Lưu trữ tạm thời các câu Query nặng, các bảng xếp hạng (Leaderboards), danh sách sản phẩm phổ biến.
+> 2. **Session Store (Lưu phiên đăng nhập)**: Khi dùng nhiều Web Server (Load Balancer), nếu User đăng nhập ở Server 1, sau đó bị đẩy sang Server 2, Server 2 sẽ không biết User này. Ta dùng ElastiCache làm nơi lưu trạng thái chung ở giữa. Cả 2 Server đều đọc chung 1 Cache.
+> 3. **Giới hạn tốc độ (Rate Limiting)**: Chống Spam/DDoS. Lưu số lần một IP gọi API vào Redis (vì Redis hỗ trợ tăng biến số tự động cực nhanh - `INCR`). Nếu IP gọi quá 100 lần/phút, block IP đó.
+>
+> **Không nên làm (Anti-patterns):**
+> - **Dùng Cache làm Database chính (Source of Truth)**: ElastiCache được thiết kế để lưu dữ liệu "bốc hơi" (tạm thời). RAM rất đắt. Đừng bao giờ lưu dữ liệu duy nhất chưa từng backup (ví dụ: giỏ hàng chưa thanh toán của khách) VĨNH VIỄN trên Cache. Nếu máy chủ Redis khởi động lại, bạn sẽ mất trắng dữ liệu. Luôn có RDS/DynamoDB đằng sau làm hậu phương vững chắc.
 
 1. **Database Query Caching**: Offloading heavy, frequently requested, and slowly changing data (e.g., Homepage product catalog, Global Leaderboards).
 2. **Session State Management**: In a distributed Auto Scaling group, if a user logs in on Web Server A, and the Load Balancer routes their next request to Web Server B, Web Server B doesn't know they are logged in (Stateless). ElastiCache acts as a centralized Session Store that all Web Servers securely read from.
@@ -137,22 +120,17 @@ Instead of provisioning a massive $1,000/month RDS Database just to survive read
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Vấn đề "Dữ liệu cũ" (Cache Invalidation / Stale Data)**
-Đây là bài toán khó nhất trong Khoa học máy tính!
-Giả sử bạn sửa giá iPhone từ $1000 xuống $900 trong Database. Nhưng trên ElastiCache vẫn đang lưu bản copy cũ là $1000. Khách hàng xem web sẽ thấy giá sai!
-*Giải pháp*: 
-- **Time-To-Live (TTL)**: Gắn thẻ thời hạn cho mọi dữ liệu trong Cache. Ví dụ: `TTL = 60s`. Cứ sau 1 phút, Cache sẽ tự xóa dữ liệu cũ, ép Web Server phải xuống Database lấy dữ liệu mới.
-- **Write-Through**: Mỗi khi Backend code cập nhật giá mới vào RDS, bắt buộc phải viết code cập nhật luôn giá mới đó vào ElastiCache. (Rất an toàn nhưng code phức tạp).
-
-**2. Vấn đề "Bão Cache" (Cache Stampede)**
-Nếu một dữ liệu cực hot (Ví dụ: Trận chung kết World Cup) vừa bị hết hạn TTL và biến mất khỏi Cache. Đúng lúc đó, 10,000 khách truy cập. 10,000 Web Server cùng thấy Cache rỗng (Cache Miss), và cùng lúc ập xuống Database đòi chạy câu SQL nặng. Database nổ tung ngay lập tức!
-*Giải pháp*: Dùng cơ chế "Khóa" (Lock/Mutex) trong Redis. Ai xuống trước lấy Khóa, 9,999 người kia phải đứng đợi (sleep) cho đến khi người đầu tiên mang dữ liệu lên bỏ vào Cache lại.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Vấn đề "Dữ liệu cũ" (Cache Invalidation / Stale Data)**
+> Đây là bài toán khó nhất trong Khoa học máy tính!
+> Giả sử bạn sửa giá iPhone từ $1000 xuống $900 trong Database. Nhưng trên ElastiCache vẫn đang lưu bản copy cũ là $1000. Khách hàng xem web sẽ thấy giá sai!
+> *Giải pháp*: 
+> - **Time-To-Live (TTL)**: Gắn thẻ thời hạn cho mọi dữ liệu trong Cache. Ví dụ: `TTL = 60s`. Cứ sau 1 phút, Cache sẽ tự xóa dữ liệu cũ, ép Web Server phải xuống Database lấy dữ liệu mới.
+> - **Write-Through**: Mỗi khi Backend code cập nhật giá mới vào RDS, bắt buộc phải viết code cập nhật luôn giá mới đó vào ElastiCache. (Rất an toàn nhưng code phức tạp).
+>
+> **2. Vấn đề "Bão Cache" (Cache Stampede)**
+> Nếu một dữ liệu cực hot (Ví dụ: Trận chung kết World Cup) vừa bị hết hạn TTL và biến mất khỏi Cache. Đúng lúc đó, 10,000 khách truy cập. 10,000 Web Server cùng thấy Cache rỗng (Cache Miss), và cùng lúc ập xuống Database đòi chạy câu SQL nặng. Database nổ tung ngay lập tức!
+> *Giải pháp*: Dùng cơ chế "Khóa" (Lock/Mutex) trong Redis. Ai xuống trước lấy Khóa, 9,999 người kia phải đứng đợi (sleep) cho đến khi người đầu tiên mang dữ liệu lên bỏ vào Cache lại.
 
 ### 1. The "Stale Data" Problem (Cache Invalidation)
 *"There are only two hard things in Computer Science: cache invalidation and naming things." - Phil Karlton*
@@ -169,13 +147,8 @@ Imagine the TTL for the "Live World Cup Score" expires. At that exact millisecon
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là một hàm Python (dùng thư viện `redis`) mô tả chính xác mô hình **Lazy Loading (Cache-Aside)** phổ biến nhất.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là một hàm Python (dùng thư viện `redis`) mô tả chính xác mô hình **Lazy Loading (Cache-Aside)** phổ biến nhất.
 
 ### The Cache-Aside (Lazy Loading) Pattern in Python
 
@@ -215,6 +188,6 @@ def get_product_details(product_id):
 
 ## Related Topics
 
-- [AWS RDS](./aws-rds-and-aurora.md) — The persistent database that ElastiCache protects.
-- [AWS EC2 / Auto Scaling](./aws-ec2.md) — The web servers that execute the Cache-Aside logic.
-- [System Design: Caching](../../10-system-design/03-caching.md) — Broader architectural concepts beyond just AWS.
+- [[aws-rds-and-aurora|AWS RDS]] — The persistent database that ElastiCache protects.
+- [[aws-ec2|AWS EC2 / Auto Scaling]] — The web servers that execute the Cache-Aside logic.
+- [[03-caching|System Design: Caching]] — Broader architectural concepts beyond just AWS.

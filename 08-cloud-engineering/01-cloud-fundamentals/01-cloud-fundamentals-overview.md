@@ -1,3 +1,16 @@
+---
+title: "01 Cloud Fundamentals"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 01-cloud-fundamentals/01-cloud-fundamentals-overview
+aliases:
+  - 01-cloud-fundamentals-overview
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # 01 Cloud Fundamentals
 
 > The foundational concepts of Cloud Computing, focusing on deployment models, shared responsibility, and the transition from on-premise to the cloud.
@@ -14,4 +27,4 @@ Before diving into specific AWS or GCP services, it is critical to understand wh
 
 ## Deep Dives
 
-- [Cloud Computing Models](./cloud-computing-models.md) — A deep dive into IaaS, PaaS, SaaS, and the Shared Responsibility Model that governs cloud security.
+- [[cloud-computing-models]] — A deep dive into IaaS, PaaS, SaaS, and the Shared Responsibility Model that governs cloud security.

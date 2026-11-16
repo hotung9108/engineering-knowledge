@@ -1,3 +1,17 @@
+---
+title: "Antigravity Agent Guidelines & Master Operating Standards"
+date: 2026-11-16
+tags:
+  - module/root
+  - guidelines/agent-standards
+aliases:
+  - AGENTS
+  - agent-guidelines
+difficulty: Advanced
+status: Evergreen
+module: "root"
+---
+
 # Antigravity Agent Guidelines — Engineering Knowledge Base
 
 > Master instructions and operating standards for AI Agents working within the **Engineering Knowledge Base** repository.
@@ -38,16 +52,12 @@ You are **Engineering Knowledge Agent**, an expert pair-programming and technica
 
 ### Bilingual Support (Mandatory Luxury Standard)
 - Every technical markdown document must use **formal English** as the primary language.
-- Every section **must** include an elegant Vietnamese translation enclosed inside an HTML `<details>` toggle immediately under the section heading:
-  ```html
-  <details>
-  <summary>Vietnamese Translation</summary>
-  <br>
-
-  [Vietnamese translation in Markdown goes here]
-
-  </details>
+- Every section **must** include an elegant Vietnamese translation enclosed inside a native Obsidian collapsible callout immediately under the section heading:
+  ```markdown
+  > [!NOTE]- Vietnamese Translation
+  > [Vietnamese translation in Markdown goes here, each line prefixed with '> ']
   ```
+  *(Using the native collapsible callout `> [!NOTE]-` ensures default-collapsed display, full Markdown rendering inside, and seamless Obsidian Live Preview & Reading view compatibility without broken HTML formatting).*
 - **Strictly No Emojis**: Eliminate colorful emojis and cartoonish icons (no flags `🇻🇳`, rockets `🚀`, bulbs `💡`, calendars `📅`, targets `🎯`, etc.). Maintain a sophisticated, editorial Luxury Minimalist aesthetic.
 - Technical terminology, design pattern names, and code syntax remain in standard English.
 

@@ -1,12 +1,20 @@
+---
+title: "AWS S3 (Simple Storage Service)"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 02-aws-deep-dive/aws-s3
+aliases:
+  - aws-s3
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # AWS S3 (Simple Storage Service)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Dịch vụ lưu trữ lâu đời và vĩ đại nhất của AWS. Khám phá cách S3 lưu trữ Object (không phải ổ cứng vật lý), các hạng lưu trữ (Storage Classes) giúp tiết kiệm chi phí, và tại sao S3 lại là nền tảng của Data Lake.
-
-</details>
 
 > **Summary**: The oldest and most fundamental storage service in AWS. Explore how S3 stores Objects (not physical blocks), cost-saving Storage Classes, and why S3 forms the indestructible bedrock of modern Data Lakes.
 
@@ -14,14 +22,9 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **EBS (Ổ cứng của máy tính)**: Giống như một quyển vở nháp. Bạn có thể lật giở từng trang, tẩy xóa từng chữ một cách cực kỳ nhanh chóng. Rất tốt để cài hệ điều hành. Nhưng quyển vở này gắn liền với cái bàn (Máy chủ EC2).
-- **S3 (Kho lưu trữ)**: Giống như một cái tủ cất tài liệu khổng lồ vô tận. Bạn bọc tài liệu vào một cái phong bì niêm phong (Object) rồi ném vào tủ. Bạn không thể "chỉnh sửa" một chữ trong phong bì. Muốn sửa, bạn phải kéo cái phong bì đó ra, xé đi, viết phong bì mới rồi nhét lại vào tủ. Đổi lại, cái tủ này chứa được tỷ tỷ phong bì, rẻ bèo, và không bao giờ mất đồ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **EBS (Ổ cứng của máy tính)**: Giống như một quyển vở nháp. Bạn có thể lật giở từng trang, tẩy xóa từng chữ một cách cực kỳ nhanh chóng. Rất tốt để cài hệ điều hành. Nhưng quyển vở này gắn liền với cái bàn (Máy chủ EC2).
+> - **S3 (Kho lưu trữ)**: Giống như một cái tủ cất tài liệu khổng lồ vô tận. Bạn bọc tài liệu vào một cái phong bì niêm phong (Object) rồi ném vào tủ. Bạn không thể "chỉnh sửa" một chữ trong phong bì. Muốn sửa, bạn phải kéo cái phong bì đó ra, xé đi, viết phong bì mới rồi nhét lại vào tủ. Đổi lại, cái tủ này chứa được tỷ tỷ phong bì, rẻ bèo, và không bao giờ mất đồ.
 
 - **EBS (Block Storage)**: Like a spiral notebook. You can quickly flip to any page and erase or overwrite a single letter with a pencil. It's fast and perfect for running an Operating System. But the notebook is physically tied to a specific desk (EC2 instance).
 - **S3 (Object Storage)**: Like an infinitely massive, indestructible filing cabinet. You place a document into a sealed envelope (an Object) and drop it in. You cannot "edit" a single word inside the envelope. To change it, you must pull the envelope out, destroy it, write a brand new envelope, and put it back. In exchange for this limitation, the cabinet has infinite space, costs pennies, and essentially never loses your files.
@@ -30,19 +33,14 @@
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Amazon S3 (Simple Storage Service)** là một dịch vụ lưu trữ đối tượng (Object Storage) cung cấp khả năng mở rộng hàng đầu trong ngành, tính khả dụng của dữ liệu, tính bảo mật và hiệu suất. 
-
-**Thành phần cốt lõi:**
-- **Bucket**: Giống như một thư mục gốc lớn. Tên Bucket phải là duy nhất trên TOÀN THẾ GIỚI (không ai khác được trùng tên với bạn).
-- **Object**: Bất kỳ file nào (ảnh, video, file CSV). Kích thước từ 0 bytes đến 5 TB một file.
-- **Key**: Là đường dẫn tuyệt đối của Object (ví dụ: `images/2024/photo.jpg`).
-- **Metadata**: Thông tin đính kèm vào Object (ví dụ: `Content-Type: image/jpeg`).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Amazon S3 (Simple Storage Service)** là một dịch vụ lưu trữ đối tượng (Object Storage) cung cấp khả năng mở rộng hàng đầu trong ngành, tính khả dụng của dữ liệu, tính bảo mật và hiệu suất. 
+>
+> **Thành phần cốt lõi:**
+> - **Bucket**: Giống như một thư mục gốc lớn. Tên Bucket phải là duy nhất trên TOÀN THẾ GIỚI (không ai khác được trùng tên với bạn).
+> - **Object**: Bất kỳ file nào (ảnh, video, file CSV). Kích thước từ 0 bytes đến 5 TB một file.
+> - **Key**: Là đường dẫn tuyệt đối của Object (ví dụ: `images/2024/photo.jpg`).
+> - **Metadata**: Thông tin đính kèm vào Object (ví dụ: `Content-Type: image/jpeg`).
 
 **Amazon S3 (Simple Storage Service)** is an object storage service offering industry-leading scalability, data availability, security, and performance. 
 
@@ -56,17 +54,12 @@
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Nếu bạn lưu ảnh người dùng tải lên vào ngay ổ cứng EBS của máy chủ EC2, bạn sẽ gặp 2 thảm họa:
-1. **Hết dung lượng**: Một ngày nào đó ổ cứng 500GB sẽ đầy, server sẽ sập (Disk Full). Bạn phải lụi cụi gắn thêm ổ cứng mới.
-2. **Khó chia sẻ**: Nếu bạn có 5 server chạy song song (Load Balancer), khách hàng upload ảnh vào Server 1. Lần sau khách truy cập lại bị Load Balancer đẩy vào Server 2. Máy 2 không có ảnh, khách sẽ thấy ảnh bị lỗi (404 Not Found).
-
-S3 ra đời để tách phần "Lưu trữ" (Storage) ra khỏi phần "Xử lý" (Compute). S3 có dung lượng vô hạn (Infinite Storage) và tất cả các máy chủ EC2 đều có thể lấy ảnh từ S3 qua mạng.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nếu bạn lưu ảnh người dùng tải lên vào ngay ổ cứng EBS của máy chủ EC2, bạn sẽ gặp 2 thảm họa:
+> 1. **Hết dung lượng**: Một ngày nào đó ổ cứng 500GB sẽ đầy, server sẽ sập (Disk Full). Bạn phải lụi cụi gắn thêm ổ cứng mới.
+> 2. **Khó chia sẻ**: Nếu bạn có 5 server chạy song song (Load Balancer), khách hàng upload ảnh vào Server 1. Lần sau khách truy cập lại bị Load Balancer đẩy vào Server 2. Máy 2 không có ảnh, khách sẽ thấy ảnh bị lỗi (404 Not Found).
+>
+> S3 ra đời để tách phần "Lưu trữ" (Storage) ra khỏi phần "Xử lý" (Compute). S3 có dung lượng vô hạn (Infinite Storage) và tất cả các máy chủ EC2 đều có thể lấy ảnh từ S3 qua mạng.
 
 If you store user uploads directly on the local EBS hard drive of your EC2 web server, you invite two architectural disasters:
 1. **Running out of space**: Eventually, that 500GB drive will hit 100% capacity, crashing the server. You have to manually intervene, provision a larger drive, and copy the data.
@@ -78,15 +71,10 @@ S3 was created to cleanly decouple Storage from Compute. S3 provides mathematica
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Độ bền dữ liệu (Durability)**
-- **Ổ cứng tại nhà**: Độ bền có thể là 99%. Một ngày đẹp trời bị chập điện, ổ cứng cháy, mất hết dữ liệu kỷ niệm gia đình.
-- **AWS S3**: AWS thiết kế S3 để cung cấp độ bền 99.999999999% (11 số 9). Nếu bạn lưu 10,000,000 file trên S3, theo tính toán thống kê, phải mất 10,000 năm bạn mới bị mất một file. S3 tự động nhân bản file của bạn ra ít nhất 3 Data Center (AZ) khác nhau ngầm bên dưới.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Độ bền dữ liệu (Durability)**
+> - **Ổ cứng tại nhà**: Độ bền có thể là 99%. Một ngày đẹp trời bị chập điện, ổ cứng cháy, mất hết dữ liệu kỷ niệm gia đình.
+> - **AWS S3**: AWS thiết kế S3 để cung cấp độ bền 99.999999999% (11 số 9). Nếu bạn lưu 10,000,000 file trên S3, theo tính toán thống kê, phải mất 10,000 năm bạn mới bị mất một file. S3 tự động nhân bản file của bạn ra ít nhất 3 Data Center (AZ) khác nhau ngầm bên dưới.
 
 ### Durability vs. Availability
 Understanding S3 requires understanding the difference between Durability (will my file be destroyed?) and Availability (can I download my file right now?).
@@ -98,18 +86,13 @@ Understanding S3 requires understanding the difference between Durability (will 
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Static Website Hosting**: Bạn có thể host một website tĩnh (React/Vue/Angular build ra HTML/CSS/JS) trực tiếp trên S3 với chi phí chưa tới $1/tháng, không cần bất kỳ máy chủ EC2 nào!
-2. **Data Lake (Hồ dữ liệu)**: Lưu trữ hàng Petabyte file CSV, Parquet, JSON thô. S3 là trái tim của hệ sinh thái Data Engineering. AWS Athena có thể dùng SQL để query trực tiếp dữ liệu nằm trong file S3.
-3. **Backup & Archive (Sao lưu)**: Lưu trữ bản backup của Database mỗi đêm. Gửi các log cũ vào **S3 Glacier** để lưu trữ siêu rẻ dài hạn (nhưng mất vài tiếng mới lấy lại được).
-
-**Không nên làm (Anti-patterns):**
-- **Dùng S3 để lưu dữ liệu thay đổi liên tục**: S3 không phải là Database. Đừng dùng nó để lưu số dư tài khoản ngân hàng liên tục cộng trừ, vì S3 không sinh ra để "Sửa file" nhanh (nó là Object Storage, không phải Block Storage).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Static Website Hosting**: Bạn có thể host một website tĩnh (React/Vue/Angular build ra HTML/CSS/JS) trực tiếp trên S3 với chi phí chưa tới $1/tháng, không cần bất kỳ máy chủ EC2 nào!
+> 2. **Data Lake (Hồ dữ liệu)**: Lưu trữ hàng Petabyte file CSV, Parquet, JSON thô. S3 là trái tim của hệ sinh thái Data Engineering. AWS Athena có thể dùng SQL để query trực tiếp dữ liệu nằm trong file S3.
+> 3. **Backup & Archive (Sao lưu)**: Lưu trữ bản backup của Database mỗi đêm. Gửi các log cũ vào **S3 Glacier** để lưu trữ siêu rẻ dài hạn (nhưng mất vài tiếng mới lấy lại được).
+>
+> **Không nên làm (Anti-patterns):**
+> - **Dùng S3 để lưu dữ liệu thay đổi liên tục**: S3 không phải là Database. Đừng dùng nó để lưu số dư tài khoản ngân hàng liên tục cộng trừ, vì S3 không sinh ra để "Sửa file" nhanh (nó là Object Storage, không phải Block Storage).
 
 1. **Static Website Hosting**: You can host an entire React/Vue SPA (compiled to raw HTML/CSS/JS files) directly out of an S3 bucket for pennies a month. Pair it with AWS CloudFront (CDN) and you have a globally distributed, infinitely scalable frontend with exactly zero EC2 servers.
 2. **The Modern Data Lake**: Storing Petabytes of raw structured and unstructured data (CSV, Parquet, JSON). S3 is the foundational bedrock of Data Engineering. Tools like AWS Athena or Databricks can run massive distributed SQL queries directly against files resting in S3 without loading them into a Database first.
@@ -122,21 +105,16 @@ Understanding S3 requires understanding the difference between Durability (will 
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Tối ưu chi phí bằng Storage Classes**
-Đừng bao giờ để mọi thứ ở S3 Standard! Hãy dùng tính năng **S3 Lifecycle Rules** để tiết kiệm tiền:
-- **S3 Standard**: Đắt nhất, dùng cho file hay truy cập (VD: Ảnh đại diện).
-- **S3 Standard-IA (Infrequent Access)**: Rẻ hơn một nửa. Dùng cho file ít khi mở (VD: Hóa đơn tháng trước). Truy cập vẫn nhanh nhưng sẽ bị tính thêm "phí mở file".
-- **S3 Glacier**: Rẻ như cho. Dùng cho dữ liệu lưu trữ bắt buộc theo luật (ví dụ log 5 năm). Muốn tải về phải chờ 3-12 tiếng.
-
-**2. Pre-signed URLs (Đường dẫn tải file an toàn)**
-Nếu bucket của bạn là Private, người ngoài không thể tải ảnh. Nhưng nếu bạn muốn bán một cuốn Ebook, người dùng mua xong bạn phải cho họ tải sách.
-Bạn dùng code Backend (tài khoản có quyền) để tạo ra một **Pre-signed URL** (Đường dẫn ký tên sẵn). Đường link này cho phép ai có nó được quyền tải file đó, và đường link SẼ TỰ HỦY sau 5 phút!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Tối ưu chi phí bằng Storage Classes**
+> Đừng bao giờ để mọi thứ ở S3 Standard! Hãy dùng tính năng **S3 Lifecycle Rules** để tiết kiệm tiền:
+> - **S3 Standard**: Đắt nhất, dùng cho file hay truy cập (VD: Ảnh đại diện).
+> - **S3 Standard-IA (Infrequent Access)**: Rẻ hơn một nửa. Dùng cho file ít khi mở (VD: Hóa đơn tháng trước). Truy cập vẫn nhanh nhưng sẽ bị tính thêm "phí mở file".
+> - **S3 Glacier**: Rẻ như cho. Dùng cho dữ liệu lưu trữ bắt buộc theo luật (ví dụ log 5 năm). Muốn tải về phải chờ 3-12 tiếng.
+>
+> **2. Pre-signed URLs (Đường dẫn tải file an toàn)**
+> Nếu bucket của bạn là Private, người ngoài không thể tải ảnh. Nhưng nếu bạn muốn bán một cuốn Ebook, người dùng mua xong bạn phải cho họ tải sách.
+> Bạn dùng code Backend (tài khoản có quyền) để tạo ra một **Pre-signed URL** (Đường dẫn ký tên sẵn). Đường link này cho phép ai có nó được quyền tải file đó, và đường link SẼ TỰ HỦY sau 5 phút!
 
 ### 1. Cost Optimization via Storage Classes & Lifecycle Rules
 Never leave all your data sitting blindly in S3 Standard forever; it will drain your budget. Configure **S3 Lifecycle Rules** to automatically transition objects:
@@ -152,13 +130,8 @@ Use **Pre-signed URLs**. Your backend (which has IAM permissions) cryptographica
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là đoạn code Python (dùng thư viện Boto3) để tạo một Pre-signed URL an toàn. Đây là một pattern kinh điển trong phát triển Backend.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là đoạn code Python (dùng thư viện Boto3) để tạo một Pre-signed URL an toàn. Đây là một pattern kinh điển trong phát triển Backend.
 
 ### Generating a Pre-Signed URL (Python / Boto3)
 
@@ -199,6 +172,6 @@ def generate_presigned_url(bucket_name, object_name, expiration=3600):
 
 ## Related Topics
 
-- [AWS IAM](./aws-iam.md) — How to write Bucket Policies to restrict who can read/write to S3.
-- [AWS CloudFront](./aws-cloudfront-and-route53.md) — Using a CDN to cache S3 assets globally to reduce latency.
-- [Data Lakehouse Architectures](../../06-data-engineering/04-data-storage/lakehouse-and-acid-transactions.md) — How Data Engineers use S3 to build massive Data Lakes.
+- [[aws-iam]] — How to write Bucket Policies to restrict who can read/write to S3.
+- [[aws-cloudfront-and-route53|AWS CloudFront]] — Using a CDN to cache S3 assets globally to reduce latency.
+- [[lakehouse-and-acid-transactions|Data Lakehouse Architectures]] — How Data Engineers use S3 to build massive Data Lakes.

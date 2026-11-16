@@ -1,16 +1,24 @@
+---
+title: "YAGNI Principle (You Aren't Gonna Need It)"
+date: 2026-11-16
+tags:
+  - module/01-fundamentals
+  - programming/yagni-principle
+aliases:
+  - yagni-principle
+difficulty: Beginner
+status: Evergreen
+module: "01-fundamentals"
+---
+
 # YAGNI Principle (You Aren't Gonna Need It)
 
 > A foundational software engineering principle from Extreme Programming (XP) that states developers should not add functionality until it is deemed necessary.
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**YAGNI (Bạn sẽ không cần đến nó đâu)** là một nguyên tắc cơ bản trong kỹ nghệ phần mềm xuất phát từ Extreme Programming (XP). Nguyên tắc này chỉ ra rằng lập trình viên không nên thêm bất kỳ tính năng hay chức năng nào vào mã nguồn cho đến khi điều đó thực sự cần thiết.
-
-Việc dự đoán tương lai và viết code "phòng hờ" thường dẫn đến mã nguồn phức tạp, lãng phí thời gian và khó bảo trì. Bạn chỉ nên tập trung giải quyết đúng vấn đề hiện tại thay vì xây dựng những hệ thống khổng lồ cho những trường hợp có thể không bao giờ xảy ra.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **YAGNI (Bạn sẽ không cần đến nó đâu)** là một nguyên tắc cơ bản trong kỹ nghệ phần mềm xuất phát từ Extreme Programming (XP). Nguyên tắc này chỉ ra rằng lập trình viên không nên thêm bất kỳ tính năng hay chức năng nào vào mã nguồn cho đến khi điều đó thực sự cần thiết.
+>
+> Việc dự đoán tương lai và viết code "phòng hờ" thường dẫn đến mã nguồn phức tạp, lãng phí thời gian và khó bảo trì. Bạn chỉ nên tập trung giải quyết đúng vấn đề hiện tại thay vì xây dựng những hệ thống khổng lồ cho những trường hợp có thể không bao giờ xảy ra.
 
 ---
 
@@ -154,6 +162,6 @@ export function filterUsers(users: User[], predicate: FilterPredicate): User[] {
 
 ## Related Topics
 
-- [Clean Code](./clean-code.md) — The foundation that makes YAGNI possible through easy refactoring.
-- [SOLID Principles](./solid-principles.md) — How to balance YAGNI with the Open/Closed Principle.
-- [Design Patterns](./design-patterns.md) — Patterns to apply *when the need arises*, not before.
+- [[clean-code]] — The foundation that makes YAGNI possible through easy refactoring.
+- [[solid-principles]] — How to balance YAGNI with the Open/Closed Principle.
+- [[design-patterns]] — Patterns to apply *when the need arises*, not before.

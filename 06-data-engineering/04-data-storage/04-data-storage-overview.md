@@ -1,3 +1,16 @@
+---
+title: "04 Data Storage"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 04-data-storage/04-data-storage-overview
+aliases:
+  - 04-data-storage-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 04 Data Storage
 
 > The evolution of analytical data storage: from structured Data Warehouses to unstructured Data Lakes, culminating in the modern Data Lakehouse.
@@ -14,4 +27,4 @@ Storing Petabytes of data requires entirely different architectures than storing
 
 ## Deep Dives
 
-- [Lakehouse & ACID Transactions](./lakehouse-and-acid-transactions.md) — The modern paradigm (Delta Lake, Apache Iceberg) that brings Database-like ACID transactions to the raw Data Lake, plus advanced optimizations like Z-Ordering.
+- [[lakehouse-and-acid-transactions|Lakehouse & ACID Transactions]] — The modern paradigm (Delta Lake, Apache Iceberg) that brings Database-like ACID transactions to the raw Data Lake, plus advanced optimizations like Z-Ordering.

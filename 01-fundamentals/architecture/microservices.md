@@ -21,29 +21,19 @@ module: "01-fundamentals"
 
 ---
 
-<details>
-<summary>Vietnamese Translation — Executive Summary</summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation — Executive Summary
 > **Tóm tắt cốt lõi**: Kiến trúc Vi dịch vụ (Microservices) không phải là một "huy hiệu danh dự" để phô trương công nghệ, mà là một cơ chế thích ứng về mặt tổ chức và vận hành nhằm mở rộng quy mô nhân sự vượt qua ranh giới Định luật Conway. Bản chất của nó là sự đánh đổi tàn nhẫn: từ bỏ sự đảm bảo an toàn, tức thì trong bộ nhớ của Monolith để đổi lấy muôn vàn cạm bẫy bất định của mạng phân tán (Network Fallacies).
-
-</details>
 
 ---
 
 ## ELI5: The Restaurant Kitchen Analogy
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Hãy hình dung sự khác biệt giữa hai mô hình nhà hàng:
-1. **Monolith (Một Đầu Bếp Toàn Năng)**: Bạn thuê 1 siêu đầu bếp làm tất cả: nhận order, thái thịt, nấu canh, rửa bát, thu tiền. Khi quán có 20 khách, ông làm cực nhanh vì mọi thứ nằm trong đầu ổng (Bộ nhớ RAM, 0ms trễ). Nhưng khi 10,000 khách ùa vào, ông kiệt sức, làm vỡ đĩa, đổ nồi canh, toàn bộ nhà hàng lập tức đóng cửa (Sập toàn bộ hệ thống).
-2. **Microservices (Chuỗi Quầy Độc Lập)**: Bạn đập nát căn bếp thành các quầy độc lập: Quầy Order, Quầy Thịt, Quầy Rau, Quầy Nước, Quầy Thu Ngân. Mỗi quầy có kho nguyên liệu riêng (Database riêng). Họ không thể chui vào bếp của nhau mà phải giao tiếp bằng giấy nhắn (Gửi tin nhắn API/Kafka qua mạng). 
-   - *Ưu điểm*: Quầy Nước bị cúp điện thì Quầy Thịt vẫn nướng bình thường.
-   - *Cái giá phải trả*: Giấy nhắn có thể bay mất, khách phải đợi chuyền đĩa qua 5 quầy (Độ trễ mạng), và quản lý 50 nhân viên phức tạp gấp bội so với 1 ông đầu bếp.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy hình dung sự khác biệt giữa hai mô hình nhà hàng:
+> 1. **Monolith (Một Đầu Bếp Toàn Năng)**: Bạn thuê 1 siêu đầu bếp làm tất cả: nhận order, thái thịt, nấu canh, rửa bát, thu tiền. Khi quán có 20 khách, ông làm cực nhanh vì mọi thứ nằm trong đầu ổng (Bộ nhớ RAM, 0ms trễ). Nhưng khi 10,000 khách ùa vào, ông kiệt sức, làm vỡ đĩa, đổ nồi canh, toàn bộ nhà hàng lập tức đóng cửa (Sập toàn bộ hệ thống).
+> 2. **Microservices (Chuỗi Quầy Độc Lập)**: Bạn đập nát căn bếp thành các quầy độc lập: Quầy Order, Quầy Thịt, Quầy Rau, Quầy Nước, Quầy Thu Ngân. Mỗi quầy có kho nguyên liệu riêng (Database riêng). Họ không thể chui vào bếp của nhau mà phải giao tiếp bằng giấy nhắn (Gửi tin nhắn API/Kafka qua mạng). 
+>    - *Ưu điểm*: Quầy Nước bị cúp điện thì Quầy Thịt vẫn nướng bình thường.
+>    - *Cái giá phải trả*: Giấy nhắn có thể bay mất, khách phải đợi chuyền đĩa qua 5 quầy (Độ trễ mạng), và quản lý 50 nhân viên phức tạp gấp bội so với 1 ông đầu bếp.
 
 Imagine running a high-volume restaurant kitchen:
 - **Monolith (The Omnipresent Head Chef)**: One master chef handles taking orders, cutting meat, boiling soup, washing dishes, and processing payments. For 20 tables, this is hyper-efficient: communication is zero-latency (inside one human brain). But at 10,000 orders, the chef suffers cognitive exhaustion, drops a plate, collapses, and the entire restaurant shuts down completely.
@@ -55,15 +45,10 @@ Imagine running a high-volume restaurant kitchen:
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Microservices là một phong cách kiến trúc phần mềm trong đó một ứng dụng phức tạp được cấu thành từ một tập hợp các dịch vụ nhỏ, lỏng lẻo (loosely coupled), có thể triển khai độc lập (independently deployable) và có ranh giới nghiệp vụ rõ ràng (Bounded Contexts theo Domain-Driven Design).
-
-Mỗi dịch vụ sở hữu trọn vẹn dữ liệu của mình (Database-per-Service) và chỉ tương tác với thế giới bên ngoài thông qua các API hoặc Message Bus được định nghĩa hợp đồng nghiêm ngặt (Strict Contract-First Interfaces).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Microservices là một phong cách kiến trúc phần mềm trong đó một ứng dụng phức tạp được cấu thành từ một tập hợp các dịch vụ nhỏ, lỏng lẻo (loosely coupled), có thể triển khai độc lập (independently deployable) và có ranh giới nghiệp vụ rõ ràng (Bounded Contexts theo Domain-Driven Design).
+>
+> Mỗi dịch vụ sở hữu trọn vẹn dữ liệu của mình (Database-per-Service) và chỉ tương tác với thế giới bên ngoài thông qua các API hoặc Message Bus được định nghĩa hợp đồng nghiêm ngặt (Strict Contract-First Interfaces).
 
 Microservices is an architectural paradigm that decomposes a complex enterprise domain into a suite of small, autonomous, loosely coupled services organized around business capabilities (Bounded Contexts in Domain-Driven Design).
 
@@ -105,23 +90,18 @@ graph TD
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-### 1. Nút thắt Định luật Conway (Conway's Law Bottleneck)
-Khi tổ chức phình to từ 5 lập trình viên lên 500 lập trình viên, làm việc trên 1 repository nguyên khối (Monolith) sẽ đẩy công ty vào **Địa ngục Tích hợp (Integration Hell)**:
-- 100 Pull Requests conflict nhau mỗi ngày.
-- Pipeline CI/CD chạy mất 2 tiếng; một lỗi gõ nhầm của một bạn intern ở module Avatar làm sập luôn cổng Thanh Toán Production.
-- Vận tốc bàn giao phần mềm tụt dốc về gần 0.
-
-### 2. Mở rộng tính toán không cân đối (Asymmetric Elasticity)
-Trong các sự kiện như Black Friday hoặc Flash Sale:
-- Service Giỏ Hàng & Thanh Toán bị tấn công bởi hàng triệu request, trong khi module Quản lý Hồ sơ hay Đổi Mật Khẩu hầu như không có ai dùng.
-- Với Monolith, bạn phải nhân bản toàn bộ cục server 20GB RAM, gây lãng phí hàng trăm ngàn USD chi phí đám mây.
-- Với Microservices, bạn chỉ cần scale riêng Service Thanh Toán từ 5 Pods lên 500 Pods trong 30 giây.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> ### 1. Nút thắt Định luật Conway (Conway's Law Bottleneck)
+> Khi tổ chức phình to từ 5 lập trình viên lên 500 lập trình viên, làm việc trên 1 repository nguyên khối (Monolith) sẽ đẩy công ty vào **Địa ngục Tích hợp (Integration Hell)**:
+> - 100 Pull Requests conflict nhau mỗi ngày.
+> - Pipeline CI/CD chạy mất 2 tiếng; một lỗi gõ nhầm của một bạn intern ở module Avatar làm sập luôn cổng Thanh Toán Production.
+> - Vận tốc bàn giao phần mềm tụt dốc về gần 0.
+>
+> ### 2. Mở rộng tính toán không cân đối (Asymmetric Elasticity)
+> Trong các sự kiện như Black Friday hoặc Flash Sale:
+> - Service Giỏ Hàng & Thanh Toán bị tấn công bởi hàng triệu request, trong khi module Quản lý Hồ sơ hay Đổi Mật Khẩu hầu như không có ai dùng.
+> - Với Monolith, bạn phải nhân bản toàn bộ cục server 20GB RAM, gây lãng phí hàng trăm ngàn USD chi phí đám mây.
+> - Với Microservices, bạn chỉ cần scale riêng Service Thanh Toán từ 5 Pods lên 500 Pods trong 30 giây.
 
 Microservices arose not to solve computational algorithms, but to solve **human organizational scaling** and **resource elasticity**:
 
@@ -144,13 +124,8 @@ Deploying these under a unified monolithic process forces compromise. Microservi
 
 ## Layer 3: Without vs. With Comparison
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-So sánh kỹ thuật đa chiều giữa Kiến trúc Monolith truyền thống và Microservices hiện đại:
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> So sánh kỹ thuật đa chiều giữa Kiến trúc Monolith truyền thống và Microservices hiện đại:
 
 | Dimension | Monolith | Microservices Architecture |
 | :--- | :--- | :--- |
@@ -165,19 +140,14 @@ So sánh kỹ thuật đa chiều giữa Kiến trúc Monolith truyền thống 
 
 ## Layer 4: Common Use Cases & Anti-Patterns
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-### Khi nào nên áp dụng:
-1. **Hệ thống quy mô lớn đa phòng ban**: Hàng chục đội ngũ kỹ thuật độc lập cần bàn giao tính năng song song mà không cần họp đồng bộ release.
-2. **Yêu cầu độ sẵn sàng phân cấp (Tiered Availability)**: Module xem phim (Netflix) hoặc đặt xe (Uber) phải sống 99.999%, kể cả khi module lịch sử xem hay hóa đơn đang bị sập.
-
-### Cạm bẫy và Anti-Patterns chết người:
-- **Distributed Monolith (Monolith phân tán)**: Chia nhỏ thành 50 service nhưng service này phải gọi đồng bộ HTTP sang service kia; nếu 1 service chết thì cả chuỗi chết chùm. Đây là trường hợp tồi tệ nhất trong kỹ thuật phần mềm.
-- **Microservices First cho Startup**: Xây dựng 20 microservices khi chưa tìm ra Product-Market Fit (PMF). Đội ngũ sẽ chết chìm trong chi phí hạ tầng AWS và gánh nặng bảo trì trước khi kịp có doanh thu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> ### Khi nào nên áp dụng:
+> 1. **Hệ thống quy mô lớn đa phòng ban**: Hàng chục đội ngũ kỹ thuật độc lập cần bàn giao tính năng song song mà không cần họp đồng bộ release.
+> 2. **Yêu cầu độ sẵn sàng phân cấp (Tiered Availability)**: Module xem phim (Netflix) hoặc đặt xe (Uber) phải sống 99.999%, kể cả khi module lịch sử xem hay hóa đơn đang bị sập.
+>
+> ### Cạm bẫy và Anti-Patterns chết người:
+> - **Distributed Monolith (Monolith phân tán)**: Chia nhỏ thành 50 service nhưng service này phải gọi đồng bộ HTTP sang service kia; nếu 1 service chết thì cả chuỗi chết chùm. Đây là trường hợp tồi tệ nhất trong kỹ thuật phần mềm.
+> - **Microservices First cho Startup**: Xây dựng 20 microservices khi chưa tìm ra Product-Market Fit (PMF). Đội ngũ sẽ chết chìm trong chi phí hạ tầng AWS và gánh nặng bảo trì trước khi kịp có doanh thu.
 
 ### Production Sweet Spots
 - **Multi-Tenant Global Platforms (Uber, Netflix, Grab)**: Decoupled critical paths (Rider Dispatch, Stream Delivery) from non-critical paths (Receipt generation, recommendation previews).
@@ -199,18 +169,13 @@ So sánh kỹ thuật đa chiều giữa Kiến trúc Monolith truyền thống 
 
 ## Layer 5: Deep Practice & Production Realities
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Trong môi trường Production thực tế, 4 kỹ thuật sau là bắt buộc phải có để giữ cho hệ thống Microservices không bị sập dây chuyền:
-
-1. **Transactional Outbox Pattern**: Không bao giờ vừa ghi Database vừa gửi Kafka trong cùng một hàm mà không có bảng Outbox. Nếu Kafka sập hoặc mạng đứt đúng lúc ghi DB xong, dữ liệu sẽ bị bất nhất vĩnh viễn.
-2. **Circuit Breaker (Cầu dao tự ngắt)**: Khi một service phụ thuộc bắt đầu trả về lỗi hoặc chậm hơn 2 giây, ngắt cầu dao ngay lập tức để trả về dữ liệu fallback (ví dụ: giỏ hàng rỗng hoặc cache cũ), bảo vệ thread pool của service gọi.
-3. **Idempotency (Tính khả trùng)**: Trong mạng phân tán, tin nhắn chắc chắn sẽ bị gửi lặp lại (At-Least-Once Delivery). Mọi endpoint nhận thanh toán hay tạo đơn hàng đều phải có Idempotency Key trong Redis/DB để tránh trừ tiền 2 lần.
-4. **Distributed Tracing**: Mọi HTTP Header đều phải truyền `X-Trace-Id` / `traceparent` (chuẩn W3C Trace Context) xuyên suốt các service để khi có lỗi, SRE có thể lần ra đúng mắt xích bị nghẽn.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Trong môi trường Production thực tế, 4 kỹ thuật sau là bắt buộc phải có để giữ cho hệ thống Microservices không bị sập dây chuyền:
+>
+> 1. **Transactional Outbox Pattern**: Không bao giờ vừa ghi Database vừa gửi Kafka trong cùng một hàm mà không có bảng Outbox. Nếu Kafka sập hoặc mạng đứt đúng lúc ghi DB xong, dữ liệu sẽ bị bất nhất vĩnh viễn.
+> 2. **Circuit Breaker (Cầu dao tự ngắt)**: Khi một service phụ thuộc bắt đầu trả về lỗi hoặc chậm hơn 2 giây, ngắt cầu dao ngay lập tức để trả về dữ liệu fallback (ví dụ: giỏ hàng rỗng hoặc cache cũ), bảo vệ thread pool của service gọi.
+> 3. **Idempotency (Tính khả trùng)**: Trong mạng phân tán, tin nhắn chắc chắn sẽ bị gửi lặp lại (At-Least-Once Delivery). Mọi endpoint nhận thanh toán hay tạo đơn hàng đều phải có Idempotency Key trong Redis/DB để tránh trừ tiền 2 lần.
+> 4. **Distributed Tracing**: Mọi HTTP Header đều phải truyền `X-Trace-Id` / `traceparent` (chuẩn W3C Trace Context) xuyên suốt các service để khi có lỗi, SRE có thể lần ra đúng mắt xích bị nghẽn.
 
 ### 1. The Distributed Transaction Problem: Saga Pattern
 Distributed two-phase commits ($2PC$) are practically dead in cloud environments due to coordinator blocking and network partitions (CAP theorem). Production microservices use **Sagas**:
@@ -250,15 +215,10 @@ sequenceDiagram
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Dưới đây là mã nguồn chuẩn Production giải quyết triệt để bài toán **Dual-Write Problem** bằng **Transactional Outbox Pattern**:
-- Giao dịch nghiệp vụ và bản ghi Outbox được ghi đồng thời vào PostgreSQL trong **cùng 1 Local Transaction duy nhất**.
-- Một background worker chạy độc lập đọc bảng outbox, bắn sự kiện vào Kafka với cơ chế retry có jitter, và chỉ đánh dấu hoàn thành khi Kafka đã phản hồi `ACK`.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là mã nguồn chuẩn Production giải quyết triệt để bài toán **Dual-Write Problem** bằng **Transactional Outbox Pattern**:
+> - Giao dịch nghiệp vụ và bản ghi Outbox được ghi đồng thời vào PostgreSQL trong **cùng 1 Local Transaction duy nhất**.
+> - Một background worker chạy độc lập đọc bảng outbox, bắn sự kiện vào Kafka với cơ chế retry có jitter, và chỉ đánh dấu hoàn thành khi Kafka đã phản hồi `ACK`.
 
 ### Production-Grade Transactional Outbox Worker (Python 3.11+ / SQLAlchemy Async)
 

@@ -1,10 +1,23 @@
+---
+title: "06 — Data Engineering"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - overview/06-data-engineering-overview
+aliases:
+  - 06-data-engineering-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 06 — Data Engineering
 
 > Learning path cho **Data Engineer** — từ data fundamentals đến production data pipelines.
 
 ---
 
-##  Roadmap
+## Roadmap
 
 ```mermaid
 graph TD
@@ -24,14 +37,14 @@ graph TD
 
 ---
 
-##  Prerequisites
+## Prerequisites
 
 - [01 — Fundamentals](../01-fundamentals/) — SQL, Python, Linux basics
 - [03 — Technologies](../03-technologies/) — Kafka, Spark, Airflow, PostgreSQL
 
 ---
 
-##  Nội dung
+## Nội dung
 
 | Subsection | Files | Mô tả |
 |---|---|---|
@@ -46,6 +59,6 @@ graph TD
 
 ## Related Sections
 
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — Streaming and processing engines (Kafka, Spark, Airflow).
-- [08 — Cloud Engineering](../08-cloud-engineering/08-cloud-engineering-overview.md) — Cloud data warehouses and pipelines.
-- [Trang chủ](../06-data-engineering-overview.md) — Engineering Knowledge Base.
+- [[03-technologies-overview|03 — Technologies]] — Streaming and processing engines (Kafka, Spark, Airflow).
+- [[08-cloud-engineering-overview|08 — Cloud Engineering]] — Cloud data warehouses and pipelines.
+- [[06-data-engineering-overview|Trang chủ]] — Engineering Knowledge Base.

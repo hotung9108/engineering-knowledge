@@ -1,12 +1,20 @@
+---
+title: "Design Patterns"
+date: 2026-11-16
+tags:
+  - module/01-fundamentals
+  - programming/design-patterns
+aliases:
+  - design-patterns
+difficulty: Beginner
+status: Evergreen
+module: "01-fundamentals"
+---
+
 # Design Patterns
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Design Patterns là các giải pháp đã được chứng minh cho các vấn đề thiết kế phần mềm lặp đi lặp lại. Gồm 23 patterns chia thành 3 nhóm: Creational, Structural, Behavioral. Biết khi nào dùng pattern nào quan trọng hơn biết cách code pattern đó.
-
-</details>
 
 > **Summary**: Design Patterns are proven, repeatable solutions to commonly occurring software design problems. They consist of 23 patterns categorized into three groups: Creational, Structural, and Behavioral. Knowing when to apply a specific pattern is more critical than memorizing its implementation syntax.
 
@@ -14,19 +22,14 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn làm nghề thợ mộc. Khi khách hàng đặt làm một cái ghế, bạn sẽ làm gì?
-Bạn không cần phải tự nghĩ ra cách đo đạc, cách nối gỗ từ đầu. Bạn đã có sẵn một **"Bản vẽ thiết kế ghế"** (Pattern). Bản vẽ này đã được hàng ngàn người thợ mộc đi trước đúc kết lại, nó giải quyết được các vấn đề như: ghế làm sao để không bị cập kênh, làm sao để chịu lực tốt.
-
-**Design Pattern trong lập trình y hệt như vậy!**
-Khi bạn gặp một vấn đề khó trong code (ví dụ: "Làm sao để đảm bảo chỉ có duy nhất một kết nối tới database?"), bạn không cần tự vắt óc suy nghĩ từ con số 0. Những lập trình viên đi trước đã gặp vấn đề này hàng triệu lần, và họ tạo ra một "bản vẽ" gọi là **Singleton Pattern** để giải quyết nó. 
-
-Bạn chỉ cần mang "bản vẽ" đó ra và áp dụng vào code của bạn.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn làm nghề thợ mộc. Khi khách hàng đặt làm một cái ghế, bạn sẽ làm gì?
+> Bạn không cần phải tự nghĩ ra cách đo đạc, cách nối gỗ từ đầu. Bạn đã có sẵn một **"Bản vẽ thiết kế ghế"** (Pattern). Bản vẽ này đã được hàng ngàn người thợ mộc đi trước đúc kết lại, nó giải quyết được các vấn đề như: ghế làm sao để không bị cập kênh, làm sao để chịu lực tốt.
+>
+> **Design Pattern trong lập trình y hệt như vậy!**
+> Khi bạn gặp một vấn đề khó trong code (ví dụ: "Làm sao để đảm bảo chỉ có duy nhất một kết nối tới database?"), bạn không cần tự vắt óc suy nghĩ từ con số 0. Những lập trình viên đi trước đã gặp vấn đề này hàng triệu lần, và họ tạo ra một "bản vẽ" gọi là **Singleton Pattern** để giải quyết nó. 
+>
+> Bạn chỉ cần mang "bản vẽ" đó ra và áp dụng vào code của bạn.
 
 Imagine you are a professional carpenter. When a client commissions a chair, what do you do?
 You do not need to invent new measurement techniques or discover new ways to join wood from scratch. You already possess a **"Chair Blueprint"** (Pattern). This blueprint has been refined by thousands of master carpenters before you, solving universal problems such as: how to prevent the chair from wobbling, and how to maximize its load-bearing capacity.
@@ -40,49 +43,44 @@ You simply take that "blueprint" and apply it to your specific codebase.
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Design Patterns** là các **template giải pháp** (không phải là đoạn code cụ thể để copy-paste) cho các vấn đề thiết kế thường gặp trong Lập trình Hướng đối tượng (OOP). Được hệ thống hoá bởi nhóm **Gang of Four (GoF)** trong cuốn sách kinh điển năm 1994.
-
-### 3 Nhóm chính và Danh sách 23 Patterns
-
-Design Patterns được chia làm 3 nhóm, tuỳ thuộc vào mục đích của chúng. Dưới đây là danh sách toàn bộ 23 patterns kèm giải thích siêu ngắn:
-
-#### 🛠️ Nhóm 1: Creational Patterns (Nhóm Khởi tạo)
-Giải quyết vấn đề: **Làm sao để tạo ra các Object một cách an toàn và linh hoạt?**
-1. **Singleton**: Đảm bảo một class chỉ có DUY NHẤT 1 instance (thực thể). *(Ví dụ: Tổng thống của một quốc gia).*
-2. **Factory Method**: Giao việc tạo Object cho class con quyết định. *(Ví dụ: Xưởng làm bánh giao việc làm bánh vị dâu cho phân xưởng A).*
-3. **Abstract Factory**: Tạo ra một "gia đình" các object liên quan nhau. *(Ví dụ: Xưởng nội thất tạo ra cả bộ bàn + ghế phong cách Hiện đại hoặc Cổ điển).*
-4. **Builder**: Tạo một object siêu phức tạp theo từng bước nhỏ. *(Ví dụ: Lắp ráp một cái bánh kẹp: thêm bánh, thêm thịt, thêm rau).*
-5. **Prototype**: Copy/Clone một object có sẵn thay vì tạo mới từ đầu. *(Ví dụ: Động vật phân bào).*
-
-#### 🏗️ Nhóm 2: Structural Patterns (Nhóm Cấu trúc)
-Giải quyết vấn đề: **Làm sao để lắp ráp các class/object lại với nhau thành một cấu trúc lớn hơn?**
-6. **Adapter**: Làm cầu nối cho 2 thứ không tương thích. *(Ví dụ: Cục sạc chuyển điện 220V thành 5V cho điện thoại).*
-7. **Bridge**: Tách phần Abstraction (trừu tượng) và Implementation (cài đặt) ra để chúng phát triển độc lập. *(Ví dụ: Điều khiển TV và cái TV là 2 thứ tách biệt).*
-8. **Composite**: Gộp các object thành cấu trúc cây. *(Ví dụ: Cấu trúc thư mục máy tính: Thư mục chứa thư mục con và file).*
-9. **Decorator**: Khoác thêm "áo mới" (tính năng mới) cho object mà không làm thay đổi code cũ. *(Ví dụ: Trà sữa + thêm trân châu + thêm pudding).*
-10. **Facade**: Cung cấp 1 nút bấm duy nhất để che giấu một đống hệ thống phức tạp bên trong. *(Ví dụ: Nút "Bật máy tính" sẽ tự kích hoạt nguồn, quạt, CPU).*
-11. **Flyweight**: Dùng chung các phần giống nhau để tiết kiệm RAM. *(Ví dụ: Vẽ 1000 cái cây trong game, dùng chung 1 model 3D cái cây, chỉ đổi toạ độ).*
-12. **Proxy**: Đứng làm trung gian, kiểm soát truy cập vào một object thật. *(Ví dụ: Thẻ tín dụng là proxy của tài khoản ngân hàng).*
-
-#### 🎭 Nhóm 3: Behavioral Patterns (Nhóm Hành vi)
-Giải quyết vấn đề: **Làm sao để các objects giao tiếp, nói chuyện và phân chia trách nhiệm với nhau?**
-13. **Observer**: Đăng ký nhận thông báo. 1 người nói, vạn người nghe. *(Ví dụ: Subscribe kênh YouTube, có video mới là có thông báo).*
-14. **Strategy**: Cho phép đổi thuật toán, chiến lược ngay lúc đang chạy. *(Ví dụ: Đi từ A đến B có thể chọn chiến lược: Đi xe máy, Đi bộ, Đi bus).*
-15. **Command**: Biến một yêu cầu thành 1 object độc lập. *(Ví dụ: Nút gọi món trong nhà hàng).*
-16. **State**: Đổi hành vi của object dựa vào trạng thái hiện tại của nó. *(Ví dụ: Máy bán nước: trạng thái "Chưa bỏ tiền" -> bấm nút không ra nước).*
-17. **Template Method**: Định nghĩa bộ khung thuật toán, cho phép class con định nghĩa lại vài bước. *(Ví dụ: Công thức xây nhà: Xây móng -> Xây tường -> Lợp mái. Khách có thể đổi màu ngói lợp).*
-18. **Iterator**: Cách để duyệt qua 1 mảng/danh sách mà không cần biết cấu trúc bên trong nó. *(Ví dụ: Nút "Next" trên máy nghe nhạc).*
-19. **Chain of Responsibility**: Chuyền cục khoai lang nóng qua một chuỗi người xử lý. *(Ví dụ: Quy trình duyệt nghỉ phép: Trưởng nhóm -> Trưởng phòng -> Giám đốc).*
-20. **Mediator**: Làm người trung gian hoà giải, tránh việc các object liên kết chéo ngoe với nhau. *(Ví dụ: Tháp điều khiển không lưu ở sân bay).*
-21. **Memento**: Chụp ảnh lại trạng thái hiện tại để có thể "Undo" sau này. *(Ví dụ: Nút Ctrl + Z).*
-22. **Visitor**: Thêm chức năng mới cho object mà không cần sửa code của nó. *(Ví dụ: Thanh tra y tế đến kiểm tra nhà hàng).*
-23. **Interpreter**: Viết một ngôn ngữ hoặc cú pháp riêng và tạo người dịch cho nó. *(Ví dụ: Dịch nốt nhạc thành âm thanh).*
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Design Patterns** là các **template giải pháp** (không phải là đoạn code cụ thể để copy-paste) cho các vấn đề thiết kế thường gặp trong Lập trình Hướng đối tượng (OOP). Được hệ thống hoá bởi nhóm **Gang of Four (GoF)** trong cuốn sách kinh điển năm 1994.
+>
+> ### 3 Nhóm chính và Danh sách 23 Patterns
+>
+> Design Patterns được chia làm 3 nhóm, tuỳ thuộc vào mục đích của chúng. Dưới đây là danh sách toàn bộ 23 patterns kèm giải thích siêu ngắn:
+>
+> #### Nhóm 1: Creational Patterns (Nhóm Khởi tạo)
+> Giải quyết vấn đề: **Làm sao để tạo ra các Object một cách an toàn và linh hoạt?**
+> 1. **Singleton**: Đảm bảo một class chỉ có DUY NHẤT 1 instance (thực thể). *(Ví dụ: Tổng thống của một quốc gia).*
+> 2. **Factory Method**: Giao việc tạo Object cho class con quyết định. *(Ví dụ: Xưởng làm bánh giao việc làm bánh vị dâu cho phân xưởng A).*
+> 3. **Abstract Factory**: Tạo ra một "gia đình" các object liên quan nhau. *(Ví dụ: Xưởng nội thất tạo ra cả bộ bàn + ghế phong cách Hiện đại hoặc Cổ điển).*
+> 4. **Builder**: Tạo một object siêu phức tạp theo từng bước nhỏ. *(Ví dụ: Lắp ráp một cái bánh kẹp: thêm bánh, thêm thịt, thêm rau).*
+> 5. **Prototype**: Copy/Clone một object có sẵn thay vì tạo mới từ đầu. *(Ví dụ: Động vật phân bào).*
+>
+> #### Nhóm 2: Structural Patterns (Nhóm Cấu trúc)
+> Giải quyết vấn đề: **Làm sao để lắp ráp các class/object lại với nhau thành một cấu trúc lớn hơn?**
+> 6. **Adapter**: Làm cầu nối cho 2 thứ không tương thích. *(Ví dụ: Cục sạc chuyển điện 220V thành 5V cho điện thoại).*
+> 7. **Bridge**: Tách phần Abstraction (trừu tượng) và Implementation (cài đặt) ra để chúng phát triển độc lập. *(Ví dụ: Điều khiển TV và cái TV là 2 thứ tách biệt).*
+> 8. **Composite**: Gộp các object thành cấu trúc cây. *(Ví dụ: Cấu trúc thư mục máy tính: Thư mục chứa thư mục con và file).*
+> 9. **Decorator**: Khoác thêm "áo mới" (tính năng mới) cho object mà không làm thay đổi code cũ. *(Ví dụ: Trà sữa + thêm trân châu + thêm pudding).*
+> 10. **Facade**: Cung cấp 1 nút bấm duy nhất để che giấu một đống hệ thống phức tạp bên trong. *(Ví dụ: Nút "Bật máy tính" sẽ tự kích hoạt nguồn, quạt, CPU).*
+> 11. **Flyweight**: Dùng chung các phần giống nhau để tiết kiệm RAM. *(Ví dụ: Vẽ 1000 cái cây trong game, dùng chung 1 model 3D cái cây, chỉ đổi toạ độ).*
+> 12. **Proxy**: Đứng làm trung gian, kiểm soát truy cập vào một object thật. *(Ví dụ: Thẻ tín dụng là proxy của tài khoản ngân hàng).*
+>
+> #### Nhóm 3: Behavioral Patterns (Nhóm Hành vi)
+> Giải quyết vấn đề: **Làm sao để các objects giao tiếp, nói chuyện và phân chia trách nhiệm với nhau?**
+> 13. **Observer**: Đăng ký nhận thông báo. 1 người nói, vạn người nghe. *(Ví dụ: Subscribe kênh YouTube, có video mới là có thông báo).*
+> 14. **Strategy**: Cho phép đổi thuật toán, chiến lược ngay lúc đang chạy. *(Ví dụ: Đi từ A đến B có thể chọn chiến lược: Đi xe máy, Đi bộ, Đi bus).*
+> 15. **Command**: Biến một yêu cầu thành 1 object độc lập. *(Ví dụ: Nút gọi món trong nhà hàng).*
+> 16. **State**: Đổi hành vi của object dựa vào trạng thái hiện tại của nó. *(Ví dụ: Máy bán nước: trạng thái "Chưa bỏ tiền" -> bấm nút không ra nước).*
+> 17. **Template Method**: Định nghĩa bộ khung thuật toán, cho phép class con định nghĩa lại vài bước. *(Ví dụ: Công thức xây nhà: Xây móng -> Xây tường -> Lợp mái. Khách có thể đổi màu ngói lợp).*
+> 18. **Iterator**: Cách để duyệt qua 1 mảng/danh sách mà không cần biết cấu trúc bên trong nó. *(Ví dụ: Nút "Next" trên máy nghe nhạc).*
+> 19. **Chain of Responsibility**: Chuyền cục khoai lang nóng qua một chuỗi người xử lý. *(Ví dụ: Quy trình duyệt nghỉ phép: Trưởng nhóm -> Trưởng phòng -> Giám đốc).*
+> 20. **Mediator**: Làm người trung gian hoà giải, tránh việc các object liên kết chéo ngoe với nhau. *(Ví dụ: Tháp điều khiển không lưu ở sân bay).*
+> 21. **Memento**: Chụp ảnh lại trạng thái hiện tại để có thể "Undo" sau này. *(Ví dụ: Nút Ctrl + Z).*
+> 22. **Visitor**: Thêm chức năng mới cho object mà không cần sửa code của nó. *(Ví dụ: Thanh tra y tế đến kiểm tra nhà hàng).*
+> 23. **Interpreter**: Viết một ngôn ngữ hoặc cú pháp riêng và tạo người dịch cho nó. *(Ví dụ: Dịch nốt nhạc thành âm thanh).*
 
 **Design Patterns** are **solution templates** (not specific blocks of code to be copied and pasted) for common design challenges in Object-Oriented Programming (OOP). They were systematically categorized by the **Gang of Four (GoF)** in their classic 1994 book.
 
@@ -133,20 +131,15 @@ Objective: **How do objects communicate, interact, and distribute responsibiliti
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Nếu không có Design Patterns, code của bạn sẽ trở thành một mớ bòng bong (Spaghetti code) khi dự án lớn lên.
-
-| Vấn đề khi không dùng Pattern | Áp dụng Pattern | Kết quả |
-|---|---|---|
-| Khởi tạo Class quá rườm rà (Constructor 10 tham số) | **Builder** | Code dễ đọc, linh hoạt, giống như xếp Lego. |
-| Hàm chứa 100 cái `if-else` dài thò lò | **Strategy** / **State** | Code tách biệt, dễ bảo trì, thêm tính năng không sợ lỗi tính năng cũ. |
-| Gọi code mới từ hệ thống cũ báo lỗi lệch Interface | **Adapter** | Không cần đập bỏ hệ thống cũ, chỉ cần cắm thêm "Cục chuyển đổi". |
-| Phải viết tính năng kiểm tra quyền trước mọi hàm | **Proxy** / **Decorator** | Tách phần kiểm tra ra một chỗ riêng, áp dụng linh hoạt. |
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nếu không có Design Patterns, code của bạn sẽ trở thành một mớ bòng bong (Spaghetti code) khi dự án lớn lên.
+>
+> | Vấn đề khi không dùng Pattern | Áp dụng Pattern | Kết quả |
+> |---|---|---|
+> | Khởi tạo Class quá rườm rà (Constructor 10 tham số) | **Builder** | Code dễ đọc, linh hoạt, giống như xếp Lego. |
+> | Hàm chứa 100 cái `if-else` dài thò lò | **Strategy** / **State** | Code tách biệt, dễ bảo trì, thêm tính năng không sợ lỗi tính năng cũ. |
+> | Gọi code mới từ hệ thống cũ báo lỗi lệch Interface | **Adapter** | Không cần đập bỏ hệ thống cũ, chỉ cần cắm thêm "Cục chuyển đổi". |
+> | Phải viết tính năng kiểm tra quyền trước mọi hàm | **Proxy** / **Decorator** | Tách phần kiểm tra ra một chỗ riêng, áp dụng linh hoạt. |
 
 Without Design Patterns, software systems rapidly degenerate into unmaintainable spaghetti code as business requirements scale.
 
@@ -165,14 +158,9 @@ Below are detailed analyses of the most frequently encountered patterns in enter
 
 ### 1. SINGLETON (Creational)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Vấn đề:** Bạn muốn đảm bảo trong toàn bộ hệ thống chỉ có đúng 1 cái Database Connection.
-**Giải pháp:** Ẩn hàm khởi tạo, cung cấp 1 hàm `getInstance()` trả về chính nó.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Vấn đề:** Bạn muốn đảm bảo trong toàn bộ hệ thống chỉ có đúng 1 cái Database Connection.
+> **Giải pháp:** Ẩn hàm khởi tạo, cung cấp 1 hàm `getInstance()` trả về chính nó.
 
 **Problem:** You must ensure that the entire application shares exactly one database connection to prevent resource exhaustion.
 **Solution:** Hide the constructor and provide a static `getInstance()` method that returns the sole instance.
@@ -220,14 +208,9 @@ public class DatabaseConnection {
 
 ### 2. STRATEGY (Behavioral)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Vấn đề:** Tính tiền cho khách. Nếu khách VIP giảm 20%, khách thường không giảm, dịp Lễ giảm 50%. Quá nhiều `if-else`!
-**Giải pháp:** Tách mỗi cách tính tiền ra thành 1 class riêng (1 chiến lược riêng). Lúc cần dùng chiến lược nào thì cắm chiến lược đó vào.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Vấn đề:** Tính tiền cho khách. Nếu khách VIP giảm 20%, khách thường không giảm, dịp Lễ giảm 50%. Quá nhiều `if-else`!
+> **Giải pháp:** Tách mỗi cách tính tiền ra thành 1 class riêng (1 chiến lược riêng). Lúc cần dùng chiến lược nào thì cắm chiến lược đó vào.
 
 **Problem:** An e-commerce checkout system requires complex pricing logic. VIPs receive a 20% discount, normal users pay full price, and holiday sales offer a 50% discount. Relying on `if-else` statements violates the Open/Closed Principle.
 **Solution:** Encapsulate each pricing algorithm into a separate strategy class, plugging them into the shopping cart at runtime.
@@ -296,14 +279,9 @@ public class ShoppingCart {
 
 ### 3. OBSERVER (Behavioral)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Vấn đề:** Làm sao để khi một video mới ra mắt trên YouTube, tất cả những người bấm "Subscribe" đều nhận được thông báo? Không lẽ người dùng cứ 1 giây phải hỏi YouTube 1 lần xem có video mới chưa (Polling)?
-**Giải pháp:** Đăng ký (Subscribe). Khi nào có kênh up video, kênh đó sẽ hét lên "CÓ VIDEO MỚI NÈ" và tự động gửi tới cho tất cả những ai đã đăng ký.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Vấn đề:** Làm sao để khi một video mới ra mắt trên YouTube, tất cả những người bấm "Subscribe" đều nhận được thông báo? Không lẽ người dùng cứ 1 giây phải hỏi YouTube 1 lần xem có video mới chưa (Polling)?
+> **Giải pháp:** Đăng ký (Subscribe). Khi nào có kênh up video, kênh đó sẽ hét lên "CÓ VIDEO MỚI NÈ" và tự động gửi tới cho tất cả những ai đã đăng ký.
 
 **Problem:** When a YouTube channel uploads a new video, all subscribers must be notified immediately. Clients constantly polling the server (asking "Is there a new video yet?") wastes immense bandwidth.
 **Solution:** Implement a Pub/Sub mechanism. The channel maintains a list of subscribers and broadcasts a notification to them exclusively when a new video is published.
@@ -352,19 +330,14 @@ channel.upload_video("Mastering Design Patterns")
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-| Tình huống | Nên dùng Pattern | Ví dụ |
-|---|---|---|
-| Khởi tạo Object mà cần truyền quá nhiều tham số. | **Builder** | Xây dựng 1 query SQL phức tạp, hoặc setup 1 HTTP Request. |
-| Bạn muốn viết thêm tính năng mà không muốn sửa code cũ. | **Decorator** | Tính năng Ghi log (Logging) hoặc Caching cho database. |
-| Làm việc với một thư viện cũ rích, hàm của nó không khớp với chuẩn code của bạn. | **Adapter** | Code của bạn dùng XML, nhưng thư viện yêu cầu JSON. Bạn viết Adapter để chuyển XML sang JSON. |
-| Bạn có nhiều cách để làm 1 việc (ví dụ nhiều thuật toán nén ZIP, RAR, TAR). | **Strategy** | Nút đổi phương pháp nén trên màn hình. |
-| Một sự kiện xảy ra cần bắn tín hiệu cho rất nhiều nơi khác. | **Observer** | Nút "Thanh toán thành công" -> Gửi email báo cáo, Trừ kho, Cộng điểm thành viên. |
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> | Tình huống | Nên dùng Pattern | Ví dụ |
+> |---|---|---|
+> | Khởi tạo Object mà cần truyền quá nhiều tham số. | **Builder** | Xây dựng 1 query SQL phức tạp, hoặc setup 1 HTTP Request. |
+> | Bạn muốn viết thêm tính năng mà không muốn sửa code cũ. | **Decorator** | Tính năng Ghi log (Logging) hoặc Caching cho database. |
+> | Làm việc với một thư viện cũ rích, hàm của nó không khớp với chuẩn code của bạn. | **Adapter** | Code của bạn dùng XML, nhưng thư viện yêu cầu JSON. Bạn viết Adapter để chuyển XML sang JSON. |
+> | Bạn có nhiều cách để làm 1 việc (ví dụ nhiều thuật toán nén ZIP, RAR, TAR). | **Strategy** | Nút đổi phương pháp nén trên màn hình. |
+> | Một sự kiện xảy ra cần bắn tín hiệu cho rất nhiều nơi khác. | **Observer** | Nút "Thanh toán thành công" -> Gửi email báo cáo, Trừ kho, Cộng điểm thành viên. |
 
 | Scenario | Recommended Pattern | Practical Example |
 |---|---|---|
@@ -380,23 +353,18 @@ channel.upload_video("Mastering Design Patterns")
 
 ### Critical Guidelines for Applying Patterns
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Hiểu VẤN ĐỀ trước khi dùng Pattern:** 
-   Tuyệt đối KHÔNG học xong pattern rồi cố tình "nhét" nó vào code. Nếu code đang dùng lệnh `if-else` rất ngắn gọn và dễ hiểu, hãy cứ dùng `if-else`. Chỉ xài Strategy khi đống `if-else` đó dài hàng trăm dòng và thường xuyên phải sửa đổi.
-   
-2. **KISS (Keep It Simple, Stupid):**
-   Design pattern làm code chuyên nghiệp hơn, nhưng cũng làm hệ thống **phức tạp hơn** (vì phải sinh ra nhiều class, nhiều interface). Đừng biến lợn lành thành lợn què.
-
-3. **Pattern là bộ khung, không phải thư viện:**
-   Pattern là khái niệm. Bạn không thể import kiểu `import Singleton` được. Bạn phải tự code nó theo logic của dự án.
-
-4. **Biết cách gọi tên:**
-   Đặt tên class có chứa tên Pattern giúp đồng nghiệp đọc là hiểu ngay. Ví dụ: `PaymentStrategy`, `OrderBuilder`, `DatabaseFactory`. Đừng đặt là `PaymentMethod` hay `MakeOrder`.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Hiểu VẤN ĐỀ trước khi dùng Pattern:** 
+>    Tuyệt đối KHÔNG học xong pattern rồi cố tình "nhét" nó vào code. Nếu code đang dùng lệnh `if-else` rất ngắn gọn và dễ hiểu, hãy cứ dùng `if-else`. Chỉ xài Strategy khi đống `if-else` đó dài hàng trăm dòng và thường xuyên phải sửa đổi.
+>
+> 2. **KISS (Keep It Simple, Stupid):**
+>    Design pattern làm code chuyên nghiệp hơn, nhưng cũng làm hệ thống **phức tạp hơn** (vì phải sinh ra nhiều class, nhiều interface). Đừng biến lợn lành thành lợn què.
+>
+> 3. **Pattern là bộ khung, không phải thư viện:**
+>    Pattern là khái niệm. Bạn không thể import kiểu `import Singleton` được. Bạn phải tự code nó theo logic của dự án.
+>
+> 4. **Biết cách gọi tên:**
+>    Đặt tên class có chứa tên Pattern giúp đồng nghiệp đọc là hiểu ngay. Ví dụ: `PaymentStrategy`, `OrderBuilder`, `DatabaseFactory`. Đừng đặt là `PaymentMethod` hay `MakeOrder`.
 
 1. **Understand the PROBLEM before applying the Pattern:** 
    Never learn a pattern and forcefully wedge it into your code. If a simple `if-else` statement is clean and readable, retain it. Only introduce a Strategy pattern when that `if-else` block becomes unmanageable and violates the Open/Closed Principle.
@@ -412,15 +380,10 @@ channel.upload_video("Mastering Design Patterns")
 
 ### Common Pitfalls
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Singleton lạm dụng (Singleton Abuse):** Dùng Singleton thay cho Biến toàn cục (Global Variable) dẫn đến bug cực khó fix khi làm việc với Multi-threading.
-2. **Factory lạm dụng:** Lớp nào cũng tạo Factory dù chỉ có đúng 1 con (Over-engineering).
-3. **Cố chấp tự viết tay:** Các Framework hiện tại (Spring, Django, React) đều đã tích hợp sẵn cực nhiều Pattern. Đừng "phát minh lại bánh xe".
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Singleton lạm dụng (Singleton Abuse):** Dùng Singleton thay cho Biến toàn cục (Global Variable) dẫn đến bug cực khó fix khi làm việc với Multi-threading.
+> 2. **Factory lạm dụng:** Lớp nào cũng tạo Factory dù chỉ có đúng 1 con (Over-engineering).
+> 3. **Cố chấp tự viết tay:** Các Framework hiện tại (Spring, Django, React) đều đã tích hợp sẵn cực nhiều Pattern. Đừng "phát minh lại bánh xe".
 
 1. **Singleton Abuse:** Utilizing Singletons as a substitute for Global Variables leads to severe, difficult-to-trace bugs in multi-threaded environments.
 2. **Factory Overuse:** Implementing Factories for classes that only ever have a single implementation (Over-engineering).
@@ -431,21 +394,16 @@ channel.upload_video("Mastering Design Patterns")
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Nếu bạn dùng các Framework hiện đại, bạn đang dùng Pattern hàng ngày mà không nhận ra:
-
-| Tên Framework/Thư viện | Pattern đang dùng | Giải thích |
-|---|---|---|
-| **Spring Boot (Java)** | **Singleton** | Các class đánh dấu `@Service`, `@Repository` mặc định là Singleton. |
-| **Spring Boot (Java)** | **Observer** | Cơ chế ApplicationEvent và `@EventListener`. |
-| **ReactJS (JS/TS)** | **Observer** | Cơ chế State và Component re-render. |
-| **Django (Python)** | **Template Method** | Các Class-Based Views (CBV) định nghĩa khung sẵn, bạn chỉ việc override hàm `get()`, `post()`. |
-| **Lombok (Java)** | **Builder** | Thẻ `@Builder` tự động sinh ra toàn bộ code Builder Pattern. |
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nếu bạn dùng các Framework hiện đại, bạn đang dùng Pattern hàng ngày mà không nhận ra:
+>
+> | Tên Framework/Thư viện | Pattern đang dùng | Giải thích |
+> |---|---|---|
+> | **Spring Boot (Java)** | **Singleton** | Các class đánh dấu `@Service`, `@Repository` mặc định là Singleton. |
+> | **Spring Boot (Java)** | **Observer** | Cơ chế ApplicationEvent và `@EventListener`. |
+> | **ReactJS (JS/TS)** | **Observer** | Cơ chế State và Component re-render. |
+> | **Django (Python)** | **Template Method** | Các Class-Based Views (CBV) định nghĩa khung sẵn, bạn chỉ việc override hàm `get()`, `post()`. |
+> | **Lombok (Java)** | **Builder** | Thẻ `@Builder` tự động sinh ra toàn bộ code Builder Pattern. |
 
 If you utilize modern frameworks, you interact with Design Patterns daily:
 
@@ -460,5 +418,5 @@ If you utilize modern frameworks, you interact with Design Patterns daily:
 ---
 
 ## Related Topics
-- Next, explore how Design Patterns heavily rely on the **[SOLID Principles](./solid-principles.md)** to achieve optimal decoupling.
-- Review foundational object-oriented concepts at **[OOP Principles](./oop-principles.md)**.
+- Next, explore how Design Patterns heavily rely on the **[[solid-principles]]** to achieve optimal decoupling.
+- Review foundational object-oriented concepts at **[[oop-principles]]**.

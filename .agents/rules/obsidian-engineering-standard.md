@@ -76,16 +76,12 @@ Utilize native Obsidian Callouts to structure reading visually:
 
 - Primary language: **Formal, high-precision technical English**.
 - **No Emojis or Cartoonish Icons**: Strictly avoid all emojis (`🇻🇳`, `🧭`, `🏛️`, `🚀`, `💡`, `📅`, `🎯`, `⚡`, etc.) in titles, headings, summaries, and callouts to maintain an understated, executive-level editorial aesthetic.
-- Vietnamese translation: Must be natural, professional, and placed immediately below the section heading inside an HTML `<details>` toggle styled by `.obsidian/snippets/luxury.css`:
-  ```html
-  <details>
-  <summary>Vietnamese Translation</summary>
-  <br>
-
-  [Bản dịch tiếng Việt văn phong kỹ sư chuyên nghiệp]
-
-  </details>
+- Vietnamese translation: Must be natural, professional, and placed immediately below the section heading inside a native Obsidian collapsible callout:
+  ```markdown
+  > [!NOTE]- Vietnamese Translation
+  > [Bản dịch tiếng Việt văn phong kỹ sư chuyên nghiệp, mỗi dòng bắt đầu bằng '> ']
   ```
+  *(Using `> [!NOTE]-` guarantees native collapsible behavior in Obsidian Live Preview and Reading views without HTML layout breakage or unformatted Markdown).*
 - **Rule for Terms**: Keep standard industry terminology intact (e.g., *Thread Pool*, *Connection Pool*, *Saga Orchestrator*, *Deadlock*, *Cache Stampede*, *P99 Latency*).
 
 ---

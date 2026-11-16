@@ -1,12 +1,20 @@
+---
+title: "Next.js Caching and Data Fetching"
+date: 2026-11-16
+tags:
+  - module/04-frontend-engineering
+  - 03-nextjs/caching-and-data-fetching
+aliases:
+  - caching-and-data-fetching
+difficulty: Intermediate
+status: Evergreen
+module: "04-frontend-engineering"
+---
+
 # Next.js Caching and Data Fetching
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Hướng dẫn toàn diện về kiến trúc caching 4 tầng của Next.js App Router, bao gồm Request Memoization, Data Cache, Full Route Cache, và Router Cache. Việc hiểu rõ các tầng này — và cách xóa bỏ bộ nhớ đệm (invalidate) — là điều bắt buộc để xây dựng ứng dụng Next.js vừa nhanh vừa chính xác.
-
-</details>
 
 > **Summary**: A comprehensive guide to Next.js App Router's 4-layer caching architecture, covering Request Memoization, Data Cache, Full Route Cache, and Router Cache. Understanding these layers — and how to invalidate them — is essential for building fast, correct Next.js applications.
 
@@ -14,17 +22,12 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Khi bạn vào quán phở (Next.js):
-1. **Request Memoization**: Vợ bạn, con bạn, và bạn cùng hô to "Cho 3 bát phở bò!". Thay vì ghi thành 3 tờ order riêng biệt đưa vào bếp, người bồi bàn thông minh chỉ ghi 1 tờ "3 phở bò". (Gộp các lệnh gọi API giống hệt nhau trong 1 lần tải trang).
-2. **Data Cache**: Bếp trưởng hầm sẵn một nồi nước dùng khổng lồ để đó. Cứ ai gọi phở bò là múc ra ngay, không phải hầm lại từ đầu. (Lưu dữ liệu gọi từ Database để xài lại nhiều lần).
-3. **Full Route Cache**: Quán in sẵn 100 tờ menu để phát cho khách. Khách mới vào cứ lấy menu đã in sẵn mà xem, không phải đánh máy in lại từ đầu. (Lưu nguyên trang HTML).
-4. **Router Cache**: Bạn nhét tờ menu vào túi quần. Lần sau quay lại quán, bạn lấy menu trong túi ra xem luôn không cần xin bồi bàn nữa. (Trình duyệt tự lưu các trang đã xem để bấm Back/Forward lập tức).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Khi bạn vào quán phở (Next.js):
+> 1. **Request Memoization**: Vợ bạn, con bạn, và bạn cùng hô to "Cho 3 bát phở bò!". Thay vì ghi thành 3 tờ order riêng biệt đưa vào bếp, người bồi bàn thông minh chỉ ghi 1 tờ "3 phở bò". (Gộp các lệnh gọi API giống hệt nhau trong 1 lần tải trang).
+> 2. **Data Cache**: Bếp trưởng hầm sẵn một nồi nước dùng khổng lồ để đó. Cứ ai gọi phở bò là múc ra ngay, không phải hầm lại từ đầu. (Lưu dữ liệu gọi từ Database để xài lại nhiều lần).
+> 3. **Full Route Cache**: Quán in sẵn 100 tờ menu để phát cho khách. Khách mới vào cứ lấy menu đã in sẵn mà xem, không phải đánh máy in lại từ đầu. (Lưu nguyên trang HTML).
+> 4. **Router Cache**: Bạn nhét tờ menu vào túi quần. Lần sau quay lại quán, bạn lấy menu trong túi ra xem luôn không cần xin bồi bàn nữa. (Trình duyệt tự lưu các trang đã xem để bấm Back/Forward lập tức).
 
 When you go to a Pho restaurant (Next.js):
 1. **Request Memoization**: You, your wife, and your child all shout "One beef pho!" simultaneously. Instead of writing 3 separate order tickets for the kitchen, the smart waiter writes one ticket for "3 beef pho". (Deduplicating identical API calls during a single page load).
@@ -36,18 +39,13 @@ When you go to a Pho restaurant (Next.js):
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-App Router của Next.js áp dụng một hệ thống lưu trữ đệm (cache) tự động và cực kỳ mạnh mẽ ở 4 cấp độ khác nhau. Hệ thống này được thiết kế để ứng dụng đạt **hiệu năng tối đa theo mặc định**, và lập trình viên phải chủ động "tắt" cache (opt-out) ở những chỗ dữ liệu cần cập nhật liên tục (dynamic).
-
-**Phân loại:**
-- **Loại**: Kiến trúc Caching ở cấp độ Framework.
-- **Framework**: Next.js 13+ (App Router).
-- **Các tầng cache**: Request Memoization, Data Cache, Full Route Cache, Router Cache.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> App Router của Next.js áp dụng một hệ thống lưu trữ đệm (cache) tự động và cực kỳ mạnh mẽ ở 4 cấp độ khác nhau. Hệ thống này được thiết kế để ứng dụng đạt **hiệu năng tối đa theo mặc định**, và lập trình viên phải chủ động "tắt" cache (opt-out) ở những chỗ dữ liệu cần cập nhật liên tục (dynamic).
+>
+> **Phân loại:**
+> - **Loại**: Kiến trúc Caching ở cấp độ Framework.
+> - **Framework**: Next.js 13+ (App Router).
+> - **Các tầng cache**: Request Memoization, Data Cache, Full Route Cache, Router Cache.
 
 Next.js App Router implements an aggressive, multi-layered caching system that automatically caches data and rendered output at four distinct levels. This system is designed for maximum performance by default, with explicit opt-out mechanisms for dynamic content.
 
@@ -71,19 +69,14 @@ graph TD
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Nếu không có cache, mỗi lần người dùng tải trang, máy chủ đều phải vẽ lại toàn bộ giao diện và chọc vào Database để lấy dữ liệu. Việc này làm máy chủ quá tải và tốc độ phản hồi cực chậm (TTFB cao).
-
-Kiến trúc 4 tầng giải quyết các bài toán sau:
-- 5 component cùng gọi 1 API? -> **Request Memoization** gộp làm 1.
-- Nhiều user cùng truy cập 1 bài báo? -> **Data Cache** lấy kết quả từ bộ nhớ, không chọc Database.
-- 10.000 người vào trang chủ cùng lúc? -> **Full Route Cache** ném thẳng file HTML đã tạo sẵn ra ngoài.
-- User bấm nút Back (quay lại)? -> **Router Cache** hiện ngay lập tức mà không cần hỏi Server.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nếu không có cache, mỗi lần người dùng tải trang, máy chủ đều phải vẽ lại toàn bộ giao diện và chọc vào Database để lấy dữ liệu. Việc này làm máy chủ quá tải và tốc độ phản hồi cực chậm (TTFB cao).
+>
+> Kiến trúc 4 tầng giải quyết các bài toán sau:
+> - 5 component cùng gọi 1 API? -> **Request Memoization** gộp làm 1.
+> - Nhiều user cùng truy cập 1 bài báo? -> **Data Cache** lấy kết quả từ bộ nhớ, không chọc Database.
+> - 10.000 người vào trang chủ cùng lúc? -> **Full Route Cache** ném thẳng file HTML đã tạo sẵn ra ngoài.
+> - User bấm nút Back (quay lại)? -> **Router Cache** hiện ngay lập tức mà không cần hỏi Server.
 
 Without caching, every page request would require full server-side rendering and database queries, resulting in poor TTFB and wasted compute resources.
 
@@ -102,14 +95,9 @@ The trade-off is complexity: developers must understand which caches are active 
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Lập trình viên mới làm Next.js hay than phiền: "Tôi thêm bài viết mới vào Database rồi mà ra trang chủ F5 chục lần vẫn không thấy cập nhật?". Đó là do họ gọi `fetch` mà không cấu hình. Mặc định Next.js sẽ lưu cache vĩnh viễn!
-Hiểu về Caching giúp bạn chủ động ra lệnh: "Đừng lưu cache chỗ này", hoặc "Lưu cache 60 giây", hoặc "Lưu đi, khi nào tao bảo xóa (revalidateTag) thì mới xóa".
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Lập trình viên mới làm Next.js hay than phiền: "Tôi thêm bài viết mới vào Database rồi mà ra trang chủ F5 chục lần vẫn không thấy cập nhật?". Đó là do họ gọi `fetch` mà không cấu hình. Mặc định Next.js sẽ lưu cache vĩnh viễn!
+> Hiểu về Caching giúp bạn chủ động ra lệnh: "Đừng lưu cache chỗ này", hoặc "Lưu cache 60 giây", hoặc "Lưu đi, khi nào tao bảo xóa (revalidateTag) thì mới xóa".
 
 ### Without understanding caching
 
@@ -158,16 +146,11 @@ export default async function PostsPage() {
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Blog / Tin tức**: Sinh HTML tĩnh (Static) một lần, lưu cache vĩnh viễn, khi nào Editor đăng bài mới thì dùng webhook chọc vào để xóa cache bài đó (Tag-based invalidation).
-2. **Sàn Thương mại điện tử**: Cache danh mục sản phẩm 60 giây (ISR).
-3. **Dashboard Admin**: Luôn để `cache: "no-store"` vì dữ liệu phải chuẩn xác từng giây (Real-time).
-4. **Trang cá nhân (Profile)**: Vì mỗi user thấy một nội dung khác nhau nên sẽ dùng `cookies()`. Next.js thấy `cookies()` sẽ tự động TẮT Full Route Cache.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Blog / Tin tức**: Sinh HTML tĩnh (Static) một lần, lưu cache vĩnh viễn, khi nào Editor đăng bài mới thì dùng webhook chọc vào để xóa cache bài đó (Tag-based invalidation).
+> 2. **Sàn Thương mại điện tử**: Cache danh mục sản phẩm 60 giây (ISR).
+> 3. **Dashboard Admin**: Luôn để `cache: "no-store"` vì dữ liệu phải chuẩn xác từng giây (Real-time).
+> 4. **Trang cá nhân (Profile)**: Vì mỗi user thấy một nội dung khác nhau nên sẽ dùng `cookies()`. Next.js thấy `cookies()` sẽ tự động TẮT Full Route Cache.
 
 1. **Blog / CMS** — Static Generation with on-demand revalidation via webhook (tag-based cache invalidation).
 2. **E-commerce product catalog** — ISR with 60-second revalidation; immediate invalidation on price changes via Server Actions.
@@ -185,16 +168,11 @@ export default async function PostsPage() {
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Request Memoization**: Kéo dài trong đúng 1 lần tải trang. Nó tự phát hiện nếu bạn gọi `fetch('api/user')` 5 lần thì nó chỉ mạng gọi đúng 1 lần, 4 lần sau nó trả kết quả từ RAM ra.
-2. **Data Cache**: Lưu lại kết quả gọi API để xài cho các User khác và các lần tải trang sau. Xóa đi bằng cách gọi `revalidateTag()`.
-3. **Full Route Cache**: Sinh ra ở lúc Build. Trừ phi code bạn có các hàm "động" như `cookies()`, `headers()`, hay `searchParams` thì Next.js mới không thèm lưu cache trang đó.
-4. **Router Cache**: Nằm trên trình duyệt. Khi bạn chuyển trang qua lại, nó giữ sẵn HTML của trang trước đó trong khoảng 30s đến 5 phút để chuyển về siêu nhanh.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Request Memoization**: Kéo dài trong đúng 1 lần tải trang. Nó tự phát hiện nếu bạn gọi `fetch('api/user')` 5 lần thì nó chỉ mạng gọi đúng 1 lần, 4 lần sau nó trả kết quả từ RAM ra.
+> 2. **Data Cache**: Lưu lại kết quả gọi API để xài cho các User khác và các lần tải trang sau. Xóa đi bằng cách gọi `revalidateTag()`.
+> 3. **Full Route Cache**: Sinh ra ở lúc Build. Trừ phi code bạn có các hàm "động" như `cookies()`, `headers()`, hay `searchParams` thì Next.js mới không thèm lưu cache trang đó.
+> 4. **Router Cache**: Nằm trên trình duyệt. Khi bạn chuyển trang qua lại, nó giữ sẵn HTML của trang trước đó trong khoảng 30s đến 5 phút để chuyển về siêu nhanh.
 
 ### Layer 1: Request Memoization
 
@@ -284,13 +262,8 @@ export async function updatePost() {
 
 ## Layer 6: Code Templates and Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Sử dụng `<Suspense>` để chia nhỏ trang Dashboard. Từng phần (Revenue, Orders, Products) sẽ gọi API độc lập và hiện ra ngay khi có dữ liệu (Streaming). Không phần nào phải chờ phần nào.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Sử dụng `<Suspense>` để chia nhỏ trang Dashboard. Từng phần (Revenue, Orders, Products) sẽ gọi API độc lập và hiện ra ngay khi có dữ liệu (Streaming). Không phần nào phải chờ phần nào.
 
 ### Streaming Dashboard with Suspense
 
@@ -339,6 +312,6 @@ export async function RevenueChart() {
 
 ## Related Topics
 
-- [App Router & React Server Components](./app-router-rsc.md) — The component model that this caching system serves.
-- [Web Performance & Core Web Vitals](../01-web-fundamentals/web-performance-vitals.md) — How caching impacts TTFB and LCP.
-- [State Management Patterns](../02-reactjs/state-management-patterns.md) — Client-side caching (React Query) vs. server-side caching (Next.js).
+- [[app-router-rsc|App Router & React Server Components]] — The component model that this caching system serves.
+- [[web-performance-vitals|Web Performance & Core Web Vitals]] — How caching impacts TTFB and LCP.
+- [[state-management-patterns]] — Client-side caching (React Query) vs. server-side caching (Next.js).

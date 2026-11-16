@@ -1,12 +1,20 @@
+---
+title: "JPA Performance Tuning"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 03-high-performance-data/jpa-performance-tuning
+aliases:
+  - jpa-performance-tuning
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # JPA Performance Tuning
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Các kỹ thuật nâng cao để giải quyết bài toán N+1 Query, tối ưu hóa bộ nhớ bằng DTO projections, cấu hình batching cho JDBC và xử lý an toàn các tập dữ liệu lớn trong Spring Data JPA.
-
-</details>
 
 > **Summary**: Advanced techniques for solving the N+1 query problem, optimizing memory usage with DTO projections, configuring JDBC batching, and handling large datasets safely in Spring Data JPA.
 
@@ -14,16 +22,11 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn (JPA) được giao nhiệm vụ đi siêu thị mua 10 lốc sữa.
-- **Cách người ngốc làm (N+1 Query)**: Bạn chạy vào siêu thị lấy 1 lốc sữa mang ra tính tiền. Rồi bạn lại chạy vào lấy lốc thứ 2 mang ra tính tiền. Bạn chạy ra chạy vào 10 lần. Bạn sẽ gục ngã vì mệt mỏi!
-- **Cách người khôn làm (Fetch JOIN)**: Bạn lấy 1 cái xe đẩy, nhét cả 10 lốc sữa vào rồi mang ra tính tiền 1 lần duy nhất.
-Tương tự như vậy, nếu bạn cần lấy danh sách "Bài viết" và "Bình luận" của bài viết đó, đừng bắt Database chạy 1 câu query để lấy Bài viết, rồi chạy thêm N câu query để lấy Bình luận. Hãy gộp nó lại thành 1 chuyến xe đẩy!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn (JPA) được giao nhiệm vụ đi siêu thị mua 10 lốc sữa.
+> - **Cách người ngốc làm (N+1 Query)**: Bạn chạy vào siêu thị lấy 1 lốc sữa mang ra tính tiền. Rồi bạn lại chạy vào lấy lốc thứ 2 mang ra tính tiền. Bạn chạy ra chạy vào 10 lần. Bạn sẽ gục ngã vì mệt mỏi!
+> - **Cách người khôn làm (Fetch JOIN)**: Bạn lấy 1 cái xe đẩy, nhét cả 10 lốc sữa vào rồi mang ra tính tiền 1 lần duy nhất.
+> Tương tự như vậy, nếu bạn cần lấy danh sách "Bài viết" và "Bình luận" của bài viết đó, đừng bắt Database chạy 1 câu query để lấy Bài viết, rồi chạy thêm N câu query để lấy Bình luận. Hãy gộp nó lại thành 1 chuyến xe đẩy!
 
 Imagine you (JPA) are tasked with buying 10 packs of milk from the supermarket.
 - **The Foolish Way (N+1 Query)**: You run into the store, grab 1 pack, and go to the cashier. Then you run back in, grab the 2nd pack, and go to the cashier. You run back and forth 10 times. You will collapse from exhaustion!
@@ -34,20 +37,15 @@ Similarly, if you need to fetch a list of "Posts" and their "Comments", don't fo
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Tối ưu hiệu năng JPA** bao gồm việc cấu hình Hibernate (trình cung cấp JPA) và cấu trúc lại các mối quan hệ (Entity) cũng như câu lệnh truy vấn để giảm thiểu tối đa số chuyến đi khứ hồi đến database và lượng RAM tiêu thụ.
-- **N+1 Problem**: Chạy 1 câu lệnh để lấy danh sách thực thể, sau đó tự động đẻ ra $N$ câu lệnh phụ để lấy các bảng liên kết (lazy-loaded).
-- **EntityGraphs / Fetch JOINs**: Giải pháp để lấy thực thể gốc và các bảng liên kết của nó chỉ trong 1 câu SQL `JOIN` duy nhất.
-- **JDBC Batching**: Gom nhiều câu lệnh `INSERT` hoặc `UPDATE` thành 1 chuyến hàng duy nhất gửi xuống Database.
-
-**Phân loại:**
-- **Loại**: Truy xuất Dữ liệu / Tối ưu Hiệu năng.
-- **Framework**: Spring Data JPA / Hibernate.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Tối ưu hiệu năng JPA** bao gồm việc cấu hình Hibernate (trình cung cấp JPA) và cấu trúc lại các mối quan hệ (Entity) cũng như câu lệnh truy vấn để giảm thiểu tối đa số chuyến đi khứ hồi đến database và lượng RAM tiêu thụ.
+> - **N+1 Problem**: Chạy 1 câu lệnh để lấy danh sách thực thể, sau đó tự động đẻ ra $N$ câu lệnh phụ để lấy các bảng liên kết (lazy-loaded).
+> - **EntityGraphs / Fetch JOINs**: Giải pháp để lấy thực thể gốc và các bảng liên kết của nó chỉ trong 1 câu SQL `JOIN` duy nhất.
+> - **JDBC Batching**: Gom nhiều câu lệnh `INSERT` hoặc `UPDATE` thành 1 chuyến hàng duy nhất gửi xuống Database.
+>
+> **Phân loại:**
+> - **Loại**: Truy xuất Dữ liệu / Tối ưu Hiệu năng.
+> - **Framework**: Spring Data JPA / Hibernate.
 
 **JPA Performance Tuning** involves configuring Hibernate (the JPA provider) and structuring entity relationships and queries to minimize database round-trips and memory consumption.
 - **N+1 Problem**: Executing 1 query to fetch a list of entities, and then $N$ additional queries to fetch their lazy-loaded associations.
@@ -62,15 +60,10 @@ Similarly, if you need to fetch a list of "Posts" and their "Comments", don't fo
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Một ORM (như JPA/Hibernate) cố gắng map các bảng quan hệ vào các object Java. Nếu một bài `Post` có nhiều `Comment`, khi bạn gọi hàm `post.getComments()`, ORM có thể bí mật bắn ra một câu query xuống Database.
-
-Khi dev chạy thử ở máy cá nhân với 10 dòng dữ liệu, lỗi N+1 chỉ tốn 5ms và không ai nhận ra. Nhưng khi lên Production với 10,000 dòng dữ liệu, một lần gọi API sẽ kích hoạt 10,001 câu truy vấn SQL liên tiếp, khiến CPU Database đạt 100% và API bị Timeout sập luôn.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Một ORM (như JPA/Hibernate) cố gắng map các bảng quan hệ vào các object Java. Nếu một bài `Post` có nhiều `Comment`, khi bạn gọi hàm `post.getComments()`, ORM có thể bí mật bắn ra một câu query xuống Database.
+>
+> Khi dev chạy thử ở máy cá nhân với 10 dòng dữ liệu, lỗi N+1 chỉ tốn 5ms và không ai nhận ra. Nhưng khi lên Production với 10,000 dòng dữ liệu, một lần gọi API sẽ kích hoạt 10,001 câu truy vấn SQL liên tiếp, khiến CPU Database đạt 100% và API bị Timeout sập luôn.
 
 An ORM (Object-Relational Mapper) attempts to map relational tables to Java object graphs. If you have a `Post` entity that has many `Comment` entities, calling `post.getComments()` might trigger a stealthy database query. 
 
@@ -80,14 +73,9 @@ In a local environment with 10 rows of data, N+1 queries take 5ms and are invisi
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Không tối ưu: `findAll()` gọi 1 lệnh lấy 1000 Tác giả. Vòng lặp for gọi `.getBooks()` đẻ ra thêm 1000 lệnh lấy sách. Tổng cộng 1001 lệnh.
-Có tối ưu: Thêm `@EntityGraph` (hoặc viết `JOIN FETCH`). Nó báo Hibernate làm ơn gộp bảng Sách vào luôn. Tổng cộng chỉ chạy 1 câu query.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Không tối ưu: `findAll()` gọi 1 lệnh lấy 1000 Tác giả. Vòng lặp for gọi `.getBooks()` đẻ ra thêm 1000 lệnh lấy sách. Tổng cộng 1001 lệnh.
+> Có tối ưu: Thêm `@EntityGraph` (hoặc viết `JOIN FETCH`). Nó báo Hibernate làm ơn gộp bảng Sách vào luôn. Tổng cộng chỉ chạy 1 câu query.
 
 ### Without Tuning (The N+1 Nightmare)
 ```java
@@ -125,19 +113,14 @@ for (Author author : authors) {
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **API Dashboard**: Cần lấy cục dữ liệu to (Users + Orders + Items). Bắt buộc dùng `@EntityGraph` để chống N+1.
-2. **Chuyển đổi dữ liệu (Import CSV)**: Import 50,000 dòng. Bắt buộc dùng JDBC Batching và gọi `entityManager.clear()` để dọn dẹp RAM, nếu không sẽ bị Out Of Memory (OOM).
-3. **Xuất báo cáo (Export Excel)**: Xuất 1 triệu dòng ra file. Bắt buộc dùng JPA Streaming (`Stream<Entity>`) thay vì trả về `List` (List sẽ nạp 1 triệu đối tượng vào RAM và gây nổ server).
-
-**Không nên làm**:
-- **Dùng `FetchType.EAGER`**: Tuyệt đối không dùng `EAGER` cho `@OneToMany` hoặc `@ManyToOne`. Nó ép JPA luôn luôn JOIN bảng, kể cả khi bạn không hề cần dữ liệu con, dẫn đến việc lấy dư thừa hàng núi dữ liệu. Hãy luôn dùng `LAZY` và tự fetch khi cần.
-- **Gọi `.saveAll()` cho 100,000 thực thể mà không có batching**: Nó sẽ nổ RAM JVM vì Persistence Context của Hibernate sẽ theo dõi trạng thái của từng đối tượng một.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **API Dashboard**: Cần lấy cục dữ liệu to (Users + Orders + Items). Bắt buộc dùng `@EntityGraph` để chống N+1.
+> 2. **Chuyển đổi dữ liệu (Import CSV)**: Import 50,000 dòng. Bắt buộc dùng JDBC Batching và gọi `entityManager.clear()` để dọn dẹp RAM, nếu không sẽ bị Out Of Memory (OOM).
+> 3. **Xuất báo cáo (Export Excel)**: Xuất 1 triệu dòng ra file. Bắt buộc dùng JPA Streaming (`Stream<Entity>`) thay vì trả về `List` (List sẽ nạp 1 triệu đối tượng vào RAM và gây nổ server).
+>
+> **Không nên làm**:
+> - **Dùng `FetchType.EAGER`**: Tuyệt đối không dùng `EAGER` cho `@OneToMany` hoặc `@ManyToOne`. Nó ép JPA luôn luôn JOIN bảng, kể cả khi bạn không hề cần dữ liệu con, dẫn đến việc lấy dư thừa hàng núi dữ liệu. Hãy luôn dùng `LAZY` và tự fetch khi cần.
+> - **Gọi `.saveAll()` cho 100,000 thực thể mà không có batching**: Nó sẽ nổ RAM JVM vì Persistence Context của Hibernate sẽ theo dõi trạng thái của từng đối tượng một.
 
 1. **Dashboard APIs**: Fetching complex aggregates (Users + Orders + Items). Must use `@EntityGraph` to prevent N+1.
 2. **Data Migration / CSV Import**: Inserting 50,000 rows. Must use JDBC Batching and `entityManager.clear()` to prevent OOM.
@@ -151,23 +134,18 @@ for (Author author : authors) {
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Thực tiễn tốt nhất**:
-1. **Luôn dùng `FetchType.LAZY`**: Chuyển toàn bộ `@ManyToOne` và `@OneToOne` sang `LAZY` (mặc định của Spring là `EAGER`).
-2. **Bắt lỗi N+1 tự động**: Cài thư viện `datasource-proxy` hoặc `Hypersistence Optimizer` trên môi trường dev. Nếu nó thấy có N+1 query, nó sẽ quăng lỗi đỏ chót bắt dev sửa ngay lập tức.
-3. **DTO Projections thay vì Entity**: Nếu bạn chỉ cần ID và Tiêu đề bài viết, đừng lấy cả cục `Post` chứa nội dung. Khai báo một Record `PostSummaryDto` và viết `SELECT new com.example.PostSummaryDto(p.id, p.title) FROM Post p`.
-4. **Dùng `@Transactional(readOnly = true)`**: Với các API chỉ đọc (GET), thêm cái này vào để Hibernate không cần lưu Snapshot rác để theo dõi thay đổi (Dirty checking), tiết kiệm cực nhiều RAM.
-
-**Cạm bẫy (Pitfalls)**:
-1. **Phân trang (Pagination) cùng lúc với `JOIN FETCH` mảng (Collection)**: Nếu bạn JOIN bảng Con, dữ liệu trả về sẽ bị nhân bản (Cartesian). Hibernate sẽ không thể dùng `LIMIT/OFFSET` dưới SQL được nữa. Thay vào đó, nó lôi TOÀN BỘ dữ liệu lên RAM rồi cắt trang bằng Java. Nổ RAM là cái chắc!
-   - *Cách sửa*: Thay vì JOIN FETCH, hãy gắn `@BatchSize(size = 50)` lên trên mảng `@OneToMany`.
-2. **Khóa chính `IDENTITY` làm vô hiệu hóa Batching**: Nếu bạn dùng `@GeneratedValue(strategy = GenerationType.IDENTITY)` (thường thấy ở MySQL), Hibernate sẽ phải `INSERT` từng dòng một để lấy được ID do MySQL sinh ra. Batching bị vô hiệu hóa!
-   - *Cách sửa*: Dùng `GenerationType.SEQUENCE` (PostgreSQL) hoặc dùng khóa chính UUID.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Thực tiễn tốt nhất**:
+> 1. **Luôn dùng `FetchType.LAZY`**: Chuyển toàn bộ `@ManyToOne` và `@OneToOne` sang `LAZY` (mặc định của Spring là `EAGER`).
+> 2. **Bắt lỗi N+1 tự động**: Cài thư viện `datasource-proxy` hoặc `Hypersistence Optimizer` trên môi trường dev. Nếu nó thấy có N+1 query, nó sẽ quăng lỗi đỏ chót bắt dev sửa ngay lập tức.
+> 3. **DTO Projections thay vì Entity**: Nếu bạn chỉ cần ID và Tiêu đề bài viết, đừng lấy cả cục `Post` chứa nội dung. Khai báo một Record `PostSummaryDto` và viết `SELECT new com.example.PostSummaryDto(p.id, p.title) FROM Post p`.
+> 4. **Dùng `@Transactional(readOnly = true)`**: Với các API chỉ đọc (GET), thêm cái này vào để Hibernate không cần lưu Snapshot rác để theo dõi thay đổi (Dirty checking), tiết kiệm cực nhiều RAM.
+>
+> **Cạm bẫy (Pitfalls)**:
+> 1. **Phân trang (Pagination) cùng lúc với `JOIN FETCH` mảng (Collection)**: Nếu bạn JOIN bảng Con, dữ liệu trả về sẽ bị nhân bản (Cartesian). Hibernate sẽ không thể dùng `LIMIT/OFFSET` dưới SQL được nữa. Thay vào đó, nó lôi TOÀN BỘ dữ liệu lên RAM rồi cắt trang bằng Java. Nổ RAM là cái chắc!
+>    - *Cách sửa*: Thay vì JOIN FETCH, hãy gắn `@BatchSize(size = 50)` lên trên mảng `@OneToMany`.
+> 2. **Khóa chính `IDENTITY` làm vô hiệu hóa Batching**: Nếu bạn dùng `@GeneratedValue(strategy = GenerationType.IDENTITY)` (thường thấy ở MySQL), Hibernate sẽ phải `INSERT` từng dòng một để lấy được ID do MySQL sinh ra. Batching bị vô hiệu hóa!
+>    - *Cách sửa*: Dùng `GenerationType.SEQUENCE` (PostgreSQL) hoặc dùng khóa chính UUID.
 
 ### Best Practices
 1. **Always use `FetchType.LAZY`**: Change all `@ManyToOne` and `@OneToOne` to `LAZY` (they are `EAGER` by default).
@@ -185,13 +163,8 @@ for (Author author : authors) {
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là 2 đoạn code kinh điển: Cấu hình Batching để Insert hàng ngàn dòng siêu tốc, và Cấu hình Stream để xuất báo cáo Excel hàng triệu dòng mà RAM chỉ tốn một chút do đọc cuốn chiếu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là 2 đoạn code kinh điển: Cấu hình Batching để Insert hàng ngàn dòng siêu tốc, và Cấu hình Stream để xuất báo cáo Excel hàng triệu dòng mà RAM chỉ tốn một chút do đọc cuốn chiếu.
 
 ### Enabling JDBC Batching (application.yml)
 
@@ -253,5 +226,5 @@ public class ExportService {
 
 ## Related Topics
 
-- [Hexagonal & DDD](../02-software-architecture/hexagonal-and-ddd.md) — Why JPA entities shouldn't leak into the domain layer.
+- [[hexagonal-and-ddd|Hexagonal & DDD]] — Why JPA entities shouldn't leak into the domain layer.
 - [Database Fundamentals](../../01-fundamentals/database/) — Indexing, B-Trees, and Isolation Levels.

@@ -1,12 +1,20 @@
+---
+title: "Kafka vs RabbitMQ at Scale"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 04-distributed-async/kafka-vs-rabbitmq-at-scale
+aliases:
+  - kafka-vs-rabbitmq-at-scale
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # Kafka vs RabbitMQ at Scale
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: So sánh kiến trúc chuyên sâu của hai Message Broker thống trị thị trường, tập trung vào ngữ nghĩa truyền tin (Dumb Broker vs Smart Broker), cách mở rộng nhóm tiêu thụ (consumer group scaling), lưu giữ nhật ký và các chiến lược xử lý hàng đợi chết (dead-letter queue).
-
-</details>
 
 > **Summary**: A deep architectural comparison of the two dominant message brokers, focusing on messaging semantics (Dumb Broker vs Smart Broker), consumer group scaling, log retention, and dead-letter queue strategies.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Kafka và RabbitMQ đều là người đưa thư nhưng cách làm việc hoàn toàn khác nhau.
-- **RabbitMQ (Giống như bưu điện)**: Bưu điện nhận thư, phân loại rất thông minh và giao tận tay cho bạn. Khi bạn nhận được thư, bưu điện coi như hoàn thành nhiệm vụ và xóa thông tin về lá thư đó. Phù hợp cho việc gửi email, xử lý ảnh chạy ngầm.
-- **Kafka (Giống như bảng tin khổng lồ)**: Nó chỉ dán các thông báo mới vào cuối bảng tin một cách mù quáng (Dumb Broker). Ai muốn đọc thì tự vác xác ra bảng tin mà đọc, và phải tự nhớ xem hôm qua mình đã đọc đến dòng thứ mấy (Offset). Nhờ vậy, Kafka chạy nhanh khủng khiếp và dữ liệu không bao giờ bị mất đi sau khi có người đọc.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Kafka và RabbitMQ đều là người đưa thư nhưng cách làm việc hoàn toàn khác nhau.
+> - **RabbitMQ (Giống như bưu điện)**: Bưu điện nhận thư, phân loại rất thông minh và giao tận tay cho bạn. Khi bạn nhận được thư, bưu điện coi như hoàn thành nhiệm vụ và xóa thông tin về lá thư đó. Phù hợp cho việc gửi email, xử lý ảnh chạy ngầm.
+> - **Kafka (Giống như bảng tin khổng lồ)**: Nó chỉ dán các thông báo mới vào cuối bảng tin một cách mù quáng (Dumb Broker). Ai muốn đọc thì tự vác xác ra bảng tin mà đọc, và phải tự nhớ xem hôm qua mình đã đọc đến dòng thứ mấy (Offset). Nhờ vậy, Kafka chạy nhanh khủng khiếp và dữ liệu không bao giờ bị mất đi sau khi có người đọc.
 
 Kafka and RabbitMQ are both message brokers but work very differently.
 - **RabbitMQ (Like a Post Office)**: It receives letters, routes them smartly, and delivers them directly to you. Once you receive the letter, the post office considers its job done and deletes the record of the letter. Great for sending emails or processing background tasks.
@@ -32,18 +35,13 @@ Kafka and RabbitMQ are both message brokers but work very differently.
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **RabbitMQ**: Một message broker mã nguồn mở tuân theo giao thức AMQP. Kiến trúc của nó dựa trên Queue (Hàng đợi), thiết kế cho độ trễ thấp, định tuyến phức tạp và dữ liệu tin nhắn tạm thời.
-- **Apache Kafka**: Một nền tảng Event Streaming phân tán. Kiến trúc của nó dựa trên Log (Nhật ký chỉ ghi thêm), thiết kế cho thông lượng khổng lồ, lưu trữ dữ liệu bền vững và khả năng phát lại (replay) sự kiện.
-
-**Phân loại:**
-- **Loại**: Phân tán Bất đồng bộ / Message Brokers.
-- **Kiến trúc**: Queue (RabbitMQ) so với Append-Only Log (Kafka).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **RabbitMQ**: Một message broker mã nguồn mở tuân theo giao thức AMQP. Kiến trúc của nó dựa trên Queue (Hàng đợi), thiết kế cho độ trễ thấp, định tuyến phức tạp và dữ liệu tin nhắn tạm thời.
+> - **Apache Kafka**: Một nền tảng Event Streaming phân tán. Kiến trúc của nó dựa trên Log (Nhật ký chỉ ghi thêm), thiết kế cho thông lượng khổng lồ, lưu trữ dữ liệu bền vững và khả năng phát lại (replay) sự kiện.
+>
+> **Phân loại:**
+> - **Loại**: Phân tán Bất đồng bộ / Message Brokers.
+> - **Kiến trúc**: Queue (RabbitMQ) so với Append-Only Log (Kafka).
 
 - **RabbitMQ**: An open-source message broker implementing the AMQP protocol. It uses a queue-based architecture designed for low-latency, complex routing, and transient messages.
 - **Apache Kafka**: A distributed event streaming platform. It uses a log-based architecture designed for high-throughput, data retention, and event replayability.
@@ -56,17 +54,12 @@ Kafka and RabbitMQ are both message brokers but work very differently.
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Các Microservices cần giao tiếp bất đồng bộ để duy trì tính độc lập và khả năng chịu lỗi.
-
-**RabbitMQ** được tạo ra cho các luồng định tuyến phức tạp và các hàng đợi tác vụ. Nếu một service cần xử lý ảnh chạy ngầm, nó ném tin nhắn vào queue, một worker sẽ lấy ra xử lý, và tin nhắn đó bị hủy.
-
-**Kafka** được LinkedIn tạo ra vì các hệ thống Message Queue truyền thống không thể chịu tải nổi lượng truy cập khổng lồ (hàng triệu lượt click website mỗi giây). Kafka lưu trữ sự kiện vĩnh viễn trên ổ cứng, cho phép nhiều hệ thống khác nhau (ví dụ: Phân tích Dữ liệu, Chống gian lận, Thanh toán) đọc cùng một tập sự kiện đó một cách hoàn toàn độc lập với tốc độ của riêng chúng.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Các Microservices cần giao tiếp bất đồng bộ để duy trì tính độc lập và khả năng chịu lỗi.
+>
+> **RabbitMQ** được tạo ra cho các luồng định tuyến phức tạp và các hàng đợi tác vụ. Nếu một service cần xử lý ảnh chạy ngầm, nó ném tin nhắn vào queue, một worker sẽ lấy ra xử lý, và tin nhắn đó bị hủy.
+>
+> **Kafka** được LinkedIn tạo ra vì các hệ thống Message Queue truyền thống không thể chịu tải nổi lượng truy cập khổng lồ (hàng triệu lượt click website mỗi giây). Kafka lưu trữ sự kiện vĩnh viễn trên ổ cứng, cho phép nhiều hệ thống khác nhau (ví dụ: Phân tích Dữ liệu, Chống gian lận, Thanh toán) đọc cùng một tập sự kiện đó một cách hoàn toàn độc lập với tốc độ của riêng chúng.
 
 Microservices need to communicate asynchronously to remain decoupled and resilient. 
 
@@ -78,14 +71,9 @@ Microservices need to communicate asynchronously to remain decoupled and resilie
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Kiến trúc RabbitMQ (Queue)**: Gửi tin -> Định tuyến vào Queue -> Consumer đọc -> Gửi cờ ACK (Xác nhận) -> Broker xóa tin.
-**Kiến trúc Kafka (Log)**: Gửi tin -> Ghi vào cuối file Log trên ổ cứng -> Consumer tự tìm vị trí để đọc -> Consumer tự lưu lại vị trí (Offset) -> Broker kệ, không xóa tin.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Kiến trúc RabbitMQ (Queue)**: Gửi tin -> Định tuyến vào Queue -> Consumer đọc -> Gửi cờ ACK (Xác nhận) -> Broker xóa tin.
+> **Kiến trúc Kafka (Log)**: Gửi tin -> Ghi vào cuối file Log trên ổ cứng -> Consumer tự tìm vị trí để đọc -> Consumer tự lưu lại vị trí (Offset) -> Broker kệ, không xóa tin.
 
 ### Architecture: RabbitMQ (Queue-based)
 1. Producer sends message to an `Exchange`.
@@ -112,27 +100,22 @@ Microservices need to communicate asynchronously to remain decoupled and resilie
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Khi nào dùng RabbitMQ**
-1. **Hàng đợi tác vụ**: Gửi email chào mừng, tạo PDF, xử lý ảnh nền.
-2. **Định tuyến phức tạp**: Gửi tin nhắn vào các queue khác nhau dựa trên các giá trị header tự động.
-3. **Hàng đợi ưu tiên**: Xử lý yêu cầu của tài khoản VIP trước tài khoản Free.
-4. **Tin nhắn trễ hẹn**: Yêu cầu gọi lại API nếu lỗi đúng 5 phút sau (dùng Delay Exchange).
-
-**Khi nào dùng Kafka**
-1. **Event Sourcing**: Lưu mọi sự thay đổi trạng thái như là một sự kiện bất biến.
-2. **Xử lý Stream**: Gom nhóm dữ liệu theo thời gian thực (ví dụ: Tính trung bình số tiền giao dịch trong khoảng thời gian cửa sổ 5 phút).
-3. **Gom Log**: Hút log từ 1000 microservice vào một mỏ dữ liệu trung tâm.
-4. **Fan-out cực lớn**: Một sự kiện `OrderPlaced` cần được 20 service khác nhau tiêu thụ độc lập mà không cần phải cấu hình các đường ống routing phức tạp.
-
-**Không nên làm**:
-- **Dùng Kafka cho các tác vụ ngầm đơn giản**: Kiến trúc Partition của Kafka khiến nó rất khó để làm các việc như "Hàng đợi ưu tiên" hoặc "Retry từng tin nhắn". RabbitMQ làm việc này tốt hơn gấp vạn lần.
-- **Dùng RabbitMQ cho Event Sourcing**: RabbitMQ sẽ xóa tin nhắn. Bạn không thể tái tạo lại lịch sử Database từ một hàng đợi của Rabbit.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Khi nào dùng RabbitMQ**
+> 1. **Hàng đợi tác vụ**: Gửi email chào mừng, tạo PDF, xử lý ảnh nền.
+> 2. **Định tuyến phức tạp**: Gửi tin nhắn vào các queue khác nhau dựa trên các giá trị header tự động.
+> 3. **Hàng đợi ưu tiên**: Xử lý yêu cầu của tài khoản VIP trước tài khoản Free.
+> 4. **Tin nhắn trễ hẹn**: Yêu cầu gọi lại API nếu lỗi đúng 5 phút sau (dùng Delay Exchange).
+>
+> **Khi nào dùng Kafka**
+> 1. **Event Sourcing**: Lưu mọi sự thay đổi trạng thái như là một sự kiện bất biến.
+> 2. **Xử lý Stream**: Gom nhóm dữ liệu theo thời gian thực (ví dụ: Tính trung bình số tiền giao dịch trong khoảng thời gian cửa sổ 5 phút).
+> 3. **Gom Log**: Hút log từ 1000 microservice vào một mỏ dữ liệu trung tâm.
+> 4. **Fan-out cực lớn**: Một sự kiện `OrderPlaced` cần được 20 service khác nhau tiêu thụ độc lập mà không cần phải cấu hình các đường ống routing phức tạp.
+>
+> **Không nên làm**:
+> - **Dùng Kafka cho các tác vụ ngầm đơn giản**: Kiến trúc Partition của Kafka khiến nó rất khó để làm các việc như "Hàng đợi ưu tiên" hoặc "Retry từng tin nhắn". RabbitMQ làm việc này tốt hơn gấp vạn lần.
+> - **Dùng RabbitMQ cho Event Sourcing**: RabbitMQ sẽ xóa tin nhắn. Bạn không thể tái tạo lại lịch sử Database từ một hàng đợi của Rabbit.
 
 ### When to use RabbitMQ
 1. **Task Queues**: Sending welcome emails, generating PDFs, background image processing.
@@ -154,21 +137,16 @@ Microservices need to communicate asynchronously to remain decoupled and resilie
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**RabbitMQ: Scale và Dead-Lettering**
-1. **Dead-Letter Exchanges (DLX)**: Nếu 1 worker lỗi 3 lần khi đọc 1 tin nhắn, hãy cấu hình đẩy nó vào DLX (Hàng đợi chết). Sẽ có đội ngũ hoặc worker khác phân tích rác ở đây.
-2. **Prefetch Count**: Tuyệt đối không để prefetch là vô cực. Nếu 1 worker kéo 10,000 tin vào RAM rồi bị crash, toàn bộ sẽ phải xử lý lại. Cài `prefetch=10` để nó làm tới đâu lấy tới đó.
-3. **Tính sẵn sàng cao**: Dùng Quorum Queues (thuật toán Raft) thay vì kiểu Mirrored Queues cổ điển.
-
-**Kafka: Partitions và Consumer Groups**
-1. **Chiến lược Phân mảnh (Partition)**: Kafka CHỈ BẢO ĐẢM THỨ TỰ TRONG CÙNG 1 PARTITION. Nếu bạn cần các sự kiện của một user cụ thể phải chạy theo đúng thứ tự, hãy dùng `userId` làm khóa của tin nhắn. Kafka sẽ nhét tất cả tin của user đó vào cùng 1 partition.
-2. **Giới hạn Scale**: Bạn không thể có số Consumer nhiều hơn số Partition. Topic có 3 part, bạn cắm 4 máy chủ vào đọc thì 1 máy sẽ ngồi chơi xơi nước. Hãy luôn khai báo dư Partition ngay từ đầu (vd: 30 partitions).
-3. **Bão Rebalance**: Nếu 1 máy chủ đọc tin nhắn và xử lý quá lâu, Kafka tưởng máy đó chết nên đuổi cổ nó ra, đẩy tin nhắn sang máy khác. Máy khác lại xử lý lâu... gây ra vòng lặp vô tận (Bão Rebalance). Hãy chắc chắn code xử lý của bạn phải chạy nhanh!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **RabbitMQ: Scale và Dead-Lettering**
+> 1. **Dead-Letter Exchanges (DLX)**: Nếu 1 worker lỗi 3 lần khi đọc 1 tin nhắn, hãy cấu hình đẩy nó vào DLX (Hàng đợi chết). Sẽ có đội ngũ hoặc worker khác phân tích rác ở đây.
+> 2. **Prefetch Count**: Tuyệt đối không để prefetch là vô cực. Nếu 1 worker kéo 10,000 tin vào RAM rồi bị crash, toàn bộ sẽ phải xử lý lại. Cài `prefetch=10` để nó làm tới đâu lấy tới đó.
+> 3. **Tính sẵn sàng cao**: Dùng Quorum Queues (thuật toán Raft) thay vì kiểu Mirrored Queues cổ điển.
+>
+> **Kafka: Partitions và Consumer Groups**
+> 1. **Chiến lược Phân mảnh (Partition)**: Kafka CHỈ BẢO ĐẢM THỨ TỰ TRONG CÙNG 1 PARTITION. Nếu bạn cần các sự kiện của một user cụ thể phải chạy theo đúng thứ tự, hãy dùng `userId` làm khóa của tin nhắn. Kafka sẽ nhét tất cả tin của user đó vào cùng 1 partition.
+> 2. **Giới hạn Scale**: Bạn không thể có số Consumer nhiều hơn số Partition. Topic có 3 part, bạn cắm 4 máy chủ vào đọc thì 1 máy sẽ ngồi chơi xơi nước. Hãy luôn khai báo dư Partition ngay từ đầu (vd: 30 partitions).
+> 3. **Bão Rebalance**: Nếu 1 máy chủ đọc tin nhắn và xử lý quá lâu, Kafka tưởng máy đó chết nên đuổi cổ nó ra, đẩy tin nhắn sang máy khác. Máy khác lại xử lý lâu... gây ra vòng lặp vô tận (Bão Rebalance). Hãy chắc chắn code xử lý của bạn phải chạy nhanh!
 
 ### RabbitMQ: Scaling and Dead-Lettering
 1. **Dead-Letter Exchanges (DLX)**: If a worker fails to process a message 3 times, configure the queue to route it to a DLX. A separate worker can inspect these poisoned messages or alert the team.
@@ -184,14 +162,9 @@ Microservices need to communicate asynchronously to remain decoupled and resilie
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- Bên RabbitMQ: Khai báo Main Queue đi kèm với các Argument cấu hình DLX. Nếu lỗi, rác tự động bay sang DLX.
-- Bên Kafka: Khai báo `@KafkaListener` với concurrency (Số luồng chạy song song).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - Bên RabbitMQ: Khai báo Main Queue đi kèm với các Argument cấu hình DLX. Nếu lỗi, rác tự động bay sang DLX.
+> - Bên Kafka: Khai báo `@KafkaListener` với concurrency (Số luồng chạy song song).
 
 ### Spring Boot: RabbitMQ Retry and Dead Letter Queue Setup
 
@@ -254,5 +227,5 @@ public class OrderKafkaListener {
 
 ## Related Topics
 
-- [Transactional Outbox Pattern](./transactional-outbox-pattern.md) — Publishing safely to Kafka/RabbitMQ.
-- [Distributed Transactions](../02-software-architecture/distributed-transactions.md) — Using brokers to coordinate Sagas.
+- [[transactional-outbox-pattern]] — Publishing safely to Kafka/RabbitMQ.
+- [[distributed-transactions]] — Using brokers to coordinate Sagas.

@@ -1,12 +1,20 @@
+---
+title: "Advanced Redis Patterns"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 03-high-performance-data/advanced-redis-patterns
+aliases:
+  - advanced-redis-patterns
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # Advanced Redis Patterns
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Các chiến lược để sử dụng Redis trong các hệ thống tải cao, giảm thiểu các lỗi liên quan đến cache (Cache Stampede, Cache Penetration), triển khai Khóa phân tán (Distributed Locks) và sử dụng các Cấu trúc dữ liệu xác suất (Probabilistic Data Structures).
-
-</details>
 
 > **Summary**: Strategies for using Redis in high-throughput environments, mitigating cache failures (Cache Stampede, Cache Penetration), implementing Distributed Locks, and utilizing Probabilistic Data Structures.
 
@@ -14,14 +22,9 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Cache Stampede (Giẫm đạp lên nhau)**: Tưởng tượng một tờ giấy thi dán trên bảng tin. 10.000 học sinh đang xem tờ giấy đó. Đột nhiên tờ giấy bị rớt xuống (Cache hết hạn). Cả 10.000 học sinh cùng một lúc chạy ùa vào phòng thầy giáo (Database) để xin tờ mới. Thầy giáo sẽ chết ngất! Giải pháp: Dùng "Ổ khóa". Chỉ cho đúng 1 lớp trưởng vào xin thầy, 9.999 bạn kia đứng ngoài cửa chờ lớp trưởng mang tờ giấy mới dán lên.
-- **Cache Penetration (Xuyên thủng)**: Ai đó liên tục hỏi bạn: "Sản phẩm mã số -999 có không?". Bạn tìm trong kho phụ (Redis) không thấy, bèn lóc cóc chạy vào kho chính (Database) tìm cũng không có. Ngày mai họ lại hỏi tiếp, bạn lại chạy vào kho chính. Cứ thế kho chính bị kiệt sức. Giải pháp: Nhớ luôn câu trả lời "Không có" vào kho phụ. Lần sau họ hỏi, bạn trả lời ngay "Không có" mà khỏi cần đi tìm.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Cache Stampede (Giẫm đạp lên nhau)**: Tưởng tượng một tờ giấy thi dán trên bảng tin. 10.000 học sinh đang xem tờ giấy đó. Đột nhiên tờ giấy bị rớt xuống (Cache hết hạn). Cả 10.000 học sinh cùng một lúc chạy ùa vào phòng thầy giáo (Database) để xin tờ mới. Thầy giáo sẽ chết ngất! Giải pháp: Dùng "Ổ khóa". Chỉ cho đúng 1 lớp trưởng vào xin thầy, 9.999 bạn kia đứng ngoài cửa chờ lớp trưởng mang tờ giấy mới dán lên.
+> - **Cache Penetration (Xuyên thủng)**: Ai đó liên tục hỏi bạn: "Sản phẩm mã số -999 có không?". Bạn tìm trong kho phụ (Redis) không thấy, bèn lóc cóc chạy vào kho chính (Database) tìm cũng không có. Ngày mai họ lại hỏi tiếp, bạn lại chạy vào kho chính. Cứ thế kho chính bị kiệt sức. Giải pháp: Nhớ luôn câu trả lời "Không có" vào kho phụ. Lần sau họ hỏi, bạn trả lời ngay "Không có" mà khỏi cần đi tìm.
 
 - **Cache Stampede (Thundering Herd)**: Imagine an exam result sheet pinned to a noticeboard. 10,000 students are looking at it. Suddenly, the sheet falls down (Cache expires). All 10,000 students rush into the teacher's office (Database) at the exact same time to ask for a new copy. The teacher will faint! Solution: Use a "Lock". Only allow the class president to enter the office to get a new copy, while the other 9,999 wait outside until it's pinned back up.
 - **Cache Penetration**: Someone keeps asking you: "Do you have product ID -999?". You check your quick-access shelf (Redis) and don't see it, so you walk all the way to the main warehouse (Database) and don't find it there either. Tomorrow they ask again, and you walk to the warehouse again. The warehouse gets exhausted. Solution: Memorize the answer "No" and put it on the quick-access shelf. Next time they ask, you instantly say "No" without walking.
@@ -30,20 +33,15 @@
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Khóa phân tán (Distributed Locks)**: Cơ chế đảm bảo rằng các thao tác xung đột không được chạy song song trên nhiều máy chủ độc lập.
-- **Cache Stampede (Dẫm đạp)**: Xảy ra khi một key cực kỳ phổ biến bị hết hạn (expire) và hàng ngàn request cùng lúc lao vào Database để lấy lại dữ liệu đó.
-- **Cache Penetration (Xuyên thủng)**: Xảy ra khi hacker cố tình gọi các ID không tồn tại (ví dụ `id=-1`). Vì nó không có thật, nó không bao giờ được lưu vào Cache, nên mọi request đều đánh thẳng vào Database.
-- **Bloom Filters**: Một cấu trúc dữ liệu xác suất siêu tiết kiệm RAM, dùng để trả lời câu hỏi: "Phần tử này có tồn tại không?" (Nó sẽ trả lời: "Chắc chắn KHÔNG" hoặc "Có thể CÓ").
-
-**Phân loại:**
-- **Loại**: Chiến lược Caching / Hệ thống phân tán.
-- **Công nghệ**: Redis, Redisson (Thư viện cho Java).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Khóa phân tán (Distributed Locks)**: Cơ chế đảm bảo rằng các thao tác xung đột không được chạy song song trên nhiều máy chủ độc lập.
+> - **Cache Stampede (Dẫm đạp)**: Xảy ra khi một key cực kỳ phổ biến bị hết hạn (expire) và hàng ngàn request cùng lúc lao vào Database để lấy lại dữ liệu đó.
+> - **Cache Penetration (Xuyên thủng)**: Xảy ra khi hacker cố tình gọi các ID không tồn tại (ví dụ `id=-1`). Vì nó không có thật, nó không bao giờ được lưu vào Cache, nên mọi request đều đánh thẳng vào Database.
+> - **Bloom Filters**: Một cấu trúc dữ liệu xác suất siêu tiết kiệm RAM, dùng để trả lời câu hỏi: "Phần tử này có tồn tại không?" (Nó sẽ trả lời: "Chắc chắn KHÔNG" hoặc "Có thể CÓ").
+>
+> **Phân loại:**
+> - **Loại**: Chiến lược Caching / Hệ thống phân tán.
+> - **Công nghệ**: Redis, Redisson (Thư viện cho Java).
 
 - **Distributed Locks**: A mechanism ensuring that mutually exclusive operations are not executed concurrently across a cluster of independent nodes.
 - **Cache Stampede (Thundering Herd)**: Occurs when a highly popular cache key expires, and thousands of concurrent requests all hit the database simultaneously to regenerate the cache.
@@ -58,15 +56,10 @@
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Chỉ dùng lệnh `GET` và `SET` trong Redis là không đủ cho các hệ thống lớn.
-- Nếu bạn có sự kiện Flash Sale và key "Tồn kho" bị hết hạn, 10.000 luồng (threads) sẽ cùng chọc vào SQL Database để truy vấn số lượng tồn kho. CPU của Database sẽ nhảy lên 100% và sập hệ thống dây chuyền.
-- Nếu bạn có 10 máy chủ (instances) cùng chạy một lệnh hẹn giờ (`Cron Job`) lúc 00:00, cả 10 máy sẽ cùng thực hiện công việc đó trừ khi bạn dùng Khóa phân tán để ép chúng phải nhường nhau (chỉ 1 máy được chạy).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Chỉ dùng lệnh `GET` và `SET` trong Redis là không đủ cho các hệ thống lớn.
+> - Nếu bạn có sự kiện Flash Sale và key "Tồn kho" bị hết hạn, 10.000 luồng (threads) sẽ cùng chọc vào SQL Database để truy vấn số lượng tồn kho. CPU của Database sẽ nhảy lên 100% và sập hệ thống dây chuyền.
+> - Nếu bạn có 10 máy chủ (instances) cùng chạy một lệnh hẹn giờ (`Cron Job`) lúc 00:00, cả 10 máy sẽ cùng thực hiện công việc đó trừ khi bạn dùng Khóa phân tán để ép chúng phải nhường nhau (chỉ 1 máy được chạy).
 
 Standard `GET` and `SET` operations in Redis are insufficient for production systems. 
 - If a flash sale goes live and the "Available Stock" cache key expires, 10,000 concurrent requests will hit the SQL database to fetch the stock. The database CPU will spike to 100%, causing a cascading failure. 
@@ -76,14 +69,9 @@ Standard `GET` and `SET` operations in Redis are insufficient for production sys
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Không có biện pháp phòng ngừa: Code đơn giản kiểm tra cache, nếu rỗng thì query DB. Dẫn đến sập DB nếu hàng ngàn người cùng gọi hàm này lúc cache vừa hết hạn.
-Có khóa Redisson: Bọc đoạn gọi DB bằng một `Lock`. Trong 10.000 luồng, chỉ có 1 luồng duy nhất lấy được khóa để chọc vào DB. 9.999 luồng còn lại sẽ bị chặn lại và đứng chờ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Không có biện pháp phòng ngừa: Code đơn giản kiểm tra cache, nếu rỗng thì query DB. Dẫn đến sập DB nếu hàng ngàn người cùng gọi hàm này lúc cache vừa hết hạn.
+> Có khóa Redisson: Bọc đoạn gọi DB bằng một `Lock`. Trong 10.000 luồng, chỉ có 1 luồng duy nhất lấy được khóa để chọc vào DB. 9.999 luồng còn lại sẽ bị chặn lại và đứng chờ.
 
 ### Without Mitigation (Vulnerable to Cache Stampede)
 ```java
@@ -135,20 +123,15 @@ public Product getProduct(String id) {
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Flash Sales / Quản lý tồn kho**: Dùng lệnh `DECR` để trừ kho nguyên tử trên Redis, kết hợp Khóa phân tán để đảm bảo không bị quá bán.
-2. **Điều phối Cron Job**: Đảm bảo một tác vụ đặt lịch (`@Scheduled`) chỉ được chạy trên ĐÚNG MỘT máy chủ trong số 10 máy chủ đang bật.
-3. **Idempotency (Tính lũy đẳng)**: Lưu ID của request đã xử lý vào Redis bằng `SETNX` (Set if Not eXists) để tránh trừ tiền khách hàng 2 lần.
-4. **Rate Limiting**: Dùng thuật toán Sliding Log hoặc Token Bucket lưu trạng thái trên Redis.
-
-**Không nên làm**:
-- Tin tưởng hoàn toàn vào `@Cacheable` của Spring đối với dữ liệu nóng. Mặc định nó không chống được Stampede (trừ khi dùng `sync = true`, nhưng tính năng này lại chỉ hoạt động trên 1 máy ảo JVM, không áp dụng cho nhiều máy chủ).
-- Giữ khóa Redis quá lâu: Lấy khóa xong rồi đi gọi API bên ngoài mất 10 giây. Khóa có thể bị hết hạn giữa chừng, làm luồng khác nhảy vào phá hỏng tính đồng bộ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Flash Sales / Quản lý tồn kho**: Dùng lệnh `DECR` để trừ kho nguyên tử trên Redis, kết hợp Khóa phân tán để đảm bảo không bị quá bán.
+> 2. **Điều phối Cron Job**: Đảm bảo một tác vụ đặt lịch (`@Scheduled`) chỉ được chạy trên ĐÚNG MỘT máy chủ trong số 10 máy chủ đang bật.
+> 3. **Idempotency (Tính lũy đẳng)**: Lưu ID của request đã xử lý vào Redis bằng `SETNX` (Set if Not eXists) để tránh trừ tiền khách hàng 2 lần.
+> 4. **Rate Limiting**: Dùng thuật toán Sliding Log hoặc Token Bucket lưu trạng thái trên Redis.
+>
+> **Không nên làm**:
+> - Tin tưởng hoàn toàn vào `@Cacheable` của Spring đối với dữ liệu nóng. Mặc định nó không chống được Stampede (trừ khi dùng `sync = true`, nhưng tính năng này lại chỉ hoạt động trên 1 máy ảo JVM, không áp dụng cho nhiều máy chủ).
+> - Giữ khóa Redis quá lâu: Lấy khóa xong rồi đi gọi API bên ngoài mất 10 giây. Khóa có thể bị hết hạn giữa chừng, làm luồng khác nhảy vào phá hỏng tính đồng bộ.
 
 1. **Flash Sales / Inventory**: Using `DECR` operations for atomic stock reduction in Redis, combined with Distributed Locks to ensure consistency.
 2. **Cron Job Coordination**: Ensuring a scheduled task (`@Scheduled`) only runs on ONE of your 10 microservice instances.
@@ -163,21 +146,16 @@ public Product getProduct(String id) {
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Thực tiễn tốt nhất**:
-1. **Luôn dùng Redisson để tạo Khóa**: Đừng cố tự code Khóa phân tán bằng lệnh `SETNX`. Bạn sẽ quên xử lý các ca khó như: Tiến trình bị crash (cần cơ chế Watchdog), hay Redis cluster bị failover (cần thuật toán Redlock). Redisson xử lý hết giùm bạn.
-2. **Thêm Jitter (độ nhiễu) vào TTL**: Đừng bao giờ set thời gian hết hạn cố định như `expire(60 * 60)`. Hãy luôn viết `expire(60 * 60 + random(0, 300))`. Điều này làm các key hết hạn rải rác ra, chống hiện tượng Tuyết lở (Cache Avalanche).
-3. **Cache cả giá trị rỗng**: Để chống Penetration, nếu ai đó tìm `user_id = 999` mà không có, hãy mạnh dạn tạo cache `key:user:999` với giá trị `"EMPTY"` trong 1 phút.
-4. **Dùng Bloom Filters cho tập dữ liệu khổng lồ**: Nếu cache `"EMPTY"` tốn quá nhiều RAM (do hacker sinh ra hàng triệu ID ngẫu nhiên), hãy dùng RedisBloom. Kiểm tra bộ lọc này trước, nếu nó bảo "Không có mặt", chặn luôn request mà không cần gọi Database.
-
-**Cạm bẫy**:
-1. **Deadlocks (Khóa chết)**: Server bị sập khi đang cầm Khóa. Nếu bạn quên cài Lease Time (thời gian thuê tối đa của khóa), khóa đó sẽ tồn tại vĩnh viễn không ai giải phóng.
-2. **Luồng này mở khóa của luồng kia**: Luồng A lấy khóa, chạy quá chậm nên khóa tự hết hạn. Luồng B nhảy vào lấy khóa thành công. Lúc này luồng A chạy xong, gọi lệnh `unlock()`, vô tình mở cmn luôn Khóa của luồng B! *(Redisson đã chống được lỗi này nhờ việc cấp ID riêng cho mỗi luồng)*.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Thực tiễn tốt nhất**:
+> 1. **Luôn dùng Redisson để tạo Khóa**: Đừng cố tự code Khóa phân tán bằng lệnh `SETNX`. Bạn sẽ quên xử lý các ca khó như: Tiến trình bị crash (cần cơ chế Watchdog), hay Redis cluster bị failover (cần thuật toán Redlock). Redisson xử lý hết giùm bạn.
+> 2. **Thêm Jitter (độ nhiễu) vào TTL**: Đừng bao giờ set thời gian hết hạn cố định như `expire(60 * 60)`. Hãy luôn viết `expire(60 * 60 + random(0, 300))`. Điều này làm các key hết hạn rải rác ra, chống hiện tượng Tuyết lở (Cache Avalanche).
+> 3. **Cache cả giá trị rỗng**: Để chống Penetration, nếu ai đó tìm `user_id = 999` mà không có, hãy mạnh dạn tạo cache `key:user:999` với giá trị `"EMPTY"` trong 1 phút.
+> 4. **Dùng Bloom Filters cho tập dữ liệu khổng lồ**: Nếu cache `"EMPTY"` tốn quá nhiều RAM (do hacker sinh ra hàng triệu ID ngẫu nhiên), hãy dùng RedisBloom. Kiểm tra bộ lọc này trước, nếu nó bảo "Không có mặt", chặn luôn request mà không cần gọi Database.
+>
+> **Cạm bẫy**:
+> 1. **Deadlocks (Khóa chết)**: Server bị sập khi đang cầm Khóa. Nếu bạn quên cài Lease Time (thời gian thuê tối đa của khóa), khóa đó sẽ tồn tại vĩnh viễn không ai giải phóng.
+> 2. **Luồng này mở khóa của luồng kia**: Luồng A lấy khóa, chạy quá chậm nên khóa tự hết hạn. Luồng B nhảy vào lấy khóa thành công. Lúc này luồng A chạy xong, gọi lệnh `unlock()`, vô tình mở cmn luôn Khóa của luồng B! *(Redisson đã chống được lỗi này nhờ việc cấp ID riêng cho mỗi luồng)*.
 
 ### Best Practices
 1. **Always use Redisson for Locks**: Do not try to implement distributed locks manually using `SETNX`. You will fail to handle edge cases like thread crashes (requiring Watchdogs) or Redis cluster failovers (requiring Redlock algorithm). Redisson handles this automatically.
@@ -193,13 +171,8 @@ public Product getProduct(String id) {
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Đoạn code dưới đây dùng Redisson để đảm bảo hàm thanh toán hằng ngày (chạy lúc 0h00) chỉ được thực thi trên ĐÚNG MỘT máy chủ. `tryLock(0, 5, MINUTES)` có nghĩa là: "Nếu thấy có người cầm khóa rồi thì bỏ cuộc luôn (0 chờ), và nếu tao giữ khóa thì sau 5 phút tự động tước khóa của tao phòng khi tao bị sập (Lease time)".
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đoạn code dưới đây dùng Redisson để đảm bảo hàm thanh toán hằng ngày (chạy lúc 0h00) chỉ được thực thi trên ĐÚNG MỘT máy chủ. `tryLock(0, 5, MINUTES)` có nghĩa là: "Nếu thấy có người cầm khóa rồi thì bỏ cuộc luôn (0 chờ), và nếu tao giữ khóa thì sau 5 phút tự động tước khóa của tao phòng khi tao bị sập (Lease time)".
 
 ### Distributed Lock for Scheduled Tasks (Spring Boot + Redisson)
 
@@ -252,5 +225,5 @@ public class BillingCronJob {
 
 ## Related Topics
 
-- [Idempotency & Rate Limiting](../01-advanced-api-design/idempotency-and-rate-limiting.md) — How Redis distributed locks are used to guarantee idempotency.
-- [JPA Performance Tuning](./jpa-performance-tuning.md) — What happens to the database when the cache is bypassed.
+- [[idempotency-and-rate-limiting|Idempotency & Rate Limiting]] — How Redis distributed locks are used to guarantee idempotency.
+- [[jpa-performance-tuning]] — What happens to the database when the cache is bypassed.

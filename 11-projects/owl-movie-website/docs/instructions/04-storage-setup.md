@@ -1,3 +1,16 @@
+---
+title: "Hướng dẫn: Xây dựng Storage Layer (Nạp dữ liệu vào Data Warehouse)"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - owl-movie-website/04-storage-setup
+aliases:
+  - 04-storage-setup
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # Hướng dẫn: Xây dựng Storage Layer (Nạp dữ liệu vào Data Warehouse)
 
 Tuyệt vời! Bạn đã có file Parquet sạch sẽ. Bước tiếp theo là **Storage Layer** (hay còn gọi là Load trong quy trình ETL). Chúng ta sẽ nạp file Parquet này vào **PostgreSQL** Data Warehouse mà bạn đã tạo bằng Docker.

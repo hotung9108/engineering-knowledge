@@ -1,12 +1,20 @@
+---
+title: "Vite vs Webpack Internals"
+date: 2026-11-16
+tags:
+  - module/04-frontend-engineering
+  - 06-build-tools/vite-vs-webpack-internals
+aliases:
+  - vite-vs-webpack-internals
+difficulty: Intermediate
+status: Evergreen
+module: "04-frontend-engineering"
+---
+
 # Vite vs Webpack Internals
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: So sánh kỹ thuật giữa hai công cụ build JavaScript thống trị hiện nay — Webpack (dựa trên bundle) và Vite (dựa trên native ESM). Phân tích kiến trúc bên trong, chiến lược dev server, luồng build cho production, và các kỹ thuật tối ưu hóa bundle.
-
-</details>
 
 > **Summary**: A technical comparison of the two dominant JavaScript build tools — Webpack (bundle-based) and Vite (native ESM-based) — covering their internal architectures, development server strategies, production build pipelines, and bundle optimization techniques.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn gọi món tại một nhà hàng:
-- **Webpack (Kiểu cũ)**: Bạn gọi 10 món. Bếp trưởng (Webpack) bắt đầu nấu cả 10 món. Bạn phải ngồi đợi 20 phút cho đến khi tất cả nấu xong, đóng gói vào 1 cái mâm khổng lồ (Bundle) rồi mới bê ra cho bạn ăn. Nếu bạn đổi ý món số 1, bếp trưởng lại phải nấu và đóng gói lại nguyên cái mâm đó (Rất chậm lúc dev).
-- **Vite (Kiểu mới)**: Nhà hàng có sẵn quầy buffet. Bạn gọi món nào (Native ESM import), bếp trưởng nướng món đó bằng lò vi sóng siêu tốc (esbuild) và đưa ra ngay lập tức trong 50 mili-giây. Bạn sửa món nào, chỉ món đó được làm lại. Vì thế Vite chạy gần như ngay lập tức, bất kể dự án có lớn đến đâu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn gọi món tại một nhà hàng:
+> - **Webpack (Kiểu cũ)**: Bạn gọi 10 món. Bếp trưởng (Webpack) bắt đầu nấu cả 10 món. Bạn phải ngồi đợi 20 phút cho đến khi tất cả nấu xong, đóng gói vào 1 cái mâm khổng lồ (Bundle) rồi mới bê ra cho bạn ăn. Nếu bạn đổi ý món số 1, bếp trưởng lại phải nấu và đóng gói lại nguyên cái mâm đó (Rất chậm lúc dev).
+> - **Vite (Kiểu mới)**: Nhà hàng có sẵn quầy buffet. Bạn gọi món nào (Native ESM import), bếp trưởng nướng món đó bằng lò vi sóng siêu tốc (esbuild) và đưa ra ngay lập tức trong 50 mili-giây. Bạn sửa món nào, chỉ món đó được làm lại. Vì thế Vite chạy gần như ngay lập tức, bất kể dự án có lớn đến đâu.
 
 Imagine ordering food at a restaurant:
 - **Webpack (Old way)**: You order 10 dishes. The chef (Webpack) starts cooking all 10 dishes. You have to wait 20 minutes until everything is cooked, packed onto one giant tray (a Bundle), and finally served to you. If you change your mind about dish #1, the chef has to repackage the entire tray (Very slow during dev).
@@ -32,18 +35,13 @@ Imagine ordering food at a restaurant:
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Build tools** (Công cụ đóng gói) là các chương trình biến mã nguồn JavaScript/TypeScript hiện đại thành các file tĩnh được tối ưu hóa để trình duyệt có thể đọc hiểu. Chúng đảm nhận việc tìm kiếm các file liên quan (dependencies), dịch cú pháp (transpile), chia nhỏ code (code splitting), và tối ưu dung lượng.
-
-**Phân loại:**
-- **Loại**: Công cụ Build Frontend.
-- **Webpack**: Phải đóng gói mọi thứ (Bundle-based), cấu hình cực kỳ chi tiết, hệ sinh thái lâu đời nhất.
-- **Vite**: Chạy dev dựa trên chuẩn module gốc của trình duyệt (Native ESM), chạy production dựa trên Rollup, tối ưu tối đa cho tốc độ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Build tools** (Công cụ đóng gói) là các chương trình biến mã nguồn JavaScript/TypeScript hiện đại thành các file tĩnh được tối ưu hóa để trình duyệt có thể đọc hiểu. Chúng đảm nhận việc tìm kiếm các file liên quan (dependencies), dịch cú pháp (transpile), chia nhỏ code (code splitting), và tối ưu dung lượng.
+>
+> **Phân loại:**
+> - **Loại**: Công cụ Build Frontend.
+> - **Webpack**: Phải đóng gói mọi thứ (Bundle-based), cấu hình cực kỳ chi tiết, hệ sinh thái lâu đời nhất.
+> - **Vite**: Chạy dev dựa trên chuẩn module gốc của trình duyệt (Native ESM), chạy production dựa trên Rollup, tối ưu tối đa cho tốc độ.
 
 **Build tools** (bundlers) are programs that transform modern JavaScript/TypeScript source code into optimized assets that browsers can execute. They resolve module dependencies, transpile syntax, split code, and optimize output for production.
 
@@ -74,22 +72,17 @@ graph TD
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Trình duyệt không hiểu được TypeScript, không hiểu JSX, và cũng không tự động chui vào thư mục `node_modules` để tìm thư viện như Node.js được. Build tools sinh ra để giải quyết:
-
-| Vấn đề | Giải pháp của Build Tool |
-|---|---|
-| Trình duyệt không hiểu TS/JSX | Dịch ngược về JS thuần (Transpilation - esbuild, Babel) |
-| Web tải 1000 file JS quá chậm | Gom lại thành vài file lớn (Bundling) |
-| Code rác làm web nặng | Rung cây (Tree Shaking) rũ bỏ code không xài |
-| Gói JS quá to làm web đơ | Chia nhỏ (Code Splitting) chỉ tải những trang đang xem |
-
-**Vite** được sinh ra vì cách gom tất cả của Webpack dần trở nên quá chậm chạp (có dự án khởi động dev server mất 2-3 phút). Khám phá của Vite: Trình duyệt hiện đại đã tự hiểu lệnh `import`, vậy tại sao lúc code (Dev) chúng ta phải Bundle làm gì?
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Trình duyệt không hiểu được TypeScript, không hiểu JSX, và cũng không tự động chui vào thư mục `node_modules` để tìm thư viện như Node.js được. Build tools sinh ra để giải quyết:
+>
+> | Vấn đề | Giải pháp của Build Tool |
+> |---|---|
+> | Trình duyệt không hiểu TS/JSX | Dịch ngược về JS thuần (Transpilation - esbuild, Babel) |
+> | Web tải 1000 file JS quá chậm | Gom lại thành vài file lớn (Bundling) |
+> | Code rác làm web nặng | Rung cây (Tree Shaking) rũ bỏ code không xài |
+> | Gói JS quá to làm web đơ | Chia nhỏ (Code Splitting) chỉ tải những trang đang xem |
+>
+> **Vite** được sinh ra vì cách gom tất cả của Webpack dần trở nên quá chậm chạp (có dự án khởi động dev server mất 2-3 phút). Khám phá của Vite: Trình duyệt hiện đại đã tự hiểu lệnh `import`, vậy tại sao lúc code (Dev) chúng ta phải Bundle làm gì?
 
 Browsers cannot natively execute TypeScript, JSX, or import from `node_modules`. Build tools solve this by:
 
@@ -106,14 +99,9 @@ Browsers cannot natively execute TypeScript, JSX, or import from `node_modules`.
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Webpack**: Đọc toàn bộ source code -> Dịch bằng Babel (chậm) -> Đóng gói vào 1 file khổng lồ trên RAM -> Xong mới mở Dev Server.
-**Vite**: Mở Dev Server ngay lập tức (100ms) -> Trình duyệt yêu cầu file nào -> Vite dùng esbuild dịch đúng file đó trong 50ms rồi ném ra. Bạn sửa file nào, nó cập nhật đúng file đó (HMR - Hot Module Replacement) chỉ trong nháy mắt.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Webpack**: Đọc toàn bộ source code -> Dịch bằng Babel (chậm) -> Đóng gói vào 1 file khổng lồ trên RAM -> Xong mới mở Dev Server.
+> **Vite**: Mở Dev Server ngay lập tức (100ms) -> Trình duyệt yêu cầu file nào -> Vite dùng esbuild dịch đúng file đó trong 50ms rồi ném ra. Bạn sửa file nào, nó cập nhật đúng file đó (HMR - Hot Module Replacement) chỉ trong nháy mắt.
 
 ### Webpack Development (Bundle-first)
 
@@ -151,19 +139,14 @@ Browsers cannot natively execute TypeScript, JSX, or import from `node_modules`.
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-| Kịch bản | Khuyên dùng | Lý do |
-|---|---|---|
-| Dự án React/Next.js MỚI | Vite (hoặc tool có sẵn của Next.js) | Tốc độ code nhanh nhất, cấu hình tối thiểu |
-| Micro-frontend | Webpack 5 | Module Federation là của Webpack, hỗ trợ trưởng thành nhất |
-| Dự án cũ khổng lồ | Giữ Webpack | Đổi sang Vite tốn quá nhiều công sức fix cấu hình |
-
-**Lưu ý**: Đối với dự án dùng Vite, lúc chạy Production nó sẽ không dùng esbuild siêu tốc nữa, mà chuyển sang dùng **Rollup** để đóng gói. Rollup tuy chậm hơn esbuild nhưng bù lại có khả năng rũ bỏ code thừa (Tree Shaking) tốt nhất thế giới.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> | Kịch bản | Khuyên dùng | Lý do |
+> |---|---|---|
+> | Dự án React/Next.js MỚI | Vite (hoặc tool có sẵn của Next.js) | Tốc độ code nhanh nhất, cấu hình tối thiểu |
+> | Micro-frontend | Webpack 5 | Module Federation là của Webpack, hỗ trợ trưởng thành nhất |
+> | Dự án cũ khổng lồ | Giữ Webpack | Đổi sang Vite tốn quá nhiều công sức fix cấu hình |
+>
+> **Lưu ý**: Đối với dự án dùng Vite, lúc chạy Production nó sẽ không dùng esbuild siêu tốc nữa, mà chuyển sang dùng **Rollup** để đóng gói. Rollup tuy chậm hơn esbuild nhưng bù lại có khả năng rũ bỏ code thừa (Tree Shaking) tốt nhất thế giới.
 
 | Scenario | Recommended Tool | Reasoning |
 |---|---|---|
@@ -183,18 +166,13 @@ Browsers cannot natively execute TypeScript, JSX, or import from `node_modules`.
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Tối ưu hóa dung lượng (Cả Vite và Webpack)**:
-- Dùng `import { x }` thay vì `require()`. Chỉ có hàm `import` chuẩn ESM mới cho phép tool lọc bỏ code thừa (Tree Shaking).
-- Dùng chức năng phân tích dung lượng (Bundle Analyzer) để phát hiện thư viện rác. Rất nhiều team không biết website họ đang phải gánh cái thư viện `moment.js` nặng tới 72KB, trong khi có thể thay bằng `dayjs` chỉ 2KB.
-
-**2. Phân chia code (Code Splitting)**:
-Đừng tải toàn bộ trang Admin khi user đang ở trang Home. Hãy dùng lệnh `React.lazy(() => import('./AdminPage'))`. Lúc này, Build tool sẽ tự động bẻ code thành 1 file riêng và chỉ tải khi bấm sang trang Admin.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Tối ưu hóa dung lượng (Cả Vite và Webpack)**:
+> - Dùng `import { x }` thay vì `require()`. Chỉ có hàm `import` chuẩn ESM mới cho phép tool lọc bỏ code thừa (Tree Shaking).
+> - Dùng chức năng phân tích dung lượng (Bundle Analyzer) để phát hiện thư viện rác. Rất nhiều team không biết website họ đang phải gánh cái thư viện `moment.js` nặng tới 72KB, trong khi có thể thay bằng `dayjs` chỉ 2KB.
+>
+> **2. Phân chia code (Code Splitting)**:
+> Đừng tải toàn bộ trang Admin khi user đang ở trang Home. Hãy dùng lệnh `React.lazy(() => import('./AdminPage'))`. Lúc này, Build tool sẽ tự động bẻ code thành 1 file riêng và chỉ tải khi bấm sang trang Admin.
 
 ### Vite Pre-bundling
 
@@ -253,13 +231,8 @@ Webpack handles production builds with its own bundling engine and supports:
 
 ## Layer 6: Code Templates and Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Đây là file thiết lập `vite.config.ts` tối thiểu. Ở mục `manualChunks`, chúng ta chủ động nói với Vite: "Hãy tách React và React-Router ra thành một file `vendor.js` riêng". Vì React hiếm khi thay đổi, người dùng tải 1 lần sẽ cache được trên máy họ rất lâu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đây là file thiết lập `vite.config.ts` tối thiểu. Ở mục `manualChunks`, chúng ta chủ động nói với Vite: "Hãy tách React và React-Router ra thành một file `vendor.js` riêng". Vì React hiếm khi thay đổi, người dùng tải 1 lần sẽ cache được trên máy họ rất lâu.
 
 ### Minimal Vite Configuration
 
@@ -297,6 +270,6 @@ export default defineConfig({
 
 ## Related Topics
 
-- [Frontend CI/CD & Deployment](./frontend-ci-cd.md) — Build pipelines that consume bundler output.
-- [Micro-frontends & Monorepos](../05-frontend-architecture/microfrontends-monorepos.md) — Module Federation with Webpack.
-- [Web Performance & Core Web Vitals](../01-web-fundamentals/web-performance-vitals.md) — Bundle size impact on LCP and INP.
+- [[frontend-ci-cd|Frontend CI/CD & Deployment]] — Build pipelines that consume bundler output.
+- [[microfrontends-monorepos|Micro-frontends & Monorepos]] — Module Federation with Webpack.
+- [[web-performance-vitals|Web Performance & Core Web Vitals]] — Bundle size impact on LCP and INP.

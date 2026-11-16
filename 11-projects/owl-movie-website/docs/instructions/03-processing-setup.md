@@ -1,3 +1,16 @@
+---
+title: "Hướng dẫn: Xây dựng Processing Layer (Làm sạch dữ liệu)"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - owl-movie-website/03-processing-setup
+aliases:
+  - 03-processing-setup
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # Hướng dẫn: Xây dựng Processing Layer (Làm sạch dữ liệu)
 
 Chúc mừng bạn đã crawl thành công! Data thô (JSONL) hiện đã nằm an toàn trong Data Lake (thư mục `data/raw/`). Bước tiếp theo là **Processing Layer**, nơi chúng ta dùng **Pandas** để đọc raw data, chuẩn hóa và xuất ra định dạng **Parquet**.

@@ -1,12 +1,20 @@
+---
+title: "Hexagonal Architecture & Domain-Driven Design (DDD)"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 02-software-architecture/hexagonal-and-ddd
+aliases:
+  - hexagonal-and-ddd
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # Hexagonal Architecture & Domain-Driven Design (DDD)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Kiến trúc Hexagonal (Ports & Adapters) và Domain-Driven Design (DDD) là những mẫu kiến trúc nâng cao giúp tách biệt hoàn toàn core business logic khỏi các yếu tố infrastructure (database, framework, API bên ngoài). Thay vì code phụ thuộc vào Database (như kiến trúc 3-layer truyền thống), Database giờ đây chỉ là một "Adapter" cắm vào "Port" của Core Domain. Điều này giúp hệ thống dễ dàng thay đổi công nghệ (ví dụ chuyển từ MySQL sang MongoDB) mà không phải sửa lại logic nghiệp vụ.
-
-</details>
 
 > **Summary**: Advanced architectural patterns for isolating the core business domain from infrastructure concerns, ensuring long-term maintainability and testability.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Tưởng tượng một chiếc Tivi (Core Domain).
-- **Kiến trúc cũ**: Dây cáp điện, anten, và đầu đĩa được hàn chết luôn vào bên trong bảng mạch của chiếc Tivi. Nếu hỏng dây điện, bạn phải vứt luôn cả cái Tivi.
-- **Hexagonal Architecture**: Chiếc Tivi được thiết kế với các Cổng Cắm (Ports) ở phía sau: Cổng HDMI, cổng nguồn, cổng USB. Bạn mua một cái USB chứa phim (Adapter), cắm vào cổng USB (Port). Tivi không cần biết cái USB đó của hãng nào, chạy chip gì, nó chỉ lấy phim lên chiếu. Nếu muốn đổi sang ổ cứng di động, chỉ việc rút USB ra và cắm ổ cứng vào. Core (chiếc Tivi) được bảo vệ và độc lập hoàn toàn.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Tưởng tượng một chiếc Tivi (Core Domain).
+> - **Kiến trúc cũ**: Dây cáp điện, anten, và đầu đĩa được hàn chết luôn vào bên trong bảng mạch của chiếc Tivi. Nếu hỏng dây điện, bạn phải vứt luôn cả cái Tivi.
+> - **Hexagonal Architecture**: Chiếc Tivi được thiết kế với các Cổng Cắm (Ports) ở phía sau: Cổng HDMI, cổng nguồn, cổng USB. Bạn mua một cái USB chứa phim (Adapter), cắm vào cổng USB (Port). Tivi không cần biết cái USB đó của hãng nào, chạy chip gì, nó chỉ lấy phim lên chiếu. Nếu muốn đổi sang ổ cứng di động, chỉ việc rút USB ra và cắm ổ cứng vào. Core (chiếc Tivi) được bảo vệ và độc lập hoàn toàn.
 
 Imagine a Television (Core Domain).
 - **Old Architecture**: The power cable, antenna, and DVD player are permanently soldered to the motherboard inside the TV. If the power cable breaks, you have to throw away the whole TV.
@@ -32,19 +35,14 @@ Imagine a Television (Core Domain).
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Domain-Driven Design (DDD)**: Một triết lý phát triển phần mềm đặt Core Business (Logic nghiệp vụ cốt lõi) lên vị trí ưu tiên hàng đầu. Nó đưa ra các khái niệm như Entities (Thực thể), Value Objects (Đối tượng giá trị), Aggregates (Gộp), và Repositories.
-- **Hexagonal Architecture (Ports and Adapters)**: Một mẫu kiến trúc đặt "bộ não" của ứng dụng (Domain) ở trung tâm. Bộ não này định nghĩa các **Ports** (Ổ cắm / Interface). Thế giới bên ngoài (Web, DB, Message Broker) kết nối vào bộ não thông qua các **Adapters** (Đầu cắm / Implementation).
-
-**Phân loại:**
-- **Loại**: Kiến trúc Ứng dụng.
-- **Nguyên lý cốt lõi**: Đảo ngược Phụ thuộc (Dependency Inversion) — Core Domain không phụ thuộc vào bất cứ thứ gì; mọi thứ khác phải phụ thuộc vào Core.
-- **Tên gọi khác**: Onion Architecture, Clean Architecture.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Domain-Driven Design (DDD)**: Một triết lý phát triển phần mềm đặt Core Business (Logic nghiệp vụ cốt lõi) lên vị trí ưu tiên hàng đầu. Nó đưa ra các khái niệm như Entities (Thực thể), Value Objects (Đối tượng giá trị), Aggregates (Gộp), và Repositories.
+> - **Hexagonal Architecture (Ports and Adapters)**: Một mẫu kiến trúc đặt "bộ não" của ứng dụng (Domain) ở trung tâm. Bộ não này định nghĩa các **Ports** (Ổ cắm / Interface). Thế giới bên ngoài (Web, DB, Message Broker) kết nối vào bộ não thông qua các **Adapters** (Đầu cắm / Implementation).
+>
+> **Phân loại:**
+> - **Loại**: Kiến trúc Ứng dụng.
+> - **Nguyên lý cốt lõi**: Đảo ngược Phụ thuộc (Dependency Inversion) — Core Domain không phụ thuộc vào bất cứ thứ gì; mọi thứ khác phải phụ thuộc vào Core.
+> - **Tên gọi khác**: Onion Architecture, Clean Architecture.
 
 - **Domain-Driven Design (DDD)**: A software development philosophy that prioritizes the core business domain. It introduces concepts like Entities, Value Objects, Aggregates, Repositories, and Domain Events.
 - **Hexagonal Architecture (Ports and Adapters)**: An architectural pattern that puts the application core (Domain) in the center. The core defines **Ports** (interfaces), and the outside world (Web, DB, Message Brokers) connects to the core via **Adapters** (implementations).
@@ -58,19 +56,14 @@ Imagine a Television (Core Domain).
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Vấn đề với Kiến trúc 3-Tier truyền thống**
-Trong kiến trúc truyền thống (`Controller -> Service -> Repository`), các lớp phụ thuộc từ trên xuống dưới. Lớp Service (Nghiệp vụ) phụ thuộc vào Repository (Database), nghĩa là logic kinh doanh bị trói chặt vào công nghệ database (ví dụ: các annotation của JPA, các câu query SQL).
-
-Nếu bạn muốn test logic kinh doanh, bạn bắt buộc phải bật một database ảo hoặc viết các đoạn mock (làm giả) rất phức tạp. Dần dần, các quy tắc kinh doanh bị trộn lẫn vào các câu lệnh SQL, làm hệ thống cứng nhắc không thể thay đổi.
-
-**Giải pháp Hexagonal**
-Bằng cách dùng Đảo ngược Phụ thuộc, Domain tự định nghĩa một bản hợp đồng (`UserRepository`). Lớp Hạ tầng (Infrastructure) phải tuân theo hợp đồng đó bằng cách code ra `JpaUserRepositoryAdapter`. Nhờ vậy, Domain giữ được sự thuần khiết (chỉ là code Java nguyên bản), không hề biết Spring, JPA, hay Web là gì.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Vấn đề với Kiến trúc 3-Tier truyền thống**
+> Trong kiến trúc truyền thống (`Controller -> Service -> Repository`), các lớp phụ thuộc từ trên xuống dưới. Lớp Service (Nghiệp vụ) phụ thuộc vào Repository (Database), nghĩa là logic kinh doanh bị trói chặt vào công nghệ database (ví dụ: các annotation của JPA, các câu query SQL).
+>
+> Nếu bạn muốn test logic kinh doanh, bạn bắt buộc phải bật một database ảo hoặc viết các đoạn mock (làm giả) rất phức tạp. Dần dần, các quy tắc kinh doanh bị trộn lẫn vào các câu lệnh SQL, làm hệ thống cứng nhắc không thể thay đổi.
+>
+> **Giải pháp Hexagonal**
+> Bằng cách dùng Đảo ngược Phụ thuộc, Domain tự định nghĩa một bản hợp đồng (`UserRepository`). Lớp Hạ tầng (Infrastructure) phải tuân theo hợp đồng đó bằng cách code ra `JpaUserRepositoryAdapter`. Nhờ vậy, Domain giữ được sự thuần khiết (chỉ là code Java nguyên bản), không hề biết Spring, JPA, hay Web là gì.
 
 ### The Problem with 3-Tier Architecture
 In traditional layered architecture (`Controller -> Service -> Repository`), dependencies point downwards. The Service depends on the Repository, meaning business logic is tightly coupled to database specifics (e.g., JPA entities, SQL queries). 
@@ -84,14 +77,9 @@ By using Dependency Inversion, the Domain declares an interface (`UserRepository
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Không có Hexagonal: File logic của bạn chứa đầy các chữ `@Service`, `@Autowired`, gọi thẳng hàm `save` của JPA. Mới nhìn là biết code bị trói chặt vào Framework Spring.
-Có Hexagonal: File logic của bạn tên là `Order.java` không chứa MỘT CHỮ NÀO liên quan tới Spring hay Database. Nó chỉ có các hàm thuần túy như `placeOrder()`. Test cái này cực kỳ dễ vì nó không dính líu tới môi trường chạy.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Không có Hexagonal: File logic của bạn chứa đầy các chữ `@Service`, `@Autowired`, gọi thẳng hàm `save` của JPA. Mới nhìn là biết code bị trói chặt vào Framework Spring.
+> Có Hexagonal: File logic của bạn tên là `Order.java` không chứa MỘT CHỮ NÀO liên quan tới Spring hay Database. Nó chỉ có các hàm thuần túy như `placeOrder()`. Test cái này cực kỳ dễ vì nó không dính líu tới môi trường chạy.
 
 ### Without Hexagonal (Traditional 3-Tier)
 ```java
@@ -152,20 +140,15 @@ public class JpaOrderAdapter implements OrderRepository {
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Khi nào nên dùng Hexagonal & DDD**
-1. **Logic nghiệp vụ cực kỳ phức tạp**: Ngân hàng, Bảo hiểm, Phần mềm ERP. Nơi các quy tắc kinh doanh thay đổi liên tục.
-2. **Microservices**: DDD là phương pháp hoàn hảo nhất để xác định ranh giới giữa các microservices (Bounded Contexts).
-3. **Dự án dài hạn (5+ năm)**: Đảm bảo khi các Framework bị lỗi thời, bạn có thể vứt bỏ Framework cũ thay bằng cái mới mà không ảnh hưởng một dòng code Core Logic nào.
-
-**Không nên dùng khi nào**
-- **Dự án CRUD đơn giản**: Nếu web của bạn chỉ để thêm/sửa/xóa bảng dữ liệu, áp dụng DDD là tự bắn vào chân vì quá tốn thời gian.
-- **Startup cần ra mắt gấp (MVP)**: Viết code mappers giữa Domain và Database sẽ làm giảm tốc độ code lúc đầu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Khi nào nên dùng Hexagonal & DDD**
+> 1. **Logic nghiệp vụ cực kỳ phức tạp**: Ngân hàng, Bảo hiểm, Phần mềm ERP. Nơi các quy tắc kinh doanh thay đổi liên tục.
+> 2. **Microservices**: DDD là phương pháp hoàn hảo nhất để xác định ranh giới giữa các microservices (Bounded Contexts).
+> 3. **Dự án dài hạn (5+ năm)**: Đảm bảo khi các Framework bị lỗi thời, bạn có thể vứt bỏ Framework cũ thay bằng cái mới mà không ảnh hưởng một dòng code Core Logic nào.
+>
+> **Không nên dùng khi nào**
+> - **Dự án CRUD đơn giản**: Nếu web của bạn chỉ để thêm/sửa/xóa bảng dữ liệu, áp dụng DDD là tự bắn vào chân vì quá tốn thời gian.
+> - **Startup cần ra mắt gấp (MVP)**: Viết code mappers giữa Domain và Database sẽ làm giảm tốc độ code lúc đầu.
 
 ### When to use Hexagonal & DDD
 1. **Complex Business Logic**: Financial systems, ERPs, insurance platforms where business rules change frequently.
@@ -181,20 +164,15 @@ public class JpaOrderAdapter implements OrderRepository {
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Thực tiễn tốt nhất**:
-1. **Tách biệt Domain và Database Entity**: Phải có 2 class riêng: `Order` (không có `@Entity`) và `OrderJpaEntity` (dùng để lưu database). Phải dùng tool như MapStruct để dịch qua lại ở biên giới.
-2. **Dùng Value Objects**: Thay vì dùng kiểu `String email`, hãy tạo một class tên `Email`. Class này sẽ tự kiểm tra tính hợp lệ (`@` và `.com`) ngay lúc khởi tạo. Dữ liệu rác sẽ không bao giờ lọt được vào Domain.
-3. **Mô hình Domain Giàu có (Rich Domain)**: Đừng viết các class chỉ có get/set (Anemic Domain). Hãy nhét hàm xử lý vào thẳng bên trong đối tượng. Viết `order.applyDiscount()` thay vì `orderService.applyDiscount(order)`.
-
-**Cạm bẫy (Pitfalls)**:
-1. **Thuế Mapping**: Dev sẽ rất ức chế khi phải viết code chuyển đổi (mapper) từ DTO -> Domain -> DB Entity. Nó có vẻ dư thừa, nhưng đó là cái giá phải trả để đổi lấy sự độc lập.
-2. **Lọt kẽ hở Infrastructure**: Vô tình trả về đối tượng `Page<T>` của Spring từ một Port. Điều này làm Core Domain bị dính líu trở lại với Spring Data.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Thực tiễn tốt nhất**:
+> 1. **Tách biệt Domain và Database Entity**: Phải có 2 class riêng: `Order` (không có `@Entity`) và `OrderJpaEntity` (dùng để lưu database). Phải dùng tool như MapStruct để dịch qua lại ở biên giới.
+> 2. **Dùng Value Objects**: Thay vì dùng kiểu `String email`, hãy tạo một class tên `Email`. Class này sẽ tự kiểm tra tính hợp lệ (`@` và `.com`) ngay lúc khởi tạo. Dữ liệu rác sẽ không bao giờ lọt được vào Domain.
+> 3. **Mô hình Domain Giàu có (Rich Domain)**: Đừng viết các class chỉ có get/set (Anemic Domain). Hãy nhét hàm xử lý vào thẳng bên trong đối tượng. Viết `order.applyDiscount()` thay vì `orderService.applyDiscount(order)`.
+>
+> **Cạm bẫy (Pitfalls)**:
+> 1. **Thuế Mapping**: Dev sẽ rất ức chế khi phải viết code chuyển đổi (mapper) từ DTO -> Domain -> DB Entity. Nó có vẻ dư thừa, nhưng đó là cái giá phải trả để đổi lấy sự độc lập.
+> 2. **Lọt kẽ hở Infrastructure**: Vô tình trả về đối tượng `Page<T>` của Spring từ một Port. Điều này làm Core Domain bị dính líu trở lại với Spring Data.
 
 ### Best Practices
 1. **Separate Domain Models from Data Entities**: `Order` (Domain) and `OrderJpaEntity` (Database) must be different classes. Do not put `@Entity` on your Domain objects. Use mappers (e.g., MapStruct) at the boundaries.
@@ -211,13 +189,8 @@ public class JpaOrderAdapter implements OrderRepository {
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Đây là cấu trúc thư mục chuẩn mực. Thư mục `domain` tuyệt đối không được gọi bất cứ thư viện (dependency) nào từ bên ngoài. Thư mục `infrastructure` chứa code giao tiếp web, kết nối DB. Thư mục `application` là nơi gọi và móc nối chúng lại với nhau.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đây là cấu trúc thư mục chuẩn mực. Thư mục `domain` tuyệt đối không được gọi bất cứ thư viện (dependency) nào từ bên ngoài. Thư mục `infrastructure` chứa code giao tiếp web, kết nối DB. Thư mục `application` là nơi gọi và móc nối chúng lại với nhau.
 
 ### Standard Directory Structure for Spring Boot Hexagonal
 
@@ -253,5 +226,5 @@ public record EmailAddress(String value) {
 
 ## Related Topics
 
-- [JPA Performance Tuning](../03-high-performance-data/jpa-performance-tuning.md) — How to optimize the Infrastructure Persistence adapters.
-- [Transactional Outbox Pattern](../04-distributed-async/transactional-outbox-pattern.md) — Publishing Domain Events safely from the infrastructure layer.
+- [[jpa-performance-tuning]] — How to optimize the Infrastructure Persistence adapters.
+- [[transactional-outbox-pattern]] — Publishing Domain Events safely from the infrastructure layer.

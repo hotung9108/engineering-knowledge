@@ -1,3 +1,16 @@
+---
+title: "02 AWS Deep Dive"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 02-aws-deep-dive/02-aws-deep-dive-overview
+aliases:
+  - 02-aws-deep-dive-overview
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # 02 AWS Deep Dive
 
 > The comprehensive guide to mastering Amazon Web Services (AWS) for Production environments.

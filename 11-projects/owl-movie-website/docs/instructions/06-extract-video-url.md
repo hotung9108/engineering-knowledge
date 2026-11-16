@@ -1,3 +1,16 @@
+---
+title: "Hướng dẫn Cập nhật: Trích xuất Video URL (Deep Crawl)"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - owl-movie-website/06-extract-video-url
+aliases:
+  - 06-extract-video-url
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # Hướng dẫn Cập nhật: Trích xuất Video URL (Deep Crawl)
 
 Nhận xét của bạn rất sắc sảo! Một hệ thống chiếu phim mà không lấy được link nguồn video thì... đâu còn là web phim. 

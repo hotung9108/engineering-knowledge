@@ -1,12 +1,20 @@
+---
+title: "Python & FastAPI"
+date: 2026-11-16
+tags:
+  - module/03-technologies
+  - backend/python-fastapi
+aliases:
+  - python-fastapi
+difficulty: Intermediate
+status: Evergreen
+module: "03-technologies"
+---
+
 # Python & FastAPI
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Python vốn nổi tiếng với framework Django (một con quái vật nguyên khối khổng lồ) hoặc Flask (nhẹ nhưng cổ hủ). Tuy nhiên, vì Python là một ngôn ngữ "thông dịch" (interpreted), nhược điểm chí mạng của nó luôn là Tốc độ. Cho đến khi **FastAPI** xuất hiện. Nó tận dụng triệt để cơ chế Bất đồng bộ (`async`/`await`) mới của Python và thư viện Pydantic để ép kiểu dữ liệu chặt chẽ. Kết quả? Một framework Python có tốc độ xử lý nhanh ngang ngửa với Node.js và Go, code cực kì ngắn gọn, và đặc biệt TỰ ĐỘNG sinh ra tài liệu API (Swagger UI). Vì Python là ngôn ngữ số 1 của mảng Trí tuệ nhân tạo (AI), FastAPI hiện nay là lựa chọn hoàn hảo nhất để bọc các mô hình AI thành API cho thế giới sử dụng.
-
-</details>
 
 > **Summary**: Python has historically dominated Data Science and Machine Learning, but in Web Backend architectures, it was often bottlenecked by the slow, synchronous execution of heavy monolithic frameworks (Django) or minimalist-but-aging micro-frameworks (Flask). **FastAPI** emerged as a revolutionary paradigm shift. Built natively on Python's modern `asyncio` standard and the ASGI (Asynchronous Server Gateway Interface) specification, it achieves execution speeds rivaling Node.js and Go. Its architectural brilliance lies in its heavy integration with `pydantic`. By aggressively leveraging Python Type Hints (`def get_user(id: int)`), FastAPI executes rigorous request validation, mathematical JSON serialization, and completely automates the generation of OpenAPI (Swagger) documentation, drastically reducing developer boilerplate. It is the undisputed best-in-class framework for serving AI/ML models as microservices.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn mở một Cửa hàng bọc quà (API).
-1. **Flask/Django (Cách cũ)**: Khách mang đến một cái hộp bí ẩn. Bạn mở hộp ra, phải lấy thước đo, soi đèn pin xem trong đó là quả táo hay quả bom (Tự viết code kiểm tra dữ liệu bằng tay). Xong xuôi bạn gói quà, nhưng bạn hay quên ghi chú lại món đó là gì (Không có tài liệu).
-2. **FastAPI (Cách mới)**: Bạn đặt ra một cái Máy quét cổng từ bằng AI (Pydantic). Bạn cài đặt: "Chỉ nhận Quả táo (String) và Cân nặng (Số)". Khách đưa quả bom vào, Máy quét lập tức giật điện và đuổi khách đi ngay lập tức (Tự động Validate lỗi 422). Không những thế, cái Máy quét còn tự động in ra một cuốn menu cực đẹp (Swagger UI) ghi rõ: "Cửa hàng này nhận bọc Táo và Cân nặng" cho tất cả mọi người cùng đọc. Bạn không cần làm gì ngoài việc gói quà.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn mở một Cửa hàng bọc quà (API).
+> 1. **Flask/Django (Cách cũ)**: Khách mang đến một cái hộp bí ẩn. Bạn mở hộp ra, phải lấy thước đo, soi đèn pin xem trong đó là quả táo hay quả bom (Tự viết code kiểm tra dữ liệu bằng tay). Xong xuôi bạn gói quà, nhưng bạn hay quên ghi chú lại món đó là gì (Không có tài liệu).
+> 2. **FastAPI (Cách mới)**: Bạn đặt ra một cái Máy quét cổng từ bằng AI (Pydantic). Bạn cài đặt: "Chỉ nhận Quả táo (String) và Cân nặng (Số)". Khách đưa quả bom vào, Máy quét lập tức giật điện và đuổi khách đi ngay lập tức (Tự động Validate lỗi 422). Không những thế, cái Máy quét còn tự động in ra một cuốn menu cực đẹp (Swagger UI) ghi rõ: "Cửa hàng này nhận bọc Táo và Cân nặng" cho tất cả mọi người cùng đọc. Bạn không cần làm gì ngoài việc gói quà.
 
 Imagine a Border Customs Checkpoint.
 1. **Flask (Legacy)**: The border guard manually opens every suitcase. They have to write custom logic for every traveler: "Is this a shirt? Is this liquid? Is this heavy?". It is slow, highly prone to human error, and the guard forgets to log what they found.
@@ -32,16 +35,11 @@ Imagine a Border Customs Checkpoint.
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-FastAPI đứng trên vai 3 gã khổng lồ:
-1. **Starlette (Tốc độ)**: Một bộ khung mạng ASGI cực nhanh. Nó cho phép Python chạy code "Bất đồng bộ" (Async) y hệt như Node.js, giúp xử lý hàng ngàn kết nối cùng lúc mà không bị nghẽn luồng.
-2. **Pydantic (Bảo vệ)**: Thư viện ép kiểu của Python. Bạn chỉ cần định nghĩa cái Lớp `class User(BaseModel): name: str`, Pydantic sẽ kiểm tra toàn bộ cục JSON khách hàng gửi lên. Thiếu chữ `name`? Nó báo lỗi 422 ngay.
-3. **OpenAPI (Tài liệu)**: Dựa vào các định nghĩa Type Hint (`int`, `str`), FastAPI tự động vẽ ra trang web Document (Swagger UI) cho API của bạn. Code bạn đổi, tài liệu tự động đổi theo. Không bao giờ sợ tài liệu lỗi thời.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> FastAPI đứng trên vai 3 gã khổng lồ:
+> 1. **Starlette (Tốc độ)**: Một bộ khung mạng ASGI cực nhanh. Nó cho phép Python chạy code "Bất đồng bộ" (Async) y hệt như Node.js, giúp xử lý hàng ngàn kết nối cùng lúc mà không bị nghẽn luồng.
+> 2. **Pydantic (Bảo vệ)**: Thư viện ép kiểu của Python. Bạn chỉ cần định nghĩa cái Lớp `class User(BaseModel): name: str`, Pydantic sẽ kiểm tra toàn bộ cục JSON khách hàng gửi lên. Thiếu chữ `name`? Nó báo lỗi 422 ngay.
+> 3. **OpenAPI (Tài liệu)**: Dựa vào các định nghĩa Type Hint (`int`, `str`), FastAPI tự động vẽ ra trang web Document (Swagger UI) cho API của bạn. Code bạn đổi, tài liệu tự động đổi theo. Không bao giờ sợ tài liệu lỗi thời.
 
 FastAPI is not built from scratch; it is a masterclass in composition, orchestrating three highly optimized foundational libraries:
 1. **Starlette (The Web Engine)**: A lightweight, ultra-high-performance ASGI (Asynchronous Server Gateway Interface) framework. It empowers Python to escape the legacy WSGI synchronous blocking model. By utilizing `async def` and `await`, FastAPI handles massive concurrent WebSockets and long-polling HTTP requests with Node.js-level efficiency.
@@ -52,15 +50,10 @@ FastAPI is not built from scratch; it is a masterclass in composition, orchestra
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Trước đây, khi các nhà Khoa học dữ liệu (Data Scientist) huấn luyện xong một Mô hình Trí tuệ nhân tạo (AI/ML), họ muốn đưa nó lên Web. Họ thường phải dùng **Flask**. Nhưng Flask chạy tuần tự (Đồng bộ). Quá trình đưa ảnh vào Mô hình AI mất 2 giây. Trong 2 giây đó, toàn bộ Server bị khóa chặt, những người khác không thể vào được.
-Hơn nữa, API của Flask cực kì tốn công viết tài liệu (Swagger). Các kĩ sư Frontend liên tục phàn nàn "Ủa cái API dự đoán mặt người này bắt tôi truyền lên cái gì?".
-FastAPI ra đời để giải quyết triệt để vấn đề này. Nó sinh ra để các kĩ sư AI có thể xuất xưởng Model của họ thành một API cực nhanh (bằng `async`), cực kì an toàn (chặn dữ liệu rác bằng Pydantic), và Frontend có ngay trang web tài liệu để test trực tiếp mà Backend không cần viết thêm 1 dòng code nào.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Trước đây, khi các nhà Khoa học dữ liệu (Data Scientist) huấn luyện xong một Mô hình Trí tuệ nhân tạo (AI/ML), họ muốn đưa nó lên Web. Họ thường phải dùng **Flask**. Nhưng Flask chạy tuần tự (Đồng bộ). Quá trình đưa ảnh vào Mô hình AI mất 2 giây. Trong 2 giây đó, toàn bộ Server bị khóa chặt, những người khác không thể vào được.
+> Hơn nữa, API của Flask cực kì tốn công viết tài liệu (Swagger). Các kĩ sư Frontend liên tục phàn nàn "Ủa cái API dự đoán mặt người này bắt tôi truyền lên cái gì?".
+> FastAPI ra đời để giải quyết triệt để vấn đề này. Nó sinh ra để các kĩ sư AI có thể xuất xưởng Model của họ thành một API cực nhanh (bằng `async`), cực kì an toàn (chặn dữ liệu rác bằng Pydantic), và Frontend có ngay trang web tài liệu để test trực tiếp mà Backend không cần viết thêm 1 dòng code nào.
 
 FastAPI was created to bridge the catastrophic gap between Data Science (Machine Learning) and Production-Grade Web Engineering.
 Python is the undisputed language of AI (PyTorch, TensorFlow, Scikit-Learn). When an ML Engineer finishes training a model, it must be exposed as a REST API. Historically, they wrapped it in Flask. Because Flask is synchronous (WSGI), an ML inference taking 500ms would physically block the OS thread. 4 concurrent requests would queue up, causing horrific latency spikes. Furthermore, creating strict API documentation for the Frontend team was a manual, unmaintained nightmare.
@@ -70,11 +63,8 @@ FastAPI exists to natively support `asyncio`, allowing the server to accept thou
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-So sánh việc tạo một API Nhận thông tin Sản phẩm (Có kiểm tra lỗi) bằng Flask cũ và FastAPI.
-</details>
+> [!NOTE]- Vietnamese Translation
+> So sánh việc tạo một API Nhận thông tin Sản phẩm (Có kiểm tra lỗi) bằng Flask cũ và FastAPI.
 
 Visualizing Boilerplate Reduction (Flask vs FastAPI).
 
@@ -89,15 +79,10 @@ Visualizing Boilerplate Reduction (Flask vs FastAPI).
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Bọc các Mô hình AI/Machine Learning (AI Microservices)**: 99% các dịch vụ AI hiện đại (LLMs, Computer Vision, Text-to-Speech) đều viết bằng Python. FastAPI là lớp vỏ bọc hoàn hảo nhất để đẩy các mô hình này thành API cho bên ngoài gọi vào, tận dụng sức mạnh đa luồng `async` để không làm nghẽn Server.
-2. **API Backend siêu tốc cho dự án cỡ vừa**: Nếu bạn làm một ứng dụng không cần kiến trúc nguyên khối khổng lồ như Java Spring, nhưng bạn lại ghét sự lỏng lẻo của JavaScript (Node.js). FastAPI mang lại cảm giác code rất an toàn nhờ Ép kiểu mạnh (Type Hints) mà tốc độ code lại nhanh như gió.
-3. **Xử lý luồng dữ liệu thời gian thực (WebSockets)**: Nhờ Starlette, FastAPI hỗ trợ WebSockets cực kì mạnh mẽ và nhẹ nhàng. Phù hợp cho các hệ thống Chat nội bộ của doanh nghiệp hoặc Streaming dữ liệu chứng khoán.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Bọc các Mô hình AI/Machine Learning (AI Microservices)**: 99% các dịch vụ AI hiện đại (LLMs, Computer Vision, Text-to-Speech) đều viết bằng Python. FastAPI là lớp vỏ bọc hoàn hảo nhất để đẩy các mô hình này thành API cho bên ngoài gọi vào, tận dụng sức mạnh đa luồng `async` để không làm nghẽn Server.
+> 2. **API Backend siêu tốc cho dự án cỡ vừa**: Nếu bạn làm một ứng dụng không cần kiến trúc nguyên khối khổng lồ như Java Spring, nhưng bạn lại ghét sự lỏng lẻo của JavaScript (Node.js). FastAPI mang lại cảm giác code rất an toàn nhờ Ép kiểu mạnh (Type Hints) mà tốc độ code lại nhanh như gió.
+> 3. **Xử lý luồng dữ liệu thời gian thực (WebSockets)**: Nhờ Starlette, FastAPI hỗ trợ WebSockets cực kì mạnh mẽ và nhẹ nhàng. Phù hợp cho các hệ thống Chat nội bộ của doanh nghiệp hoặc Streaming dữ liệu chứng khoán.
 
 1. **Machine Learning / AI Microservices (The Standard)**: The absolute dominant use case. If you deploy a PyTorch Neural Network or interact with the OpenAI API, you are using Python. FastAPI provides the fastest, most type-safe, non-blocking HTTP wrapper to serve these models to the public internet via REST endpoints, effectively becoming the industry standard over Flask.
 2. **High-Performance CRUD APIs**: For startups who prefer Python's ecosystem (Pandas, Numpy, SQLAlchemy) over Node.js, but require Node.js-level concurrency. FastAPI, when paired with an asynchronous ORM (like `SQLModel` or asynchronous `SQLAlchemy`), provides a lightning-fast data persistence layer with strict schema validation out-of-the-box.
@@ -109,15 +94,10 @@ Visualizing Boilerplate Reduction (Flask vs FastAPI).
 
 ### Best Practices
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Hiểu rõ `def` và `async def`**: Trong FastAPI, nếu bạn viết `def`, framework sẽ tự động tống cái hàm đó ra một luồng phụ (Threadpool) để tránh làm nghẽn luồng chính. Nếu bạn viết `async def`, nó sẽ chạy thẳng trên luồng chính (Event Loop). 
-   - *Luật*: Nếu bạn dùng một thư viện CŨ gọi Database (không hỗ trợ async), hãy dùng `def` bình thường. ĐỪNG dùng `async def` với các hàm đồng bộ, vì nó sẽ KHÓA CHẶT (Block) toàn bộ Server của bạn.
-2. **Sử dụng Dependency Injection (DI) của FastAPI**: Khác với Node/Express dùng Middleware rườm rà. FastAPI cho phép bạn nhét một biến `Depends()` thẳng vào tham số của hàm. Rất tuyệt vời để kiểm tra Token Đăng nhập (Authentication) hoặc mở kết nối Database chỉ bằng đúng 1 dòng code rất thanh lịch.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Hiểu rõ `def` và `async def`**: Trong FastAPI, nếu bạn viết `def`, framework sẽ tự động tống cái hàm đó ra một luồng phụ (Threadpool) để tránh làm nghẽn luồng chính. Nếu bạn viết `async def`, nó sẽ chạy thẳng trên luồng chính (Event Loop). 
+>    - *Luật*: Nếu bạn dùng một thư viện CŨ gọi Database (không hỗ trợ async), hãy dùng `def` bình thường. ĐỪNG dùng `async def` với các hàm đồng bộ, vì nó sẽ KHÓA CHẶT (Block) toàn bộ Server của bạn.
+> 2. **Sử dụng Dependency Injection (DI) của FastAPI**: Khác với Node/Express dùng Middleware rườm rà. FastAPI cho phép bạn nhét một biến `Depends()` thẳng vào tham số của hàm. Rất tuyệt vời để kiểm tra Token Đăng nhập (Authentication) hoặc mở kết nối Database chỉ bằng đúng 1 dòng code rất thanh lịch.
 
 1. **Master the Concurrency Model (`def` vs `async def`)**: This is the most misunderstood mechanic in FastAPI. 
    - If you define a route with `async def`, FastAPI executes it directly on the main asynchronous Event Loop. If you perform a blocking operation inside this (e.g., a massive `for` loop, or a synchronous `psycopg2` database call), **you instantly kill the entire server**.
@@ -127,15 +107,10 @@ Visualizing Boilerplate Reduction (Flask vs FastAPI).
 
 ### Common Pitfalls
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Nhầm lẫn giữa Dữ liệu Database (SQLAlchemy) và Dữ liệu API (Pydantic)**: Nhiều Dev lười biếng dùng chung 1 Class duy nhất cho cả việc tạo bảng trong Database lẫn làm DTO cho API. Hậu quả là vô tình lộ mật khẩu người dùng hoặc mã số ẩn ra ngoài Swagger UI.
-   - *Luật*: Tương tự Spring Boot, Bắt buộc phải tách biệt rạch ròi. `models.py` (SQLAlchemy) dùng cho Database. `schemas.py` (Pydantic) dùng cho việc kiểm tra Dữ liệu vào/ra API. (Hoặc sử dụng công cụ mới `SQLModel` do chính tác giả FastAPI viết để gộp 2 cái này lại an toàn).
-2. **Không khóa phiên bản (Dependency Hell)**: Hệ sinh thái Python cực kỳ nổi tiếng với việc cập nhật làm gãy code cũ (Breaking changes). Hôm nay code chạy bình thường, tháng sau Pydantic ra bản 2.0, tự động cập nhật là sập toàn bộ Server. Luôn dùng `requirements.txt` với phiên bản đóng đinh cứng `fastapi==0.103.0`, hoặc dùng công cụ hiện đại như `Poetry` để quản lý.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Nhầm lẫn giữa Dữ liệu Database (SQLAlchemy) và Dữ liệu API (Pydantic)**: Nhiều Dev lười biếng dùng chung 1 Class duy nhất cho cả việc tạo bảng trong Database lẫn làm DTO cho API. Hậu quả là vô tình lộ mật khẩu người dùng hoặc mã số ẩn ra ngoài Swagger UI.
+>    - *Luật*: Tương tự Spring Boot, Bắt buộc phải tách biệt rạch ròi. `models.py` (SQLAlchemy) dùng cho Database. `schemas.py` (Pydantic) dùng cho việc kiểm tra Dữ liệu vào/ra API. (Hoặc sử dụng công cụ mới `SQLModel` do chính tác giả FastAPI viết để gộp 2 cái này lại an toàn).
+> 2. **Không khóa phiên bản (Dependency Hell)**: Hệ sinh thái Python cực kỳ nổi tiếng với việc cập nhật làm gãy code cũ (Breaking changes). Hôm nay code chạy bình thường, tháng sau Pydantic ra bản 2.0, tự động cập nhật là sập toàn bộ Server. Luôn dùng `requirements.txt` với phiên bản đóng đinh cứng `fastapi==0.103.0`, hoặc dùng công cụ hiện đại như `Poetry` để quản lý.
 
 1. **The ORM vs Validation Schema Overlap**: Junior developers often attempt to use a single class for both Database ORM mapping (SQLAlchemy) and API Request validation (Pydantic). This creates catastrophic tight coupling. **Rule**: Enforce strict separation. `models.py` contains SQLAlchemy classes interacting with PostgreSQL. `schemas.py` contains Pydantic models (DTOs) dictating the exact JSON structure the API accepts/returns. (Alternatively, utilize the creator's `SQLModel` library, which safely marries the two paradigms).
 2. **Dependency Management Chaos (The Python Ecosystem)**: Python environments are notoriously fragile. A random update to a transitive dependency (like `anyio` or `pydantic`) can cause breaking changes that destroy CI/CD pipelines. **The Fix**: Never deploy using a loose `requirements.txt`. Utilize modern dependency resolvers like **Poetry** or **Pipenv** which generate a cryptographic `lockfile`, guaranteeing that Production executes the exact same mathematical binary versions as your Local environment.
@@ -144,11 +119,8 @@ Visualizing Boilerplate Reduction (Flask vs FastAPI).
 
 ## Layer 6: Cheatsheet
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-Tổng hợp cách tạo API, Schema Pydantic và Dependency Injection trong FastAPI.
-</details>
+> [!NOTE]- Vietnamese Translation
+> Tổng hợp cách tạo API, Schema Pydantic và Dependency Injection trong FastAPI.
 
 ### Server Setup & Pydantic Schemas (`main.py`)
 ```python
@@ -218,5 +190,5 @@ uvicorn main:app --reload
 ## Related Topics
 
 - FastAPI is predominantly used to wrap AI models built in **Python**.
-- For managing the Relational data, see **[PostgreSQL](../databases/postgresql.md)**.
-- For managing massive, stateful enterprise systems, compare it with **[Spring Boot (Java)](./spring-boot.md)**.
+- For managing the Relational data, see **[[postgresql]]**.
+- For managing massive, stateful enterprise systems, compare it with **[[spring-boot|Spring Boot (Java)]]**.

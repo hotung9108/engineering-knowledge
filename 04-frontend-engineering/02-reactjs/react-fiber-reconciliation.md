@@ -1,12 +1,20 @@
+---
+title: "React Fiber and Reconciliation"
+date: 2026-11-16
+tags:
+  - module/04-frontend-engineering
+  - 02-reactjs/react-fiber-reconciliation
+aliases:
+  - react-fiber-reconciliation
+difficulty: Intermediate
+status: Evergreen
+module: "04-frontend-engineering"
+---
+
 # React Fiber and Reconciliation
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Đi sâu vào engine render cốt lõi của React (Fiber), giải thích cách cơ chế reconciliation hoạt động bên dưới, cách quá trình render được chia thành các phase, và cách Concurrent Mode mang lại trải nghiệm người dùng mượt mà không chặn luồng chính (main thread).
-
-</details>
 
 > **Summary**: A deep dive into React's core rendering engine (Fiber), explaining how reconciliation works under the hood, how rendering is split into phases, and how Concurrent Mode enables smooth user experiences without blocking the main thread.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn đang dọn dẹp một căn nhà 10 tầng:
-- **Trước đây (Không có Fiber)**: Bạn bắt đầu lau từ tầng 1 lên tầng 10, không nghỉ. Nếu có người gõ cửa (User click), bạn bỏ mặc họ đứng ngoài đến khi lau xong cả 10 tầng mới ra mở cửa. Giao diện bị đơ!
-- **Hiện tại (Có Fiber)**: Bạn lau một phòng, sau đó ngừng lại ngó ra cửa sổ xem có ai bấm chuông không. Nếu có, bạn ra mở cửa ngay, phục vụ họ xong, rồi mới quay lại lau tiếp phòng thứ hai (Interruptible Rendering). Nếu việc lau dọn quá lâu, bạn chia nhỏ ra lau từng chút một (Time Slicing) để khách đến nhà luôn được tiếp đón ngay lập tức.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn đang dọn dẹp một căn nhà 10 tầng:
+> - **Trước đây (Không có Fiber)**: Bạn bắt đầu lau từ tầng 1 lên tầng 10, không nghỉ. Nếu có người gõ cửa (User click), bạn bỏ mặc họ đứng ngoài đến khi lau xong cả 10 tầng mới ra mở cửa. Giao diện bị đơ!
+> - **Hiện tại (Có Fiber)**: Bạn lau một phòng, sau đó ngừng lại ngó ra cửa sổ xem có ai bấm chuông không. Nếu có, bạn ra mở cửa ngay, phục vụ họ xong, rồi mới quay lại lau tiếp phòng thứ hai (Interruptible Rendering). Nếu việc lau dọn quá lâu, bạn chia nhỏ ra lau từng chút một (Time Slicing) để khách đến nhà luôn được tiếp đón ngay lập tức.
 
 Imagine you are cleaning a 10-story house:
 - **Before (Without Fiber)**: You start sweeping from floor 1 to floor 10 without stopping. If someone knocks on the door (a User click), you ignore them until you finish all 10 floors. The UI freezes!
@@ -32,18 +35,13 @@ Imagine you are cleaning a 10-story house:
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**React Fiber** là bộ máy tính toán (reconciliation engine) nội bộ được giới thiệu từ React 16 để thay thế Stack Reconciler cũ. Một "Fiber" thực chất chỉ là một object JavaScript đơn giản đại diện cho một **đơn vị công việc** — mỗi thẻ/component trong cây React tương ứng với một Fiber node.
-
-**Phân loại:**
-- **Loại**: Thuật toán so sánh Virtual DOM / Rendering engine.
-- **Ra mắt**: React 16 (2017), hoàn thiện Concurrent Mode ở React 18 (2022).
-- **Thay thế**: Stack Reconciler (React 15 trở xuống).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **React Fiber** là bộ máy tính toán (reconciliation engine) nội bộ được giới thiệu từ React 16 để thay thế Stack Reconciler cũ. Một "Fiber" thực chất chỉ là một object JavaScript đơn giản đại diện cho một **đơn vị công việc** — mỗi thẻ/component trong cây React tương ứng với một Fiber node.
+>
+> **Phân loại:**
+> - **Loại**: Thuật toán so sánh Virtual DOM / Rendering engine.
+> - **Ra mắt**: React 16 (2017), hoàn thiện Concurrent Mode ở React 18 (2022).
+> - **Thay thế**: Stack Reconciler (React 15 trở xuống).
 
 **React Fiber** is the internal reconciliation engine introduced in React 16 that replaced the original Stack Reconciler. A Fiber is a plain JavaScript object representing a **unit of work** — each React element in the tree corresponds to a Fiber node.
 
@@ -71,18 +69,13 @@ graph TD
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Trước React 16, việc tính toán render là **đồng bộ và đệ quy**. Khi cập nhật dữ liệu lớn, React khóa toàn bộ luồng chính (main thread) cho đến khi tính xong. Lúc này:
-- Trình duyệt không nhận click hay gõ phím.
-- Animation bị đứng hình.
-- Giao diện bị đơ.
-
-Fiber ra đời để khắc phục triệt để vấn đề này bằng cách chia nhỏ công việc và cho phép "tạm dừng".
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Trước React 16, việc tính toán render là **đồng bộ và đệ quy**. Khi cập nhật dữ liệu lớn, React khóa toàn bộ luồng chính (main thread) cho đến khi tính xong. Lúc này:
+> - Trình duyệt không nhận click hay gõ phím.
+> - Animation bị đứng hình.
+> - Giao diện bị đơ.
+>
+> Fiber ra đời để khắc phục triệt để vấn đề này bằng cách chia nhỏ công việc và cho phép "tạm dừng".
 
 ### The Problem with Stack Reconciler (React 15)
 
@@ -105,14 +98,9 @@ Before React 16, the reconciliation process was **synchronous and recursive**. W
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Không có Fiber: Khi tìm kiếm trên 10.000 kết quả, trình duyệt treo luôn 200ms, bạn gõ phím không hiện chữ.
-Có Fiber: Nó render kết quả ở mức ưu tiên THẤP, lâu lâu tạm dừng để trình duyệt hiện phím bạn vừa gõ, sau đó render tiếp. Trải nghiệm cực kỳ mượt mà.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Không có Fiber: Khi tìm kiếm trên 10.000 kết quả, trình duyệt treo luôn 200ms, bạn gõ phím không hiện chữ.
+> Có Fiber: Nó render kết quả ở mức ưu tiên THẤP, lâu lâu tạm dừng để trình duyệt hiện phím bạn vừa gõ, sau đó render tiếp. Trải nghiệm cực kỳ mượt mà.
 
 ### Without Fiber (Stack Reconciler)
 
@@ -149,16 +137,11 @@ User types in search box
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Render danh sách cực dài**: Dùng `useTransition` để hạ độ ưu tiên của việc cập nhật danh sách, giữ cho ô input gõ luôn mượt.
-2. **Chuyển Tab**: Dùng `useDeferredValue` để giao diện tab đổi ngay lập tức, còn nội dung bên trong từ từ load sau.
-3. **Dashboard Real-time**: Đảm bảo dữ liệu update liên tục không làm đơ giao diện điều khiển.
-4. **Giao diện chặn loading (Suspense)**: Cấu trúc của Fiber cho phép render từng phần (progressive hydration).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Render danh sách cực dài**: Dùng `useTransition` để hạ độ ưu tiên của việc cập nhật danh sách, giữ cho ô input gõ luôn mượt.
+> 2. **Chuyển Tab**: Dùng `useDeferredValue` để giao diện tab đổi ngay lập tức, còn nội dung bên trong từ từ load sau.
+> 3. **Dashboard Real-time**: Đảm bảo dữ liệu update liên tục không làm đơ giao diện điều khiển.
+> 4. **Giao diện chặn loading (Suspense)**: Cấu trúc của Fiber cho phép render từng phần (progressive hydration).
 
 1. **Large list rendering** — `useTransition` marks list updates as low priority, keeping the search input responsive.
 2. **Tab switching** — `useDeferredValue` defers expensive tab content rendering while showing the tab header immediately.
@@ -175,15 +158,10 @@ User types in search box
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Mô hình 2 Phase:**
-1. **Render Phase (Có thể bị ngắt quãng)**: React đi qua từng Component, so sánh Virtual DOM cũ/mới và lên danh sách các thay đổi. Quá trình này có thể bị tạm dừng, hủy bỏ hoặc chạy lại từ đầu. *Đó là lý do TUYỆT ĐỐI không gọi API hay gọi hàm thay đổi bên ngoài trong thân component.*
-2. **Commit Phase (Đồng bộ, Không thể ngắt quãng)**: React gom tất cả các thay đổi tìm được ở phase 1 và "ốp" thẳng vào Real DOM một lần. Khi đã bắt đầu phase này là không thể dừng lại. Sau khi ốp xong, trình duyệt vẽ màn hình, rồi `useEffect` mới được chạy.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Mô hình 2 Phase:**
+> 1. **Render Phase (Có thể bị ngắt quãng)**: React đi qua từng Component, so sánh Virtual DOM cũ/mới và lên danh sách các thay đổi. Quá trình này có thể bị tạm dừng, hủy bỏ hoặc chạy lại từ đầu. *Đó là lý do TUYỆT ĐỐI không gọi API hay gọi hàm thay đổi bên ngoài trong thân component.*
+> 2. **Commit Phase (Đồng bộ, Không thể ngắt quãng)**: React gom tất cả các thay đổi tìm được ở phase 1 và "ốp" thẳng vào Real DOM một lần. Khi đã bắt đầu phase này là không thể dừng lại. Sau khi ốp xong, trình duyệt vẽ màn hình, rồi `useEffect` mới được chạy.
 
 ### The Two-Phase Render Model
 
@@ -246,13 +224,8 @@ This is the mechanism behind `useTransition` and `useDeferredValue` in React 18.
 
 ## Layer 6: Code Templates and Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Đoạn code sử dụng `useTransition` để tạo tính năng tìm kiếm phản hồi ngay tức khắc. Khi gõ phím, hàm `setQuery` chạy ở mức ưu tiên CAO giúp input thay đổi ngay lập tức. Cùng lúc, `startTransition` sẽ tính toán kết quả lọc ở mức ưu tiên THẤP, không cản trở việc gõ phím.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đoạn code sử dụng `useTransition` để tạo tính năng tìm kiếm phản hồi ngay tức khắc. Khi gõ phím, hàm `setQuery` chạy ở mức ưu tiên CAO giúp input thay đổi ngay lập tức. Cùng lúc, `startTransition` sẽ tính toán kết quả lọc ở mức ưu tiên THẤP, không cản trở việc gõ phím.
 
 ### useTransition for Responsive Search
 
@@ -299,6 +272,6 @@ export function SearchableList({ items }: SearchableListProps) {
 
 ## Related Topics
 
-- [Performance Tuning](./performance-tuning.md) — Practical memoization and composition strategies built on Fiber's re-render mechanics.
-- [JS Engine Internals](../01-web-fundamentals/js-engine-internals.md) — How the Event Loop interacts with React's scheduler.
-- [App Router & React Server Components](../03-nextjs/app-router-rsc.md) — How Fiber enables server-side streaming with Suspense.
+- [[performance-tuning]] — Practical memoization and composition strategies built on Fiber's re-render mechanics.
+- [[js-engine-internals]] — How the Event Loop interacts with React's scheduler.
+- [[app-router-rsc|App Router & React Server Components]] — How Fiber enables server-side streaming with Suspense.

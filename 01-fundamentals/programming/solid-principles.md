@@ -1,12 +1,20 @@
+---
+title: "SOLID Principles"
+date: 2026-11-16
+tags:
+  - module/01-fundamentals
+  - programming/solid-principles
+aliases:
+  - solid-principles
+difficulty: Beginner
+status: Evergreen
+module: "01-fundamentals"
+---
+
 # SOLID Principles
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: SOLID là 5 nguyên tắc thiết kế hướng đối tượng giúp code dễ bảo trì, dễ mở rộng và ít lỗi. Nó là kim chỉ nam cho mọi Software Engineer khi thiết kế Class và hệ thống.
-
-</details>
 
 > **Summary**: SOLID represents five object-oriented design principles intended to make software designs more understandable, flexible, and maintainable. These principles serve as foundational guidelines for software engineers when designing classes and architectural systems.
 
@@ -14,19 +22,14 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Để hiểu SOLID, hãy tưởng tượng bạn đang chế tạo các công cụ trong xưởng cơ khí:
-
-1. **S - Single Responsibility (Đơn nhiệm)**: Cái thìa dùng để múc canh, cái dĩa dùng để xiên thịt. Đừng chế tạo một "Cái thìa có răng cưa ở viền" để làm cả hai. Rất khó dùng và dễ đứt miệng! Trong code: *Mỗi class chỉ làm ĐÚNG MỘT VIỆC.*
-2. **O - Open/Closed (Mở/Đóng)**: Khi điện thoại hết dung lượng, bạn cắm thêm thẻ nhớ (Mở rộng). Bạn không cần phải tháo tung máy ra, cắt vi mạch để hàn thêm chip nhớ (Sửa đổi). Trong code: *Dễ dàng thêm tính năng mới mà KHÔNG cần sửa code cũ.*
-3. **L - Liskov Substitution (Thay thế Liskov)**: Con vịt đồ chơi không thể thay thế con vịt thật. Mặc dù cả 2 đều là vịt, nhưng vịt đồ chơi không biết đẻ trứng. Nếu bạn cố ép vịt đồ chơi đẻ trứng, hệ thống sẽ sập. Trong code: *Class con phải thay thế được Class cha mà không làm hỏng chương trình.*
-4. **I - Interface Segregation (Phân tách Giao diện)**: Đừng bán cho khách hàng chiếc xe đạp có gắn thêm... đồng hồ báo xăng. Họ đâu có cần! Trong code: *Đừng bắt một Class phải chứa những hàm mà nó không bao giờ xài tới. Hãy chia nhỏ ra.*
-5. **D - Dependency Inversion (Đảo ngược Phụ thuộc)**: Khi mua quạt máy, bạn cắm nó vào **Ổ cắm điện trên tường**. Bạn không hàn trực tiếp dây quạt vào **đường dây điện ngầm**. Trong code: *Các hệ thống nên kết nối với nhau qua ổ cắm (Interface/Abstraction), thay vì hàn chết vào nhau.*
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Để hiểu SOLID, hãy tưởng tượng bạn đang chế tạo các công cụ trong xưởng cơ khí:
+>
+> 1. **S - Single Responsibility (Đơn nhiệm)**: Cái thìa dùng để múc canh, cái dĩa dùng để xiên thịt. Đừng chế tạo một "Cái thìa có răng cưa ở viền" để làm cả hai. Rất khó dùng và dễ đứt miệng! Trong code: *Mỗi class chỉ làm ĐÚNG MỘT VIỆC.*
+> 2. **O - Open/Closed (Mở/Đóng)**: Khi điện thoại hết dung lượng, bạn cắm thêm thẻ nhớ (Mở rộng). Bạn không cần phải tháo tung máy ra, cắt vi mạch để hàn thêm chip nhớ (Sửa đổi). Trong code: *Dễ dàng thêm tính năng mới mà KHÔNG cần sửa code cũ.*
+> 3. **L - Liskov Substitution (Thay thế Liskov)**: Con vịt đồ chơi không thể thay thế con vịt thật. Mặc dù cả 2 đều là vịt, nhưng vịt đồ chơi không biết đẻ trứng. Nếu bạn cố ép vịt đồ chơi đẻ trứng, hệ thống sẽ sập. Trong code: *Class con phải thay thế được Class cha mà không làm hỏng chương trình.*
+> 4. **I - Interface Segregation (Phân tách Giao diện)**: Đừng bán cho khách hàng chiếc xe đạp có gắn thêm... đồng hồ báo xăng. Họ đâu có cần! Trong code: *Đừng bắt một Class phải chứa những hàm mà nó không bao giờ xài tới. Hãy chia nhỏ ra.*
+> 5. **D - Dependency Inversion (Đảo ngược Phụ thuộc)**: Khi mua quạt máy, bạn cắm nó vào **Ổ cắm điện trên tường**. Bạn không hàn trực tiếp dây quạt vào **đường dây điện ngầm**. Trong code: *Các hệ thống nên kết nối với nhau qua ổ cắm (Interface/Abstraction), thay vì hàn chết vào nhau.*
 
 To comprehend SOLID, imagine you are building tools in a mechanical workshop:
 
@@ -40,21 +43,16 @@ To comprehend SOLID, imagine you are building tools in a mechanical workshop:
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**SOLID** là viết tắt của 5 nguyên tắc thiết kế trong Object-Oriented Programming (OOP) do Robert C. Martin (Uncle Bob) giới thiệu.
-
-| Chữ cái | Tên nguyên tắc | Dịch nghĩa |
-|---|---|---|
-| **S** | Single Responsibility Principle | Nguyên tắc Đơn trách nhiệm |
-| **O** | Open/Closed Principle | Nguyên tắc Đóng / Mở |
-| **L** | Liskov Substitution Principle | Nguyên tắc Thay thế Liskov |
-| **I** | Interface Segregation Principle | Nguyên tắc Phân tách Giao diện |
-| **D** | Dependency Inversion Principle | Nguyên tắc Đảo ngược Phụ thuộc |
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **SOLID** là viết tắt của 5 nguyên tắc thiết kế trong Object-Oriented Programming (OOP) do Robert C. Martin (Uncle Bob) giới thiệu.
+>
+> | Chữ cái | Tên nguyên tắc | Dịch nghĩa |
+> |---|---|---|
+> | **S** | Single Responsibility Principle | Nguyên tắc Đơn trách nhiệm |
+> | **O** | Open/Closed Principle | Nguyên tắc Đóng / Mở |
+> | **L** | Liskov Substitution Principle | Nguyên tắc Thay thế Liskov |
+> | **I** | Interface Segregation Principle | Nguyên tắc Phân tách Giao diện |
+> | **D** | Dependency Inversion Principle | Nguyên tắc Đảo ngược Phụ thuộc |
 
 **SOLID** is an acronym for five design principles in Object-Oriented Programming (OOP) introduced by Robert C. Martin (Uncle Bob).
 
@@ -70,18 +68,13 @@ To comprehend SOLID, imagine you are building tools in a mechanical workshop:
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Nếu bạn bỏ qua SOLID, code của bạn khi dự án lớn lên sẽ gặp "Bộ ba thảm họa":
-- **Rigid (Cứng nhắc)**: Sửa tính năng A, tự nhiên tính năng B lăn ra chết.
-- **Fragile (Dễ vỡ)**: Đụng đâu lỗi đó.
-- **Immobile (Chết dính)**: Viết được một tính năng hay ở dự án này, nhưng không thể copy sang dự án khác xài lại vì nó dính líu đến quá nhiều thứ.
-
-SOLID sinh ra để giúp code **mềm dẻo, dễ tháo lắp như Lego.**
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nếu bạn bỏ qua SOLID, code của bạn khi dự án lớn lên sẽ gặp "Bộ ba thảm họa":
+> - **Rigid (Cứng nhắc)**: Sửa tính năng A, tự nhiên tính năng B lăn ra chết.
+> - **Fragile (Dễ vỡ)**: Đụng đâu lỗi đó.
+> - **Immobile (Chết dính)**: Viết được một tính năng hay ở dự án này, nhưng không thể copy sang dự án khác xài lại vì nó dính líu đến quá nhiều thứ.
+>
+> SOLID sinh ra để giúp code **mềm dẻo, dễ tháo lắp như Lego.**
 
 Ignoring SOLID principles typically leads to three major architectural flaws as a project scales:
 - **Rigidity**: Modifying feature A unexpectedly breaks feature B.
@@ -96,16 +89,11 @@ SOLID exists to ensure code remains **flexible, robust, and highly modular.**
 
 ### 1. S - Single Responsibility Principle (SRP)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-> **Mỗi class chỉ nên có MỘT lý do để thay đổi.**
-
-**❌ Vi phạm SRP: 1 Class ôm đồm mọi việc**
-*Lỗi:* Nếu đổi từ SQL sang MongoDB → Phải sửa file này. Nếu đổi Email sang Slack → Cũng sửa file này. 1 file có quá nhiều lý do để bị sửa.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> > **Mỗi class chỉ nên có MỘT lý do để thay đổi.**
+>
+> **❌ Vi phạm SRP: 1 Class ôm đồm mọi việc**
+> *Lỗi:* Nếu đổi từ SQL sang MongoDB → Phải sửa file này. Nếu đổi Email sang Slack → Cũng sửa file này. 1 file có quá nhiều lý do để bị sửa.
 
 > **A class should have one, and only one, reason to change.**
 
@@ -157,19 +145,14 @@ public class EmailNotifier {
 
 ### 2. O - Open/Closed Principle (OCP)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-> **Phần mềm phải MỞ để mở rộng (thêm tính năng), nhưng ĐÓNG đối với việc sửa đổi (không sửa code cũ).**
-
-**❌ Vi phạm OCP: Dùng IF-ELSE bừa bãi**
-*Lỗi:* Nếu có thêm khách hàng VVIP, ta lại phải chui vào sửa đống `if-else` cũ. Dễ sinh lỗi!
-
-**✅ Tuân thủ OCP: Dùng Đa hình (Polymorphism) / Strategy Pattern**
-Thêm khách hàng VVIP siêu dễ, chỉ cần TẠO CLASS MỚI, KHÔNG SỬA CODE CŨ!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> > **Phần mềm phải MỞ để mở rộng (thêm tính năng), nhưng ĐÓNG đối với việc sửa đổi (không sửa code cũ).**
+>
+> **❌ Vi phạm OCP: Dùng IF-ELSE bừa bãi**
+> *Lỗi:* Nếu có thêm khách hàng VVIP, ta lại phải chui vào sửa đống `if-else` cũ. Dễ sinh lỗi!
+>
+> **✅ Tuân thủ OCP: Dùng Đa hình (Polymorphism) / Strategy Pattern**
+> Thêm khách hàng VVIP siêu dễ, chỉ cần TẠO CLASS MỚI, KHÔNG SỬA CODE CŨ!
 
 > **Software entities should be open for extension, but closed for modification.**
 
@@ -228,19 +211,14 @@ class Calculator {
 
 ### 3. L - Liskov Substitution Principle (LSP)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-> **Class con phải thay thế được Class cha mà không làm hỏng logic của chương trình.**
-
-**❌ Vi phạm LSP: Ép buộc vô lý**
-Hình vuông có phải là Hình chữ nhật không? Trong toán học thì CÓ. Nhưng trong lập trình thì KHÔNG! Nếu cho Hình vuông kế thừa Hình chữ nhật, hàm đổi chiều rộng `width` sẽ vô tình làm đổi luôn cả chiều cao `height` của Hình vuông, gây sai kết quả diện tích.
-
-**✅ Tuân thủ LSP: Thiết kế lại Abstraction**
-Hãy dùng chung một Interface `Shape`, và đừng cho Hình vuông kế thừa Hình chữ nhật nữa.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> > **Class con phải thay thế được Class cha mà không làm hỏng logic của chương trình.**
+>
+> **❌ Vi phạm LSP: Ép buộc vô lý**
+> Hình vuông có phải là Hình chữ nhật không? Trong toán học thì CÓ. Nhưng trong lập trình thì KHÔNG! Nếu cho Hình vuông kế thừa Hình chữ nhật, hàm đổi chiều rộng `width` sẽ vô tình làm đổi luôn cả chiều cao `height` của Hình vuông, gây sai kết quả diện tích.
+>
+> **✅ Tuân thủ LSP: Thiết kế lại Abstraction**
+> Hãy dùng chung một Interface `Shape`, và đừng cho Hình vuông kế thừa Hình chữ nhật nữa.
 
 > **Child classes must be able to replace their parent classes without breaking the program.**
 
@@ -293,19 +271,14 @@ class Square(Shape):
 
 ### 4. I - Interface Segregation Principle (ISP)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-> **Đừng bắt các Class phải implement (kế thừa) những hàm mà chúng không bao giờ dùng đến.**
-
-**❌ Vi phạm ISP: Interface quá mập (Fat Interface)**
-Ép một chiếc máy in rẻ tiền phải implement cả chức năng `scan()` và `fax()`, dẫn đến việc nó phải quăng lỗi `UnsupportedOperationException`.
-
-**✅ Tuân thủ ISP: Chia nhỏ Interface**
-Chia thành các interface `Printer`, `Scanner`, `Fax` riêng biệt.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> > **Đừng bắt các Class phải implement (kế thừa) những hàm mà chúng không bao giờ dùng đến.**
+>
+> **❌ Vi phạm ISP: Interface quá mập (Fat Interface)**
+> Ép một chiếc máy in rẻ tiền phải implement cả chức năng `scan()` và `fax()`, dẫn đến việc nó phải quăng lỗi `UnsupportedOperationException`.
+>
+> **✅ Tuân thủ ISP: Chia nhỏ Interface**
+> Chia thành các interface `Printer`, `Scanner`, `Fax` riêng biệt.
 
 > **Do not force classes to implement methods they do not use.**
 
@@ -350,19 +323,14 @@ class CheapPrinter implements Printer {
 
 ### 5. D - Dependency Inversion Principle (DIP)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-> **Module cấp cao không được phụ thuộc vào Module cấp thấp. Cả hai phải phụ thuộc vào Trừu tượng (Abstraction/Interface).**
-
-**❌ Vi phạm DIP: Hàn chết dây điện vào tường**
-Nếu Class Service phụ thuộc trực tiếp vào `MySQLDatabase`, sau này đổi sang dùng MongoDB thì phải mở lại Service để sửa.
-
-**✅ Tuân thủ DIP: Cắm qua ổ cắm (Interface)**
-Tạo một Interface `Database`. Service chỉ cần nói chuyện với Interface này. Ai thích MySQL hay MongoDB thì cứ cắm vào.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> > **Module cấp cao không được phụ thuộc vào Module cấp thấp. Cả hai phải phụ thuộc vào Trừu tượng (Abstraction/Interface).**
+>
+> **❌ Vi phạm DIP: Hàn chết dây điện vào tường**
+> Nếu Class Service phụ thuộc trực tiếp vào `MySQLDatabase`, sau này đổi sang dùng MongoDB thì phải mở lại Service để sửa.
+>
+> **✅ Tuân thủ DIP: Cắm qua ổ cắm (Interface)**
+> Tạo một Interface `Database`. Service chỉ cần nói chuyện với Interface này. Ai thích MySQL hay MongoDB thì cứ cắm vào.
 
 > **High-level modules should not depend on low-level modules. Both should depend on abstractions. Abstractions should not depend on details. Details should depend on abstractions.**
 
@@ -414,15 +382,10 @@ shop2 = ShopService(mongo) # Switches to MongoDB without altering ShopService lo
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Khi làm dự án lớn, làm việc nhóm**: SOLID giúp nhiều người code cùng lúc mà không dẫm chân lên nhau (Conflict code).
-- **Khi bảo trì hệ thống dài hạn**: Thêm tính năng dễ như cắm thêm USB (OCP).
-- **Cảnh báo**: Nếu làm hackathon 2 ngày hoặc script nhỏ, không cần áp dụng. Áp dụng quá mức sẽ dẫn đến **Over-engineering**.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Khi làm dự án lớn, làm việc nhóm**: SOLID giúp nhiều người code cùng lúc mà không dẫm chân lên nhau (Conflict code).
+> - **Khi bảo trì hệ thống dài hạn**: Thêm tính năng dễ như cắm thêm USB (OCP).
+> - **Cảnh báo**: Nếu làm hackathon 2 ngày hoặc script nhỏ, không cần áp dụng. Áp dụng quá mức sẽ dẫn đến **Over-engineering**.
 
 - **Large-scale Enterprise Projects**: SOLID enables multiple developers to work concurrently without creating merge conflicts or breaking external modules.
 - **Long-term System Maintenance**: Adding features becomes as seamless as plugging in a USB device (OCP compliance).
@@ -434,18 +397,13 @@ shop2 = ShopService(mongo) # Switches to MongoDB without altering ShopService lo
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Để thành thạo SOLID, hãy luôn đặt câu hỏi cho code của mình:
-1. **S**: Class này đang làm MẤY việc? (>1 việc -> Tách!).
-2. **O**: Sếp yêu cầu thêm loại User mới, mình có phải sửa `if-else` cũ không? (Có -> Thay bằng Strategy).
-3. **L**: Hàm này nhận Class Cha, nếu mình ném Class Con vào nó có chạy đúng không? (Lỗi -> Sai quan hệ kế thừa).
-4. **I**: Class này có chứa hàm nào mà nó để trống hoặc quăng lỗi không? (Có -> Tách Interface).
-5. **D**: Hàm khởi tạo (`__init__` / `constructor`) có đang trực tiếp `new` một class database/network không? (Có -> Nhét nó qua Tham số).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Để thành thạo SOLID, hãy luôn đặt câu hỏi cho code của mình:
+> 1. **S**: Class này đang làm MẤY việc? (>1 việc -> Tách!).
+> 2. **O**: Sếp yêu cầu thêm loại User mới, mình có phải sửa `if-else` cũ không? (Có -> Thay bằng Strategy).
+> 3. **L**: Hàm này nhận Class Cha, nếu mình ném Class Con vào nó có chạy đúng không? (Lỗi -> Sai quan hệ kế thừa).
+> 4. **I**: Class này có chứa hàm nào mà nó để trống hoặc quăng lỗi không? (Có -> Tách Interface).
+> 5. **D**: Hàm khởi tạo (`__init__` / `constructor`) có đang trực tiếp `new` một class database/network không? (Có -> Nhét nó qua Tham số).
 
 To master SOLID, continuously evaluate your code against these questions:
 1. **S**: How many distinct responsibilities does this class have? (If > 1, separate it).
@@ -458,5 +416,5 @@ To master SOLID, continuously evaluate your code against these questions:
 
 ## Related Topics
 
-- **[OOP Principles](./oop-principles.md)** — The 4 foundational pillars required before mastering SOLID.
-- **[Design Patterns](./design-patterns.md)** — Practical, proven architectural solutions that heavily leverage SOLID principles.
+- **[[oop-principles]]** — The 4 foundational pillars required before mastering SOLID.
+- **[[design-patterns]]** — Practical, proven architectural solutions that heavily leverage SOLID principles.

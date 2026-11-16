@@ -1,3 +1,16 @@
+---
+title: "03 Data Processing"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 03-data-processing/03-data-processing-overview
+aliases:
+  - 03-data-processing-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 03 Data Processing
 
 > Transforming raw data into valuable insights using distributed computing engines.
@@ -14,4 +27,4 @@ Once data is ingested into a data lake or warehouse, it's rarely in a state read
 
 ## Deep Dives
 
-- [Streaming vs Batch Architectures](./streaming-vs-batch-architectures.md) — Lambda vs Kappa architectures, state management, and Spark/Flink internals.
+- [[streaming-vs-batch-architectures]] — Lambda vs Kappa architectures, state management, and Spark/Flink internals.

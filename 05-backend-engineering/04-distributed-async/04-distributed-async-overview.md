@@ -1,3 +1,16 @@
+---
+title: "04 — Distributed Async"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 04-distributed-async/04-distributed-async-overview
+aliases:
+  - 04-distributed-async-overview
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # 04 — Distributed Async
 
 > Strategies for asynchronous communication, event-driven architectures, and guaranteed message delivery between microservices.
@@ -8,12 +21,12 @@
 
 | # | File | Description |
 |---|---|---|
-| 1 | [Transactional Outbox Pattern](./transactional-outbox-pattern.md) | Guaranteeing message delivery without distributed transactions using the Outbox pattern and Debezium (CDC). |
-| 2 | [Kafka vs RabbitMQ at Scale](./kafka-vs-rabbitmq-at-scale.md) | Deep comparison of messaging semantics, consumer group scaling, and dead-letter queue strategies. |
+| 1 | [[transactional-outbox-pattern]] | Guaranteeing message delivery without distributed transactions using the Outbox pattern and Debezium (CDC). |
+| 2 | [[kafka-vs-rabbitmq-at-scale]] | Deep comparison of messaging semantics, consumer group scaling, and dead-letter queue strategies. |
 
 ---
 
 ## Related Sections
 
-- [02 — Software Architecture / Distributed Transactions](../02-software-architecture/distributed-transactions.md) — How the Outbox pattern supports the Saga pattern.
+- [[distributed-transactions|02 — Software Architecture / Distributed Transactions]] — How the Outbox pattern supports the Saga pattern.
 - [05 — Resilience & Testing](../05-resilience-and-testing/) — Testing asynchronous messaging with Testcontainers.

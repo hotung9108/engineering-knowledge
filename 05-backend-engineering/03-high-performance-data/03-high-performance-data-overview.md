@@ -1,3 +1,16 @@
+---
+title: "03 — High-Performance Data"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 03-high-performance-data/03-high-performance-data-overview
+aliases:
+  - 03-high-performance-data-overview
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # 03 — High-Performance Data
 
 > Advanced techniques for caching, data consistency, and database performance tuning in high-throughput systems.
@@ -8,8 +21,8 @@
 
 | # | File | Description |
 |---|---|---|
-| 1 | [Advanced Redis Patterns](./advanced-redis-patterns.md) | Distributed locks (Redisson), mitigating Cache Stampede / Thundering Herd, and probabilistic data structures (Bloom Filters). |
-| 2 | [JPA Performance Tuning](./jpa-performance-tuning.md) | Solving N+1 effectively (EntityGraphs), JDBC batching, and handling large data streams safely. |
+| 1 | [[advanced-redis-patterns]] | Distributed locks (Redisson), mitigating Cache Stampede / Thundering Herd, and probabilistic data structures (Bloom Filters). |
+| 2 | [[jpa-performance-tuning]] | Solving N+1 effectively (EntityGraphs), JDBC batching, and handling large data streams safely. |
 
 ---
 

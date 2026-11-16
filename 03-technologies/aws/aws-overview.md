@@ -1,3 +1,16 @@
+---
+title: "AWS Services (Amazon Web Services)"
+date: 2026-11-16
+tags:
+  - module/03-technologies
+  - aws/aws-overview
+aliases:
+  - aws-overview
+difficulty: Intermediate
+status: Evergreen
+module: "03-technologies"
+---
+
 # AWS Services (Amazon Web Services)
 
 > Deep dive into specific AWS services, covering their architecture, configuration, use cases, and best practices following the 6-layer template.

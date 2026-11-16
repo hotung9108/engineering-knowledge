@@ -1,12 +1,20 @@
+---
+title: "Data Contracts & Quality"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 06-data-governance/data-contracts-and-quality
+aliases:
+  - data-contracts-and-quality
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # Data Contracts & Quality
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Giải quyết cơn ác mộng lớn nhất của Data Engineer: "Rác vào, Rác ra" (Garbage In, Garbage Out). Tìm hiểu cách áp dụng Hợp đồng Dữ liệu (Data Contracts), kiểm thử chất lượng dữ liệu tự động (Data Quality checks) và giới thiệu mô hình phân tán Data Mesh.
-
-</details>
 
 > **Summary**: Solving the biggest nightmare of a Data Engineer: "Garbage In, Garbage Out". Learn how to enforce Data Contracts, implement automated Data Quality checks, and an introduction to the decentralized Data Mesh paradigm.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Hợp đồng Dữ liệu (Data Contract)**: Tưởng tượng bạn là đầu bếp (Data Engineer) cần thịt gà để nấu phở. Nhà cung cấp (Software Engineer) thường gửi thịt gà cho bạn. Một ngày nọ, họ tự ý đổi sang gửi thịt vịt mà không thèm báo trước. Nồi phở của bạn hỏng bét, khách hàng chửi bạn! 
-  **Data Contract** là một bản hợp đồng ký kết có tính pháp lý: "Nhà cung cấp PHẢI gửi đúng thịt gà, nếu gửi sai sẽ bị từ chối ngay tại cửa ngõ". Nhờ vậy, nồi phở của bạn luôn an toàn.
-- **Data Quality**: Bạn có một cái máy dò kim loại trước khi cho nguyên liệu vào nồi. Kiểm tra xem thịt có bị hôi không? Rau có bị thối không? (Check Null, Check Duplicates). Nếu có, báo động đỏ ngay!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Hợp đồng Dữ liệu (Data Contract)**: Tưởng tượng bạn là đầu bếp (Data Engineer) cần thịt gà để nấu phở. Nhà cung cấp (Software Engineer) thường gửi thịt gà cho bạn. Một ngày nọ, họ tự ý đổi sang gửi thịt vịt mà không thèm báo trước. Nồi phở của bạn hỏng bét, khách hàng chửi bạn! 
+>   **Data Contract** là một bản hợp đồng ký kết có tính pháp lý: "Nhà cung cấp PHẢI gửi đúng thịt gà, nếu gửi sai sẽ bị từ chối ngay tại cửa ngõ". Nhờ vậy, nồi phở của bạn luôn an toàn.
+> - **Data Quality**: Bạn có một cái máy dò kim loại trước khi cho nguyên liệu vào nồi. Kiểm tra xem thịt có bị hôi không? Rau có bị thối không? (Check Null, Check Duplicates). Nếu có, báo động đỏ ngay!
 
 - **Data Contracts**: Imagine you are a chef (Data Engineer) who needs chicken to make soup. Your supplier (Software Engineer) usually delivers chicken. One day, they quietly decide to send duck instead without telling you. Your soup is ruined, and the customers yell at *you*! 
   A **Data Contract** is a legally binding agreement: "The supplier MUST send chicken. If they send duck, the delivery truck is automatically rejected at the gate." This keeps your soup safe.
@@ -32,19 +35,14 @@
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Data Contract**: Là một bản đặc tả kỹ thuật (thường viết bằng YAML hoặc JSON Schema) định nghĩa rõ ràng cấu trúc, kiểu dữ liệu, và ngữ nghĩa của một luồng dữ liệu do Team Backend (Producer) tạo ra. Cấu trúc này bị ép buộc cứng nhắc (enforced) tại tầng phát sự kiện (ví dụ: Kafka Schema Registry).
-- **Data Quality (DQ)**: Là quá trình viết các bộ Test tự động cho Dữ liệu (giống như Unit Test cho Code). Ví dụ: `assert column_age > 0 AND column_age < 150`.
-- **Data Mesh**: Là mô hình tổ chức phân tán. Thay vì một team Data Engineer trung tâm phải lo dọn rác cho toàn công ty, Data Mesh ép team Backend nào đẻ ra dữ liệu thì team đó phải tự chịu trách nhiệm về chất lượng và cung cấp nó như một "Sản phẩm" (Data as a Product).
-
-**Phân loại:**
-- **Loại**: Quản trị Dữ liệu (Data Governance).
-- **Công cụ**: Confluent Schema Registry (Contracts), Great Expectations / dbt Tests (Data Quality).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Data Contract**: Là một bản đặc tả kỹ thuật (thường viết bằng YAML hoặc JSON Schema) định nghĩa rõ ràng cấu trúc, kiểu dữ liệu, và ngữ nghĩa của một luồng dữ liệu do Team Backend (Producer) tạo ra. Cấu trúc này bị ép buộc cứng nhắc (enforced) tại tầng phát sự kiện (ví dụ: Kafka Schema Registry).
+> - **Data Quality (DQ)**: Là quá trình viết các bộ Test tự động cho Dữ liệu (giống như Unit Test cho Code). Ví dụ: `assert column_age > 0 AND column_age < 150`.
+> - **Data Mesh**: Là mô hình tổ chức phân tán. Thay vì một team Data Engineer trung tâm phải lo dọn rác cho toàn công ty, Data Mesh ép team Backend nào đẻ ra dữ liệu thì team đó phải tự chịu trách nhiệm về chất lượng và cung cấp nó như một "Sản phẩm" (Data as a Product).
+>
+> **Phân loại:**
+> - **Loại**: Quản trị Dữ liệu (Data Governance).
+> - **Công cụ**: Confluent Schema Registry (Contracts), Great Expectations / dbt Tests (Data Quality).
 
 - **Data Contract**: A technical specification (often written in YAML or JSON Schema) that clearly defines the structure, data types, and semantics of a data stream produced by a Backend Team (Producer). This schema is strictly enforced at the event-emission layer (e.g., using Kafka Schema Registry).
 - **Data Quality (DQ)**: The practice of writing automated tests for Data (just like Unit Tests for Code). Example: `assert column_age > 0 AND column_age < 150`.
@@ -58,17 +56,12 @@
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Nỗi đau truyền thống:**
-Team Backend thường không quan tâm đến dữ liệu phân tích. Một ngày đẹp trời, Backend Dev đổi tên cột `user_id` thành `customer_id` trong Database MySQL để code cho đẹp. Code Backend vẫn chạy tốt. Nhưng khi Pipeline hút dữ liệu này về Data Warehouse, Pipeline bị gãy vỡ (Crash) vì không tìm thấy cột `user_id`. Báo cáo tài chính buổi sáng bị trống trơn. Giám đốc nổi giận gọi cho team Data, trong khi lỗi là do team Backend!
-
-**Giải pháp:**
-Data Contracts ra đời để giải quyết tận gốc xung đột này. Khi có Contract, nếu Backend Dev đổi `user_id` thành `customer_id`, ngay lập tức lệnh Push code của Backend (CI/CD) sẽ báo lỗi đỏ chót: "Vi phạm Hợp đồng Dữ liệu". Lỗi được chặn từ trứng nước!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Nỗi đau truyền thống:**
+> Team Backend thường không quan tâm đến dữ liệu phân tích. Một ngày đẹp trời, Backend Dev đổi tên cột `user_id` thành `customer_id` trong Database MySQL để code cho đẹp. Code Backend vẫn chạy tốt. Nhưng khi Pipeline hút dữ liệu này về Data Warehouse, Pipeline bị gãy vỡ (Crash) vì không tìm thấy cột `user_id`. Báo cáo tài chính buổi sáng bị trống trơn. Giám đốc nổi giận gọi cho team Data, trong khi lỗi là do team Backend!
+>
+> **Giải pháp:**
+> Data Contracts ra đời để giải quyết tận gốc xung đột này. Khi có Contract, nếu Backend Dev đổi `user_id` thành `customer_id`, ngay lập tức lệnh Push code của Backend (CI/CD) sẽ báo lỗi đỏ chót: "Vi phạm Hợp đồng Dữ liệu". Lỗi được chặn từ trứng nước!
 
 **The Traditional Pain Point:**
 Backend Software Engineers typically don't care about analytics. One sunny day, a Backend Dev renames the `user_id` column to `customer_id` in the MySQL Database to make the code look cleaner. The backend code works perfectly. But when the overnight Pipeline extracts this data to the Data Warehouse, the pipeline crashes because `user_id` is missing. The morning financial dashboard is empty. The CEO yells at the Data Engineering team, even though the Backend team caused the breakage!
@@ -80,14 +73,9 @@ Data Contracts were invented to solve this exact friction. With a Contract in pl
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Không có Data Contract**: Dữ liệu gửi qua Kafka dưới dạng chuỗi JSON tự do. Backend gửi cái gì, Data Engineer nhận cái đó. Lúc giải mã (parse) mới phát hiện thiếu trường dữ liệu, Pipeline sập.
-- **Có Data Contract (Schema Registry)**: Dữ liệu được mã hóa bằng định dạng có Schema chặt chẽ (như Avro hoặc Protobuf). Kafka Schema Registry đứng ở giữa làm "Cảnh sát". Nếu Backend gửi gói tin thiếu trường bắt buộc, Kafka sẽ reject gói tin đó ngay lập tức!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Không có Data Contract**: Dữ liệu gửi qua Kafka dưới dạng chuỗi JSON tự do. Backend gửi cái gì, Data Engineer nhận cái đó. Lúc giải mã (parse) mới phát hiện thiếu trường dữ liệu, Pipeline sập.
+> - **Có Data Contract (Schema Registry)**: Dữ liệu được mã hóa bằng định dạng có Schema chặt chẽ (như Avro hoặc Protobuf). Kafka Schema Registry đứng ở giữa làm "Cảnh sát". Nếu Backend gửi gói tin thiếu trường bắt buộc, Kafka sẽ reject gói tin đó ngay lập tức!
 
 ### Without Data Contracts (Fragile JSON)
 ```python
@@ -125,18 +113,13 @@ If the backend tries to send a payload without `user_id`, the Schema Registry st
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Schema Evolution (Tiến hóa Schema)**: Khi cần thêm một cột mới vào sự kiện hiện tại, bạn dùng Schema Registry để đảm bảo thay đổi này là Tương thích ngược (Backward Compatible). Tức là code cũ đọc data mới vẫn không bị chết.
-2. **Data Quality Circuit Breakers (Cầu dao chất lượng)**: Dùng `dbt tests` chạy kiểm tra dữ liệu MỚI trong một bảng tạm (Staging). Nếu test pass (ví dụ `revenue > 0`), mới chạy lệnh `MERGE` đẩy vào bảng Production. Nếu fail, dừng lại và gửi cảnh báo Slack.
-3. **Data Mesh Implementation**: Chuyển giao quyền sở hữu CSDL (Ownership). Đội "Sales Backend" tự dựng pipeline dbt, tự viết Data Quality test cho dữ liệu Sales, và cung cấp nó cho team Data Analytics sử dụng.
-
-**Không nên làm (Anti-patterns):**
-- **Áp dụng Data Mesh cho công ty quy mô nhỏ**: Data Mesh đòi hỏi sự trưởng thành cực lớn về văn hóa và hạ tầng. Bắt các Backend Dev ở một startup 20 người phải học viết Data Pipeline là sự lãng phí tài nguyên khủng khiếp. Hãy giữ mô hình tập trung (Centralized) cho đến khi team Data trở thành nút thắt cổ chai của toàn công ty.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Schema Evolution (Tiến hóa Schema)**: Khi cần thêm một cột mới vào sự kiện hiện tại, bạn dùng Schema Registry để đảm bảo thay đổi này là Tương thích ngược (Backward Compatible). Tức là code cũ đọc data mới vẫn không bị chết.
+> 2. **Data Quality Circuit Breakers (Cầu dao chất lượng)**: Dùng `dbt tests` chạy kiểm tra dữ liệu MỚI trong một bảng tạm (Staging). Nếu test pass (ví dụ `revenue > 0`), mới chạy lệnh `MERGE` đẩy vào bảng Production. Nếu fail, dừng lại và gửi cảnh báo Slack.
+> 3. **Data Mesh Implementation**: Chuyển giao quyền sở hữu CSDL (Ownership). Đội "Sales Backend" tự dựng pipeline dbt, tự viết Data Quality test cho dữ liệu Sales, và cung cấp nó cho team Data Analytics sử dụng.
+>
+> **Không nên làm (Anti-patterns):**
+> - **Áp dụng Data Mesh cho công ty quy mô nhỏ**: Data Mesh đòi hỏi sự trưởng thành cực lớn về văn hóa và hạ tầng. Bắt các Backend Dev ở một startup 20 người phải học viết Data Pipeline là sự lãng phí tài nguyên khủng khiếp. Hãy giữ mô hình tập trung (Centralized) cho đến khi team Data trở thành nút thắt cổ chai của toàn công ty.
 
 1. **Safe Schema Evolution**: When you need to add a new column to an event, you use Schema Registry to enforce Backward Compatibility. This ensures that old consumer applications reading the new data format will not crash.
 2. **Data Quality Circuit Breakers**: Using `dbt tests` to validate NEW data in a temporary Staging table. If the tests pass (e.g., `revenue > 0` and `user_id is not null`), the data is `MERGE`d into the Production table. If tests fail, the pipeline halts and alerts Slack, protecting the Production dashboard.
@@ -149,23 +132,18 @@ If the backend tries to send a payload without `user_id`, the Schema Registry st
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Áp dụng Hợp đồng ngay từ lúc sinh ra (Shift-Left):**
-Đừng viết Data Quality Test ở cuối Data Warehouse (vì lúc đó rác đã vào nhà rồi). Hãy "Shift-Left" - đưa bài test sang hẳn bên trái. Nghĩa là viết test ngay từ lúc đẩy code Backend. Hợp đồng dữ liệu phải được lưu trong Git repository của team Backend.
-
-**2. Viết Test những gì quan trọng nhất:**
-Kiểm tra mọi cột sẽ làm hệ thống chậm đi. Hãy tập trung vào:
-- **Tính duy nhất (Uniqueness)**: Khóa chính không được trùng.
-- **Tính toàn vẹn (Completeness)**: Cột quan trọng không được NULL.
-- **Tính bất thường (Anomaly/Volume)**: Hôm qua có 100k đơn hàng, hôm nay tự nhiên có 5 đơn. Chắc chắn hệ thống tracking có lỗi, dù data không null.
-
-**3. Data Lineage (Truy xuất nguồn gốc):**
-Sử dụng công cụ như dbt hoặc DataHub để vẽ sơ đồ: Bảng Dashboard này được sinh ra từ Bảng A, Bảng A sinh ra từ Cột B của Kafka Topic C. Khi Cột B bị đổi tên, bạn nhìn vào bản đồ Lineage là biết ngay lập tức Dashboard nào sẽ bị chết để báo trước cho sếp.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Áp dụng Hợp đồng ngay từ lúc sinh ra (Shift-Left):**
+> Đừng viết Data Quality Test ở cuối Data Warehouse (vì lúc đó rác đã vào nhà rồi). Hãy "Shift-Left" - đưa bài test sang hẳn bên trái. Nghĩa là viết test ngay từ lúc đẩy code Backend. Hợp đồng dữ liệu phải được lưu trong Git repository của team Backend.
+>
+> **2. Viết Test những gì quan trọng nhất:**
+> Kiểm tra mọi cột sẽ làm hệ thống chậm đi. Hãy tập trung vào:
+> - **Tính duy nhất (Uniqueness)**: Khóa chính không được trùng.
+> - **Tính toàn vẹn (Completeness)**: Cột quan trọng không được NULL.
+> - **Tính bất thường (Anomaly/Volume)**: Hôm qua có 100k đơn hàng, hôm nay tự nhiên có 5 đơn. Chắc chắn hệ thống tracking có lỗi, dù data không null.
+>
+> **3. Data Lineage (Truy xuất nguồn gốc):**
+> Sử dụng công cụ như dbt hoặc DataHub để vẽ sơ đồ: Bảng Dashboard này được sinh ra từ Bảng A, Bảng A sinh ra từ Cột B của Kafka Topic C. Khi Cột B bị đổi tên, bạn nhìn vào bản đồ Lineage là biết ngay lập tức Dashboard nào sẽ bị chết để báo trước cho sếp.
 
 ### 1. Shift-Left Data Quality
 Do not write your Data Quality tests purely at the end of the Data Warehouse (by then, the garbage is already in your house). "Shift-Left" means pushing validation as close to the source as possible. Data Contracts should reside in the Backend team's Git repository and be verified during their CI/CD build process.
@@ -183,13 +161,8 @@ Use tools like dbt Docs or DataHub to generate a dependency graph: "This Executi
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là cấu hình dbt (YAML) để thiết lập Hợp đồng Dữ liệu (Contracts) và Kiểm tra Chất lượng (Tests) ngay bên trong Data Warehouse. dbt sẽ biến các cấu hình này thành mã SQL để chạy kiểm tra trước khi tạo bảng.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là cấu hình dbt (YAML) để thiết lập Hợp đồng Dữ liệu (Contracts) và Kiểm tra Chất lượng (Tests) ngay bên trong Data Warehouse. dbt sẽ biến các cấu hình này thành mã SQL để chạy kiểm tra trước khi tạo bảng.
 
 ### Data Quality & Contracts using dbt (Data Build Tool)
 
@@ -245,6 +218,6 @@ If the upstream backend system sends an `order_amount` of `-50` (perhaps a bug i
 
 ## Related Topics
 
-- [Advanced DAG Patterns & Observability](../05-data-orchestration/advanced-dag-patterns-and-observability.md) — How Airflow actually triggers and monitors these `dbt` tests.
-- [CDC & Idempotent Pipelines](../02-data-ingestion/cdc-and-idempotent-pipelines.md) — Where Schema Registry is configured to block bad JSON payloads.
-- [Frontend Security](../../04-frontend-engineering/05-frontend-architecture/frontend-security.md) — Ensuring the data collected from the UI is clean before it ever reaches the backend.
+- [[advanced-dag-patterns-and-observability|Advanced DAG Patterns & Observability]] — How Airflow actually triggers and monitors these `dbt` tests.
+- [[cdc-and-idempotent-pipelines|CDC & Idempotent Pipelines]] — Where Schema Registry is configured to block bad JSON payloads.
+- [[frontend-security]] — Ensuring the data collected from the UI is clean before it ever reaches the backend.

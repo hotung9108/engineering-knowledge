@@ -1,10 +1,23 @@
+---
+title: "03 — Technologies (Deep Dive)"
+date: 2026-11-16
+tags:
+  - module/03-technologies
+  - overview/03-technologies-overview
+aliases:
+  - 03-technologies-overview
+difficulty: Intermediate
+status: Evergreen
+module: "03-technologies"
+---
+
 # 03 — Technologies (Deep Dive)
 
 > Deep dive vào từng công nghệ cụ thể — từ fundamentals đến production best practices.
 
 ---
 
-##  Roadmap
+## Roadmap
 
 ```mermaid
 graph LR
@@ -53,14 +66,14 @@ graph LR
 
 ---
 
-##  Prerequisites
+## Prerequisites
 
-- [01 — Fundamentals](../01-fundamentals/README.md) — CS basics, OOP, SOLID
-- [02 — Concepts](../02-concepts/02-concepts-overview.md) — Architecture patterns (recommended)
+- [[README|01 — Fundamentals]] — CS basics, OOP, SOLID
+- [[02-concepts-overview|02 — Concepts]] — Architecture patterns (recommended)
 
 ---
 
-##  Nội dung
+## Nội dung
 
 | Technology | Files | Focus |
 |---|---|---|
@@ -79,7 +92,7 @@ graph LR
 
 ---
 
-##  Sections liên quan
+## Sections liên quan
 
 - [04 — Backend Engineering](../04-backend-engineering/) — Áp dụng technologies cho backend
 - [05 — Data Engineering](../05-data-engineering/) — Kafka, Spark, Airflow in context

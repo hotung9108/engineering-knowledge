@@ -1,10 +1,23 @@
+---
+title: "12 — Code Templates"
+date: 2026-11-16
+tags:
+  - module/12-code-templates
+  - overview/12-code-templates-overview
+aliases:
+  - 12-code-templates-overview
+difficulty: Intermediate
+status: Evergreen
+module: "12-code-templates"
+---
+
 # 12 — Code Templates
 
 > Production-ready boilerplate code — sẵn sàng copy vào project thật. Mỗi template gồm **runnable code + markdown hướng dẫn**.
 
 ---
 
-##  Templates
+## Templates
 
 ### Spring Boot
 
@@ -53,6 +66,6 @@
 
 ## Related Sections
 
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — Kiến thức chi tiết từng công nghệ.
-- [11 — Projects](../11-projects/11-projects-overview.md) — Dự án thực tế ứng dụng các template này.
-- [Trang chủ](../12-code-templates-overview.md) — Engineering Knowledge Base.
+- [[03-technologies-overview|03 — Technologies]] — Kiến thức chi tiết từng công nghệ.
+- [[11-projects-overview|11 — Projects]] — Dự án thực tế ứng dụng các template này.
+- [[12-code-templates-overview|Trang chủ]] — Engineering Knowledge Base.

@@ -1,12 +1,20 @@
+---
+title: "AWS Identity and Access Management (IAM)"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 02-aws-deep-dive/aws-iam
+aliases:
+  - aws-iam
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # AWS Identity and Access Management (IAM)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: IAM là trái tim của bảo mật trên AWS. Tìm hiểu cách quản lý quyền truy cập bằng Users, Groups, Roles và Policies, nguyên tắc Đặc quyền tối thiểu (Least Privilege), và cách các dịch vụ của AWS "nói chuyện" với nhau một cách an toàn.
-
-</details>
 
 > **Summary**: IAM is the heart of AWS security. Learn how to manage access using Users, Groups, Roles, and Policies, the principle of Least Privilege, and how AWS services securely communicate with each other.
 
@@ -14,17 +22,12 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng AWS là một tòa nhà văn phòng khổng lồ (Công ty của bạn).
-- **User (Người dùng)**: Là nhân viên có thẻ nhân viên in tên họ (Tài khoản để đăng nhập).
-- **Group (Nhóm)**: Tưởng tượng thẻ nhân viên được phân loại theo màu. Nhóm Kế toán thẻ vàng, nhóm IT thẻ xanh.
-- **Policy (Quy định/Chính sách)**: Là một tờ giấy viết rõ: "Người cầm thẻ xanh được phép mở cửa phòng Máy chủ, không được mở két sắt". Bạn dán tờ giấy này vào thẻ của nhân viên IT, hoặc dán vào cả Nhóm IT.
-- **Role (Vai trò / Mặt nạ)**: Khác với User là người thật, Role giống như một cái "Mặt nạ". Một con Robot dọn vệ sinh (ví dụ: máy chủ EC2) không có thẻ nhân viên. Nó cần mượn cái "Mặt nạ lao công" để được phép vào phòng đổ rác (S3 Bucket). Khi xong việc, nó cởi mặt nạ ra.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng AWS là một tòa nhà văn phòng khổng lồ (Công ty của bạn).
+> - **User (Người dùng)**: Là nhân viên có thẻ nhân viên in tên họ (Tài khoản để đăng nhập).
+> - **Group (Nhóm)**: Tưởng tượng thẻ nhân viên được phân loại theo màu. Nhóm Kế toán thẻ vàng, nhóm IT thẻ xanh.
+> - **Policy (Quy định/Chính sách)**: Là một tờ giấy viết rõ: "Người cầm thẻ xanh được phép mở cửa phòng Máy chủ, không được mở két sắt". Bạn dán tờ giấy này vào thẻ của nhân viên IT, hoặc dán vào cả Nhóm IT.
+> - **Role (Vai trò / Mặt nạ)**: Khác với User là người thật, Role giống như một cái "Mặt nạ". Một con Robot dọn vệ sinh (ví dụ: máy chủ EC2) không có thẻ nhân viên. Nó cần mượn cái "Mặt nạ lao công" để được phép vào phòng đổ rác (S3 Bucket). Khi xong việc, nó cởi mặt nạ ra.
 
 Imagine AWS is a massive office building (Your Company).
 - **User**: An employee with a named ID badge (Login credentials).
@@ -36,21 +39,16 @@ Imagine AWS is a massive office building (Your Company).
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**AWS IAM (Identity and Access Management)** là một dịch vụ web giúp bạn kiểm soát truy cập vào các tài nguyên AWS một cách an toàn. Bạn sử dụng IAM để xác thực (Authentication - Người này là ai?) và cấp quyền (Authorization - Người này được làm gì?).
-
-**Thành phần cốt lõi:**
-1. **IAM Identity**: Bao gồm Users (Người thật), Groups (Nhóm users), và Roles (Quyền tạm thời cho máy móc hoặc ứng dụng).
-2. **IAM Policy**: Một tài liệu JSON định nghĩa rõ ràng các quyền (Allow/Deny) đối với các hành động (Actions) trên các tài nguyên cụ thể (Resources).
-
-**Phân loại:**
-- **Loại**: Bảo mật (Security & Identity).
-- **Đặc tính**: Dịch vụ Toàn cầu (Global Service) - IAM không gắn với một Region cụ thể nào.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **AWS IAM (Identity and Access Management)** là một dịch vụ web giúp bạn kiểm soát truy cập vào các tài nguyên AWS một cách an toàn. Bạn sử dụng IAM để xác thực (Authentication - Người này là ai?) và cấp quyền (Authorization - Người này được làm gì?).
+>
+> **Thành phần cốt lõi:**
+> 1. **IAM Identity**: Bao gồm Users (Người thật), Groups (Nhóm users), và Roles (Quyền tạm thời cho máy móc hoặc ứng dụng).
+> 2. **IAM Policy**: Một tài liệu JSON định nghĩa rõ ràng các quyền (Allow/Deny) đối với các hành động (Actions) trên các tài nguyên cụ thể (Resources).
+>
+> **Phân loại:**
+> - **Loại**: Bảo mật (Security & Identity).
+> - **Đặc tính**: Dịch vụ Toàn cầu (Global Service) - IAM không gắn với một Region cụ thể nào.
 
 **AWS IAM (Identity and Access Management)** is a web service that helps you securely control access to AWS resources. You use IAM to handle Authentication (Who is this?) and Authorization (What are they allowed to do?).
 
@@ -66,19 +64,14 @@ Imagine AWS is a massive office building (Your Company).
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Khi bạn tạo tài khoản AWS, bạn nhận được một tài khoản gọi là **Root User**. Root User giống như "Chúa tể" - nó có quyền xóa toàn bộ công ty, đổi thẻ tín dụng, hủy tài khoản. 
-Nếu bạn đưa mật khẩu Root User cho 10 lập trình viên trong công ty dùng chung, một người lỡ tay (hoặc cố ý) có thể xóa sạch toàn bộ Database và hạ tầng của công ty. Bạn cũng không biết ai là người đã làm việc đó!
-
-IAM ra đời để bạn có thể:
-1. Khóa tài khoản Root lại và vứt chìa khóa đi (Bật MFA và cất đi).
-2. Tạo cho mỗi nhân viên một IAM User riêng biệt với quyền hạn chỉ vừa đủ để làm việc (Nguyên tắc Đặc quyền tối thiểu - Least Privilege).
-3. Cho phép các dịch vụ AWS giao tiếp với nhau mà không cần giấu mật khẩu trong source code (Dùng IAM Roles).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Khi bạn tạo tài khoản AWS, bạn nhận được một tài khoản gọi là **Root User**. Root User giống như "Chúa tể" - nó có quyền xóa toàn bộ công ty, đổi thẻ tín dụng, hủy tài khoản. 
+> Nếu bạn đưa mật khẩu Root User cho 10 lập trình viên trong công ty dùng chung, một người lỡ tay (hoặc cố ý) có thể xóa sạch toàn bộ Database và hạ tầng của công ty. Bạn cũng không biết ai là người đã làm việc đó!
+>
+> IAM ra đời để bạn có thể:
+> 1. Khóa tài khoản Root lại và vứt chìa khóa đi (Bật MFA và cất đi).
+> 2. Tạo cho mỗi nhân viên một IAM User riêng biệt với quyền hạn chỉ vừa đủ để làm việc (Nguyên tắc Đặc quyền tối thiểu - Least Privilege).
+> 3. Cho phép các dịch vụ AWS giao tiếp với nhau mà không cần giấu mật khẩu trong source code (Dùng IAM Roles).
 
 When you first create an AWS account, you get the **Root User**. The Root User is "God"—it has absolute power to delete everything, change billing details, and close the account.
 If you share the Root User password with 10 developers, someone could accidentally (or maliciously) delete your production Database. Furthermore, you would have no idea *who* did it because everyone used the same login!
@@ -92,16 +85,11 @@ IAM exists so you can:
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Bài toán**: Một ứng dụng Python chạy trên máy chủ EC2 cần lấy file ảnh từ S3 Bucket.
-
-- **Không có IAM Roles**: Lập trình viên phải tạo một IAM User, lấy `Access_Key` và `Secret_Key` (Mật khẩu), rồi ghi cứng (hardcode) mật khẩu này vào file `.env` hoặc source code trên máy chủ EC2. Nếu hacker hack được EC2 hoặc xem được Github, họ lấy được mã khóa và trộm toàn bộ dữ liệu S3.
-- **Có IAM Roles**: Lập trình viên tạo một IAM Role cấp quyền đọc S3, rồi "gắn" Role đó vào cái máy chủ EC2. Trong code Python, hoàn toàn không có mật khẩu nào cả! Boto3 (AWS SDK) tự động liên hệ hệ thống ẩn của EC2 để lấy "Mặt nạ tạm thời" (Temporary credentials) xoay vòng mỗi vài giờ. Hacker dù có chép được source code cũng không tìm thấy mật khẩu nào để đánh cắp.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Bài toán**: Một ứng dụng Python chạy trên máy chủ EC2 cần lấy file ảnh từ S3 Bucket.
+>
+> - **Không có IAM Roles**: Lập trình viên phải tạo một IAM User, lấy `Access_Key` và `Secret_Key` (Mật khẩu), rồi ghi cứng (hardcode) mật khẩu này vào file `.env` hoặc source code trên máy chủ EC2. Nếu hacker hack được EC2 hoặc xem được Github, họ lấy được mã khóa và trộm toàn bộ dữ liệu S3.
+> - **Có IAM Roles**: Lập trình viên tạo một IAM Role cấp quyền đọc S3, rồi "gắn" Role đó vào cái máy chủ EC2. Trong code Python, hoàn toàn không có mật khẩu nào cả! Boto3 (AWS SDK) tự động liên hệ hệ thống ẩn của EC2 để lấy "Mặt nạ tạm thời" (Temporary credentials) xoay vòng mỗi vài giờ. Hacker dù có chép được source code cũng không tìm thấy mật khẩu nào để đánh cắp.
 
 ### Without IAM Roles (Dangerous - Hardcoded Credentials)
 ```python
@@ -140,18 +128,13 @@ s3_client.download_file('my-bucket', 'image.jpg', 'local.jpg')
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Ủy quyền dịch vụ (Service Roles)**: Bạn viết 1 hàm Lambda. Hàm này cần đọc DynamoDB. Bạn tạo 1 Role cấp quyền `dynamodb:GetItem`, rồi gắn Role đó cho hàm Lambda.
-2. **Cross-Account Access (Truy cập chéo tài khoản)**: Công ty có 2 tài khoản AWS (Dev và Prod). Một dev đang dùng tài khoản Dev muốn kiểm tra S3 ở Prod. Thay vì tạo user mới, họ "Assume Role" (Mượn mặt nạ) từ Prod sang Dev.
-3. **SSO / Federation (Đăng nhập 1 lần)**: Công ty dùng Microsoft Active Directory. Thay vì tạo hàng ngàn IAM User thủ công, AWS IAM có thể liên kết (Federate) với Microsoft. Nhân viên dùng tài khoản email công ty để đăng nhập thẳng vào AWS (thông qua việc Assume một IAM Role).
-
-**Cảnh báo (Anti-patterns):**
-- **Sử dụng quyền `AdministratorAccess` bừa bãi**: Đừng bao giờ cấp quyền Admin cho lập trình viên mới hoặc cho hệ thống EC2 chỉ vì bạn lười cấu hình JSON Policy! Hãy tuân thủ Least Privilege.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Ủy quyền dịch vụ (Service Roles)**: Bạn viết 1 hàm Lambda. Hàm này cần đọc DynamoDB. Bạn tạo 1 Role cấp quyền `dynamodb:GetItem`, rồi gắn Role đó cho hàm Lambda.
+> 2. **Cross-Account Access (Truy cập chéo tài khoản)**: Công ty có 2 tài khoản AWS (Dev và Prod). Một dev đang dùng tài khoản Dev muốn kiểm tra S3 ở Prod. Thay vì tạo user mới, họ "Assume Role" (Mượn mặt nạ) từ Prod sang Dev.
+> 3. **SSO / Federation (Đăng nhập 1 lần)**: Công ty dùng Microsoft Active Directory. Thay vì tạo hàng ngàn IAM User thủ công, AWS IAM có thể liên kết (Federate) với Microsoft. Nhân viên dùng tài khoản email công ty để đăng nhập thẳng vào AWS (thông qua việc Assume một IAM Role).
+>
+> **Cảnh báo (Anti-patterns):**
+> - **Sử dụng quyền `AdministratorAccess` bừa bãi**: Đừng bao giờ cấp quyền Admin cho lập trình viên mới hoặc cho hệ thống EC2 chỉ vì bạn lười cấu hình JSON Policy! Hãy tuân thủ Least Privilege.
 
 1. **Service Delegation (IAM Roles for Services)**: You deploy an AWS Lambda function that needs to read from DynamoDB. You create a Role with the `dynamodb:GetItem` permission and attach it to the Lambda function.
 2. **Cross-Account Access**: Your company has separate AWS accounts for `Dev` and `Prod`. A developer logged into `Dev` temporarily needs to read a bucket in `Prod`. Instead of creating a new IAM User in `Prod`, the developer explicitly "Assumes a Role" (borrows permissions) established between the two accounts.
@@ -164,24 +147,19 @@ s3_client.download_file('my-bucket', 'image.jpg', 'local.jpg')
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Hiểu rõ cấu trúc IAM Policy (Quyết định Sống còn):**
-Một Policy bắt buộc phải có `Effect` (Allow/Deny), `Action` (Hành động gì), và `Resource` (Trên cái gì).
-**Bí kíp**: Đừng bao giờ dùng dấu `*` ở Resource nếu không thực sự cần thiết. `Resource: "*"` nghĩa là cấp quyền cho TẤT CẢ mọi S3 bucket trên thế giới thuộc tài khoản của bạn. Hãy ghi đích danh ARN của bucket đó: `Resource: "arn:aws:s3:::my-secret-bucket"`.
-
-**2. IAM Policy Evaluation Logic (Thứ tự ưu tiên):**
-Khi AWS quyết định cho phép bạn làm gì đó không, nó xét theo quy tắc:
-1. Mặc định mọi thứ là **DENY** (Bị cấm).
-2. Nếu có một luật nào đó ghi rõ **Explicit DENY** (Cấm tuyệt đối), thì TẤT CẢ các luật Allow đều bị vô hiệu hóa. Deny luôn chiến thắng Allow!
-3. Nếu không có Explicit Deny, và có một luật **ALLOW**, thì yêu cầu được chấp nhận.
-
-**3. IAM Policy Simulator:**
-Đừng ngồi đoán xem Policy của bạn có chạy đúng không. AWS cung cấp công cụ *IAM Policy Simulator* trên Web Console để bạn test thử xem User X có quyền làm Hành động Y trên Resource Z hay không trước khi áp dụng vào thực tế.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Hiểu rõ cấu trúc IAM Policy (Quyết định Sống còn):**
+> Một Policy bắt buộc phải có `Effect` (Allow/Deny), `Action` (Hành động gì), và `Resource` (Trên cái gì).
+> **Bí kíp**: Đừng bao giờ dùng dấu `*` ở Resource nếu không thực sự cần thiết. `Resource: "*"` nghĩa là cấp quyền cho TẤT CẢ mọi S3 bucket trên thế giới thuộc tài khoản của bạn. Hãy ghi đích danh ARN của bucket đó: `Resource: "arn:aws:s3:::my-secret-bucket"`.
+>
+> **2. IAM Policy Evaluation Logic (Thứ tự ưu tiên):**
+> Khi AWS quyết định cho phép bạn làm gì đó không, nó xét theo quy tắc:
+> 1. Mặc định mọi thứ là **DENY** (Bị cấm).
+> 2. Nếu có một luật nào đó ghi rõ **Explicit DENY** (Cấm tuyệt đối), thì TẤT CẢ các luật Allow đều bị vô hiệu hóa. Deny luôn chiến thắng Allow!
+> 3. Nếu không có Explicit Deny, và có một luật **ALLOW**, thì yêu cầu được chấp nhận.
+>
+> **3. IAM Policy Simulator:**
+> Đừng ngồi đoán xem Policy của bạn có chạy đúng không. AWS cung cấp công cụ *IAM Policy Simulator* trên Web Console để bạn test thử xem User X có quyền làm Hành động Y trên Resource Z hay không trước khi áp dụng vào thực tế.
 
 ### 1. Mastering the IAM Policy Structure (PARC)
 Every policy evaluates the Principal, Action, Resource, and Condition.
@@ -200,13 +178,8 @@ For automated CI/CD pipelines (like GitHub Actions deploying to AWS), do NOT gen
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là một tài liệu JSON IAM Policy chuẩn mực. Thay vì cấp quyền `s3:*` nguy hiểm, Policy này chỉ cấp ĐÚNG quyền cần thiết để tải file lên và xem danh sách file trong một thư mục cụ thể của một bucket cụ thể.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là một tài liệu JSON IAM Policy chuẩn mực. Thay vì cấp quyền `s3:*` nguy hiểm, Policy này chỉ cấp ĐÚNG quyền cần thiết để tải file lên và xem danh sách file trong một thư mục cụ thể của một bucket cụ thể.
 
 ### A Best-Practice Least Privilege IAM Policy (JSON)
 
@@ -252,6 +225,6 @@ This policy adheres strictly to the Principle of Least Privilege. It grants read
 
 ## Related Topics
 
-- [Cloud Computing Models](../01-cloud-fundamentals/cloud-computing-models.md) — How the Shared Responsibility Model necessitates IAM.
-- [AWS EC2](./aws-ec2.md) — How Virtual Machines assume IAM Roles to access other services securely.
-- [AWS S3](./aws-s3.md) — The target resource most commonly protected by IAM Policies.
+- [[cloud-computing-models]] — How the Shared Responsibility Model necessitates IAM.
+- [[aws-ec2]] — How Virtual Machines assume IAM Roles to access other services securely.
+- [[aws-s3]] — The target resource most commonly protected by IAM Policies.

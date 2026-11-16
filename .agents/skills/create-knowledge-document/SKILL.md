@@ -32,63 +32,60 @@ To create a markdown knowledge document detailing a specific technology or conce
 ### Step 3: Author Content Using the 6-Layer Template
 
 ```markdown
+---
+title: "[Technology / Concept Name]"
+date: YYYY-MM-DD
+tags:
+  - domain/[area]
+  - architecture/[topic]
+aliases:
+  - [Alias 1]
+  - [Vietnamese Name]
+difficulty: Beginner | Intermediate | Advanced
+status: Evergreen
+module: "[module-folder]"
+---
+
 # [Technology / Concept Name]
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: [Bản dịch tóm tắt tiếng Việt]
-
-</details>
 
 > **Summary**: [Brief 1-2 sentence description in formal English]
 
+---
+
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-[Giải thích đơn giản qua ẩn dụ đời thường bằng tiếng Việt]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Giải thích đơn giản qua ẩn dụ đời thường bằng tiếng Việt]
 
 [Simple analogy in formal English]
 
+---
+
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-[Bản dịch tiếng Việt cho Layer 1]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Bản dịch tiếng Việt cho Layer 1]
 
 [Definition, classification, high-level architecture diagram]
 
+---
+
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-[Bản dịch tiếng Việt cho Layer 2]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Bản dịch tiếng Việt cho Layer 2]
 
 [Problems solved, history, comparison with legacy solutions]
 
+---
+
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-[Bản dịch tiếng Việt cho Layer 3]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Bản dịch tiếng Việt cho Layer 3]
 
 ### Without Implementation
 [Code example + explanation of pain points]
@@ -100,28 +97,23 @@ To create a markdown knowledge document detailing a specific technology or conce
 | Criteria | Without | With |
 |---|---|---|
 
+---
+
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-[Bản dịch tiếng Việt cho Layer 4]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Bản dịch tiếng Việt cho Layer 4]
 
 [List of practical use cases + anti-patterns]
+
+---
 
 ## Layer 5: Deep Practice
 
 ### Best Practices
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
 
-[Bản dịch tiếng Việt cho Best Practices]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Bản dịch tiếng Việt cho Best Practices]
 
 [List of best practices + reasoning]
 
@@ -135,6 +127,8 @@ To create a markdown knowledge document detailing a specific technology or conce
 - [ ] Item 1
 - [ ] Item 2
 
+---
+
 ## Layer 6: Code Templates & Integration
 
 ### Boilerplate
@@ -143,33 +137,31 @@ To create a markdown knowledge document detailing a specific technology or conce
 ### Integration with [Technology X]
 [Integration patterns and configurations]
 
+---
+
 ## Layer 7: Cheatsheet (Optional - Only for Languages/Frameworks)
 > **Note**: Include this section ONLY if the topic is a programming language or framework.
 
 ### Common Syntax & Commands
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
 
-[Bản dịch tiếng Việt cho giải thích các lệnh/cú pháp]
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> [Bản dịch tiếng Việt cho giải thích các lệnh/cú pháp]
 
 [Tables or code blocks summarizing frequently used syntax or CLI commands]
 
 ---
 
 ## Related Topics
-- [Link 1](relative/path)
-- [Link 2](relative/path)
+- [[path/to/note|Link 1]]
+- [[path/to/note|Link 2]]
 ```
 
 ### Step 4: Review Checklist
+- [ ] Includes mandatory YAML Frontmatter (`title`, `date`, `tags`, `aliases`, `difficulty`, `status`, `module`).
 - [ ] Adheres strictly to the 6-layer template.
-- [ ] Written entirely in formal English with Vietnamese translation in `<details>`.
+- [ ] Written entirely in formal English with Vietnamese translation in native Obsidian collapsible callout `> [!NOTE]- Vietnamese Translation`.
 - [ ] Code examples include correct language tags and are compilable/runnable.
-- [ ] Cross-references use valid relative paths.
+- [ ] Cross-references use valid Obsidian wikilinks `[[note|label]]`.
 - [ ] Contains at least one diagram (Mermaid or ASCII).
-- [ ] Includes at least 5 best practices with reasoning.
-- [ ] Includes at least 5 common pitfalls with solutions.
-- [ ] No emojis or informal icons are used.
+- [ ] Includes concrete metrics, failure modes, and production gotchas (Staff Engineer standard).
+- [ ] Strictly zero emojis or cartoonish icons are used.

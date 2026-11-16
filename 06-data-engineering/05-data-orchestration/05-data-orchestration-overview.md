@@ -1,3 +1,16 @@
+---
+title: "05 Data Orchestration"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 05-data-orchestration/05-data-orchestration-overview
+aliases:
+  - 05-data-orchestration-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 05 Data Orchestration
 
 > The central nervous system of Data Engineering: scheduling, triggering, and monitoring complex data workflows.
@@ -14,4 +27,4 @@ A data pipeline consists of dozens of dependent tasks: extracting data, loading 
 
 ## Deep Dives
 
-- [Advanced DAG Patterns & Observability](./advanced-dag-patterns-and-observability.md) — Mastering Apache Airflow, Dynamic DAGs, Backfilling, Deferrable Operators, and Data Observability.
+- [[advanced-dag-patterns-and-observability|Advanced DAG Patterns & Observability]] — Mastering Apache Airflow, Dynamic DAGs, Backfilling, Deferrable Operators, and Data Observability.

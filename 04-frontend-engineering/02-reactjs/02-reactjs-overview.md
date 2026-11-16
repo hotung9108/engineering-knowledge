@@ -1,14 +1,22 @@
+---
+title: "02 — ReactJS"
+date: 2026-11-16
+tags:
+  - module/04-frontend-engineering
+  - 02-reactjs/02-reactjs-overview
+aliases:
+  - 02-reactjs-overview
+difficulty: Intermediate
+status: Evergreen
+module: "04-frontend-engineering"
+---
+
 # 02 — ReactJS
 
 > Mastery of React beyond the basics. Focuses on rendering internals (Fiber), advanced component architecture, complex state management, and performance tuning for large-scale applications.
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Làm chủ React vượt ra khỏi các khái niệm cơ bản. Tập trung vào cơ chế render bên dưới (Fiber), kiến trúc component nâng cao, quản lý state phức tạp và tối ưu hóa hiệu năng cho các ứng dụng quy mô lớn.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Làm chủ React vượt ra khỏi các khái niệm cơ bản. Tập trung vào cơ chế render bên dưới (Fiber), kiến trúc component nâng cao, quản lý state phức tạp và tối ưu hóa hiệu năng cho các ứng dụng quy mô lớn.
 
 ---
 
@@ -22,10 +30,10 @@ Làm chủ React vượt ra khỏi các khái niệm cơ bản. Tập trung vào
 
 | # | File | Description |
 |---|---|---|
-| 1 | [React Fiber & Reconciliation](./react-fiber-reconciliation.md) | Fiber architecture, 2-Phase Render, Time Slicing, Concurrent Rendering. |
-| 2 | [Advanced Component Patterns](./advanced-component-patterns.md) | Compound Components, Render Props, Headless UI, Polymorphic Components. |
-| 3 | [State Management Patterns](./state-management-patterns.md) | Server vs Client State, Zustand, Jotai, Signals, React Query. |
-| 4 | [Performance Tuning](./performance-tuning.md) | Re-render mechanics, `React.memo`, Composition, Code Splitting, React Compiler. |
+| 1 | [[react-fiber-reconciliation|React Fiber & Reconciliation]] | Fiber architecture, 2-Phase Render, Time Slicing, Concurrent Rendering. |
+| 2 | [[advanced-component-patterns]] | Compound Components, Render Props, Headless UI, Polymorphic Components. |
+| 3 | [[state-management-patterns]] | Server vs Client State, Zustand, Jotai, Signals, React Query. |
+| 4 | [[performance-tuning]] | Re-render mechanics, `React.memo`, Composition, Code Splitting, React Compiler. |
 
 ---
 

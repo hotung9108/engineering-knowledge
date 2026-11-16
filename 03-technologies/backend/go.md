@@ -1,12 +1,20 @@
+---
+title: "Go (Golang)"
+date: 2026-11-16
+tags:
+  - module/03-technologies
+  - backend/go
+aliases:
+  - go
+difficulty: Intermediate
+status: Evergreen
+module: "03-technologies"
+---
+
 # Go (Golang)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: C++, Java thì quá phức tạp và nặng nề. Python, Node.js thì dễ viết nhưng chạy chậm và quản lý đa luồng (Multi-threading) rất tồi tệ. Google đã tạo ra **Go (Golang)** vào năm 2009 để giải quyết bài toán cốt lõi của họ: "Làm sao để có một ngôn ngữ chạy nhanh như C++, nhưng lại dễ học như Python, và đặc biệt là xử lý hàng triệu kết nối mạng song song một cách dễ dàng nhất?". Sự đột phá lớn nhất của Go là **Goroutines** - một cơ chế Đa luồng siêu nhẹ. Nhờ Goroutines, một máy chủ Go có thể mở hàng trăm ngàn luồng chạy song song mà chỉ tốn vài chục Megabytes RAM. Ngày nay, Go là vị vua thống trị mảng Cloud, Microservices, và là ngôn ngữ đứng sau các công nghệ khổng lồ như Docker và Kubernetes.
-
-</details>
 
 > **Summary**: Software engineering historically suffered a severe dichotomy: C++ and Java offered blazing performance and strict memory control at the cost of extreme developmental complexity and slow compilation. Conversely, Python and Node.js offered rapid prototyping but suffered from sluggish runtime speeds and notoriously difficult/inefficient concurrency models. Google engineered **Go (Golang)** in 2009 to resolve this exact bottleneck for their massive cloud infrastructure. Go is a statically typed, compiled language with garbage collection. Its defining architectural masterpiece is its Concurrency Model, powered by **Goroutines** and **Channels**. By introducing ultra-lightweight user-space threads multiplexed onto OS threads, Go achieves the raw execution speed of C++ while making massive concurrency as trivial as adding the `go` keyword before a function. It is the undisputed language of modern Cloud-Native infrastructure (Docker, Kubernetes, Terraform).
 
@@ -14,16 +22,11 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn phải vận chuyển 1 triệu viên gạch.
-1. **Java/C++ (OS Threads)**: Bạn thuê những chiếc Xe tải hạng nặng. Sức chở rất lớn, nhưng việc nổ máy, sang số, quay đầu xe (Context Switching) mất rất nhiều thời gian. Hơn nữa, những chiếc xe tải này tốn cực kỳ nhiều chỗ đậu (RAM). Cùng lúc bạn chỉ có thể cho chạy 1000 xe tải.
-2. **Node.js (Single Thread)**: Bạn chỉ thuê ĐÚNG 1 chiếc Xe máy. Xe máy luồn lách rất nhanh, giao 1 viên gạch cực kỳ lẹ. Nhưng rốt cuộc, nó vẫn chỉ là 1 chiếc xe. Khi nó đang chở gạch cho người này thì 999.999 người kia phải đứng chờ.
-3. **Go (Goroutines)**: Bạn tạo ra một đàn Kiến 100.000 con. Kiến cực kỳ nhỏ, tốn cực kỳ ít chỗ đậu (chỉ 2KB RAM mỗi con so với 2MB của xe tải). Đàn kiến tỏa ra làm việc song song cùng một lúc. Khi một con kiến bị kẹt đường, 99.999 con kia vẫn bò đi giao gạch bình thường. Bạn giao xong 1 triệu viên gạch với tốc độ ánh sáng mà tốn rất ít tiền nuôi kiến.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn phải vận chuyển 1 triệu viên gạch.
+> 1. **Java/C++ (OS Threads)**: Bạn thuê những chiếc Xe tải hạng nặng. Sức chở rất lớn, nhưng việc nổ máy, sang số, quay đầu xe (Context Switching) mất rất nhiều thời gian. Hơn nữa, những chiếc xe tải này tốn cực kỳ nhiều chỗ đậu (RAM). Cùng lúc bạn chỉ có thể cho chạy 1000 xe tải.
+> 2. **Node.js (Single Thread)**: Bạn chỉ thuê ĐÚNG 1 chiếc Xe máy. Xe máy luồn lách rất nhanh, giao 1 viên gạch cực kỳ lẹ. Nhưng rốt cuộc, nó vẫn chỉ là 1 chiếc xe. Khi nó đang chở gạch cho người này thì 999.999 người kia phải đứng chờ.
+> 3. **Go (Goroutines)**: Bạn tạo ra một đàn Kiến 100.000 con. Kiến cực kỳ nhỏ, tốn cực kỳ ít chỗ đậu (chỉ 2KB RAM mỗi con so với 2MB của xe tải). Đàn kiến tỏa ra làm việc song song cùng một lúc. Khi một con kiến bị kẹt đường, 99.999 con kia vẫn bò đi giao gạch bình thường. Bạn giao xong 1 triệu viên gạch với tốc độ ánh sáng mà tốn rất ít tiền nuôi kiến.
 
 Imagine a Call Center answering telephones.
 1. **Java/C++ (OS Threads)**: Every time the phone rings, you hire a full-time, salary-paid Employee, give them a huge desk, a computer, and health insurance. Hiring them takes time, and you can only fit 1,000 desks in the building before you run out of physical space (RAM exhaustion).
@@ -34,15 +37,10 @@ Imagine a Call Center answering telephones.
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Compiled Language (Ngôn ngữ biên dịch)**: Khác với JS hay Python cần môi trường trung gian (Node.js/Trình duyệt) để dịch code lúc chạy. Go dịch toàn bộ code của bạn thành một file nhị phân (Binary) `app.exe` (chỉ gồm số 0 và 1) hiểu trực tiếp bởi Hệ điều hành. File này chạy độc lập, cực nhanh và không cần cài đặt thêm bất kỳ thứ gì trên Server.
-2. **Goroutines**: Là những luồng (Thread) ảo do Go quản lý. Thay vì xin Hệ điều hành (OS) cấp phát Thread (tốn 2MB RAM), Go tự tạo ra Goroutines (chỉ tốn 2KB RAM). Hệ thống Go Scheduler sẽ tự động nhét hàng ngàn Goroutines này chạy luân phiên trên một vài Thread thật của máy tính.
-3. **Channels (Ống nước)**: Khi hàng ngàn Goroutines chạy song song, việc chúng cãi nhau giành quyền ghi đè dữ liệu là thảm họa. Go giới thiệu Channels: Những cái ống nước kết nối các Goroutines lại với nhau. Nếu Goroutine A muốn đưa dữ liệu cho Goroutine B, nó ném dữ liệu vào ống nước. An toàn tuyệt đối, không bao giờ bị đụng độ (Race Condition).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Compiled Language (Ngôn ngữ biên dịch)**: Khác với JS hay Python cần môi trường trung gian (Node.js/Trình duyệt) để dịch code lúc chạy. Go dịch toàn bộ code của bạn thành một file nhị phân (Binary) `app.exe` (chỉ gồm số 0 và 1) hiểu trực tiếp bởi Hệ điều hành. File này chạy độc lập, cực nhanh và không cần cài đặt thêm bất kỳ thứ gì trên Server.
+> 2. **Goroutines**: Là những luồng (Thread) ảo do Go quản lý. Thay vì xin Hệ điều hành (OS) cấp phát Thread (tốn 2MB RAM), Go tự tạo ra Goroutines (chỉ tốn 2KB RAM). Hệ thống Go Scheduler sẽ tự động nhét hàng ngàn Goroutines này chạy luân phiên trên một vài Thread thật của máy tính.
+> 3. **Channels (Ống nước)**: Khi hàng ngàn Goroutines chạy song song, việc chúng cãi nhau giành quyền ghi đè dữ liệu là thảm họa. Go giới thiệu Channels: Những cái ống nước kết nối các Goroutines lại với nhau. Nếu Goroutine A muốn đưa dữ liệu cho Goroutine B, nó ném dữ liệu vào ống nước. An toàn tuyệt đối, không bao giờ bị đụng độ (Race Condition).
 
 1. **Statically Typed & Compiled**: Go is a compiled language. Unlike interpreted languages (Python, JS) or bytecode languages requiring massive Virtual Machines (Java JVM, C# CLR), the Go compiler (`go build`) generates a single, self-contained, statically-linked Machine Code binary executable. You can compile a Go app on your Mac, drop the 10MB binary onto a naked Alpine Linux server (which has zero dependencies installed), and it runs instantly with raw native CPU performance.
 2. **Goroutines (Green Threads)**: The crown jewel of Go. A Goroutine is an extremely lightweight, user-space thread managed explicitly by the Go Runtime Scheduler, NOT the Operating System. An OS thread consumes ~2MB of stack memory; a Goroutine consumes merely ~2KB. The Go Scheduler multiplexes hundreds of thousands of Goroutines onto a small pool of actual OS threads using an M:N scheduling algorithm. If a Goroutine blocks on Network I/O, the Scheduler instantly pauses it and swaps in a working Goroutine without executing an expensive OS Context Switch.
@@ -52,15 +50,10 @@ Imagine a Call Center answering telephones.
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Google gặp khủng hoảng vào những năm 2000. Máy chủ C++ của họ biên dịch quá lâu (có khi mất cả tiếng đồng hồ). Khi có lỗi xảy ra, việc debug đa luồng trong C++ khó đến mức muốn tự tử. Trong khi đó, các kĩ sư trẻ viết Python rất nhanh, nhưng code Python chạy quá chậm để phục vụ hàng tỷ lượt tìm kiếm.
-Go ra đời với triết lý: **Sự đơn giản là tối thượng**. 
-Go cố tình LƯỢC BỎ đi những thứ màu mè của ngôn ngữ hiện đại: Không có Class, Không có Inheritance (Kế thừa), Không có Exceptions (try/catch), Không có Generics (đến mãi gần đây mới có). Sự "Cổ hủ" này ép các lập trình viên phải viết code cực kì minh bạch, dễ đọc. Mở source code Go ra, mọi thứ luôn rõ ràng từ trên xuống dưới. Biên dịch 1 dự án khổng lồ bằng Go chỉ mất vài giây.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Google gặp khủng hoảng vào những năm 2000. Máy chủ C++ của họ biên dịch quá lâu (có khi mất cả tiếng đồng hồ). Khi có lỗi xảy ra, việc debug đa luồng trong C++ khó đến mức muốn tự tử. Trong khi đó, các kĩ sư trẻ viết Python rất nhanh, nhưng code Python chạy quá chậm để phục vụ hàng tỷ lượt tìm kiếm.
+> Go ra đời với triết lý: **Sự đơn giản là tối thượng**. 
+> Go cố tình LƯỢC BỎ đi những thứ màu mè của ngôn ngữ hiện đại: Không có Class, Không có Inheritance (Kế thừa), Không có Exceptions (try/catch), Không có Generics (đến mãi gần đây mới có). Sự "Cổ hủ" này ép các lập trình viên phải viết code cực kì minh bạch, dễ đọc. Mở source code Go ra, mọi thứ luôn rõ ràng từ trên xuống dưới. Biên dịch 1 dự án khổng lồ bằng Go chỉ mất vài giây.
 
 Google engineered Go because their massive engineering scale broke existing languages.
 C++ provided necessary speed but suffered from catastrophic compile times (often exceeding 45 minutes for massive Google binaries) and impenetrable, spaghetti-like object hierarchies. Python provided development speed but failed drastically under Google's hyperscale I/O load.
@@ -70,11 +63,8 @@ Go exists to maximize **Engineering Productivity at Scale**. Its design philosop
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-So sánh việc gọi 3 API đồng thời (Song song). Hàm nào nhanh thì trả về trước.
-</details>
+> [!NOTE]- Vietnamese Translation
+> So sánh việc gọi 3 API đồng thời (Song song). Hàm nào nhanh thì trả về trước.
 
 Visualizing Concurrency (Fetching 3 APIs simultaneously).
 
@@ -88,15 +78,10 @@ Visualizing Concurrency (Fetching 3 APIs simultaneously).
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Hạ tầng Đám mây & DevOps (Cloud-Native)**: Hệ sinh thái Cloud hiện đại được xây bằng Go. Docker, Kubernetes, Terraform, Prometheus. Nếu bạn muốn trở thành Kỹ sư DevOps đỉnh cao, Go là ngôn ngữ bắt buộc phải học để có thể can thiệp sâu vào các công cụ này.
-2. **Microservices hiệu năng cao**: Bạn có một ứng dụng đặt xe taxi. Dịch vụ "Theo dõi vị trí tài xế GPS" nhận hàng chục ngàn tọa độ mỗi giây. Viết bằng Node.js có thể tràn RAM. Viết bằng Java Spring Boot thì tốn quá nhiều RAM khởi động. Go là sự lựa chọn hoàn hảo: File chạy siêu nhẹ (vài chục MB), khởi động mất 0.1 giây, và tải được hàng chục ngàn kết nối cùng lúc mà không nóng máy.
-3. **API Gateway / Load Balancers**: Nơi đứng mũi chịu sào, phải nhận hàng triệu Request từ bên ngoài rồi phân phát vào bên trong. Go xử lý các luồng mạng (Network Sockets) cực kỳ tối ưu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Hạ tầng Đám mây & DevOps (Cloud-Native)**: Hệ sinh thái Cloud hiện đại được xây bằng Go. Docker, Kubernetes, Terraform, Prometheus. Nếu bạn muốn trở thành Kỹ sư DevOps đỉnh cao, Go là ngôn ngữ bắt buộc phải học để có thể can thiệp sâu vào các công cụ này.
+> 2. **Microservices hiệu năng cao**: Bạn có một ứng dụng đặt xe taxi. Dịch vụ "Theo dõi vị trí tài xế GPS" nhận hàng chục ngàn tọa độ mỗi giây. Viết bằng Node.js có thể tràn RAM. Viết bằng Java Spring Boot thì tốn quá nhiều RAM khởi động. Go là sự lựa chọn hoàn hảo: File chạy siêu nhẹ (vài chục MB), khởi động mất 0.1 giây, và tải được hàng chục ngàn kết nối cùng lúc mà không nóng máy.
+> 3. **API Gateway / Load Balancers**: Nơi đứng mũi chịu sào, phải nhận hàng triệu Request từ bên ngoài rồi phân phát vào bên trong. Go xử lý các luồng mạng (Network Sockets) cực kỳ tối ưu.
 
 1. **Cloud Infrastructure & DevOps Tooling**: The absolute monopoly of Go. The entire modern Cloud-Native landscape—Docker, Kubernetes, Terraform, Prometheus, HashiCorp Vault, Istio—is authored purely in Go. If a developer wishes to extend Kubernetes Operators or contribute to modern DevOps tooling, Go is the mandatory language.
 2. **High-Throughput Microservices**: A ride-hailing company (like Uber, which heavily utilizes Go) has a GPS tracking microservice ingesting 50,000 coordinates per second. A Java Spring Boot service might require 1GB of baseline RAM and 10 seconds to start. Node.js might struggle with the CPU parsing of the massive GeoJSON streams. Go deploys a 15MB binary, starts in 50 milliseconds, consumes 30MB of RAM, and handles the 50,000 WebSocket connections flawlessly utilizing Goroutines.
@@ -108,30 +93,20 @@ Visualizing Concurrency (Fetching 3 APIs simultaneously).
 
 ### Best Practices
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Xử lý lỗi rõ ràng (Explicit Error Handling)**: Điểm đặc trưng nhất của Go là bạn sẽ phải viết `if err != null` hàng trăm lần. Đừng khó chịu. Khác với Java ném Exception (lỗi tàng hình bay lung tung khó kiểm soát), Go coi Lỗi là một Giá trị bình thường. Bắt buộc bạn phải nhìn thẳng vào sự thật: "Hàm này có thể gây lỗi, bạn muốn giải quyết cái lỗi này ngay bây giờ như thế nào?".
-2. **Luôn sử dụng `defer` để dọn dẹp**: Khi bạn mở 1 File hay mở 1 kết nối Database, hãy lập tức viết ngay dòng `defer file.Close()` ngay bên dưới dòng mở. Go sẽ tự động ghi nhớ và ĐẢM BẢO hàm Close sẽ luôn được gọi khi thoát ra ngoài, dù cho giữa chừng có xảy ra lỗi đi chăng nữa.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Xử lý lỗi rõ ràng (Explicit Error Handling)**: Điểm đặc trưng nhất của Go là bạn sẽ phải viết `if err != null` hàng trăm lần. Đừng khó chịu. Khác với Java ném Exception (lỗi tàng hình bay lung tung khó kiểm soát), Go coi Lỗi là một Giá trị bình thường. Bắt buộc bạn phải nhìn thẳng vào sự thật: "Hàm này có thể gây lỗi, bạn muốn giải quyết cái lỗi này ngay bây giờ như thế nào?".
+> 2. **Luôn sử dụng `defer` để dọn dẹp**: Khi bạn mở 1 File hay mở 1 kết nối Database, hãy lập tức viết ngay dòng `defer file.Close()` ngay bên dưới dòng mở. Go sẽ tự động ghi nhớ và ĐẢM BẢO hàm Close sẽ luôn được gọi khi thoát ra ngoài, dù cho giữa chừng có xảy ra lỗi đi chăng nữa.
 
 1. **Embrace Explicit Error Handling (`if err != null`)**: Developers migrating from Java/TS absolutely hate this at first. Go lacks `try/catch`. Functions that can fail return two values: the result, and an Error object. You are forced to explicitly check `if err != null { return err }` immediately. **Do not fight this paradigm.** Exceptions in Java are "invisible control flows" that lead to unpredictable crashes. Go treats errors as explicit, first-class values. It forces the developer to acknowledge and handle the failure exactly where it occurs, resulting in the most robust, crash-proof production applications in the industry.
 2. **Master the `defer` Statement for Resource Cleanup**: Memory leaks often occur when a developer opens a Database Connection, executes logic, hits an error, and returns early, forgetting to close the connection at the bottom of the function. **Best Practice**: The exact microsecond you open a resource, write `defer db.Close()` on the very next line. The `defer` keyword pushes the function onto a LIFO stack. Go mathematically guarantees that `db.Close()` will execute right before the function exits, regardless of how many `return` statements or panic crashes occur in the middle of the logic.
 
 ### Common Pitfalls
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Bỏ quên Goroutine rò rỉ (Goroutine Leaks)**: Bạn tạo ra 1 Goroutine bằng lệnh `go doSomething()`. Bên trong đó có một vòng lặp vô hạn hoặc chờ một Channel nhưng không bao giờ có dữ liệu tới. Goroutine đó sẽ bị treo mãi mãi trong RAM. Cứ mỗi lần khách hàng vào, bạn lại đẻ thêm 1 con Goroutine bị treo. Chỉ sau 1 ngày, Server của bạn sẽ cạn sạch RAM.
-   - *Luật*: Đừng bao giờ khởi chạy một Goroutine nếu bạn không biết chắc chắn khi nào nó kết thúc. Luôn dùng `context.Context` để có thể Cắt đứt (Cancel) các Goroutine chạy quá lâu.
-2. **Dùng biến chung không khóa (Race Conditions)**: 2 Goroutines cùng lúc sửa một biến `count = count + 1`. Vì 2 luồng chạy song song, chúng đè lên nhau, kết quả ra sai bét.
-   - *Luật*: Khi dùng đa luồng, tuyệt đối dùng `Channels` để truyền dữ liệu cho nhau. Nếu bắt buộc phải sửa chung một biến, hãy dùng Ổ khóa `sync.Mutex` để khóa biến đó lại: "Đứa này sửa xong thì đứa kia mới được vào sửa".
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Bỏ quên Goroutine rò rỉ (Goroutine Leaks)**: Bạn tạo ra 1 Goroutine bằng lệnh `go doSomething()`. Bên trong đó có một vòng lặp vô hạn hoặc chờ một Channel nhưng không bao giờ có dữ liệu tới. Goroutine đó sẽ bị treo mãi mãi trong RAM. Cứ mỗi lần khách hàng vào, bạn lại đẻ thêm 1 con Goroutine bị treo. Chỉ sau 1 ngày, Server của bạn sẽ cạn sạch RAM.
+>    - *Luật*: Đừng bao giờ khởi chạy một Goroutine nếu bạn không biết chắc chắn khi nào nó kết thúc. Luôn dùng `context.Context` để có thể Cắt đứt (Cancel) các Goroutine chạy quá lâu.
+> 2. **Dùng biến chung không khóa (Race Conditions)**: 2 Goroutines cùng lúc sửa một biến `count = count + 1`. Vì 2 luồng chạy song song, chúng đè lên nhau, kết quả ra sai bét.
+>    - *Luật*: Khi dùng đa luồng, tuyệt đối dùng `Channels` để truyền dữ liệu cho nhau. Nếu bắt buộc phải sửa chung một biến, hãy dùng Ổ khóa `sync.Mutex` để khóa biến đó lại: "Đứa này sửa xong thì đứa kia mới được vào sửa".
 
 1. **Goroutine Leaks (Silent OOM Crashes)**: Goroutines are incredibly cheap, but they are not free. If you launch `go processTask(channel)` and the channel never receives data, the Goroutine blocks forever. It is not garbage collected. If this occurs on an HTTP route, 1,000 visitors = 1,000 permanently leaked Goroutines. The server eventually crashes with an Out-of-Memory (OOM) panic. **The Fix**: Never launch a Goroutine without explicitly understanding exactly how and when it will terminate. Always pass a `context.Context` (with a timeout or cancellation function) down into your Goroutines to aggressively kill them if they take too long.
 2. **Shared Memory Race Conditions**: You launch 10 Goroutines that all execute `counter++` on a global variable. Because `counter++` requires 3 CPU cycles (Read, Increment, Write), the Goroutines read the same baseline value, increment it, and overwrite each other. The final counter will be random. **The Fix**: Adhere to Go's proverb: Share memory by communicating (using Channels). If you must mutate a shared variable, you MUST wrap the mutation in a `sync.Mutex` (Lock) or utilize atomic operations (`sync/atomic`), completely locking the memory address until the mutation cycle finishes.
@@ -140,11 +115,8 @@ Visualizing Concurrency (Fetching 3 APIs simultaneously).
 
 ## Layer 6: Cheatsheet
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-Tổng hợp cú pháp Go (Golang) cho xây dựng REST API cơ bản.
-</details>
+> [!NOTE]- Vietnamese Translation
+> Tổng hợp cú pháp Go (Golang) cho xây dựng REST API cơ bản.
 
 ### Basic Syntax & Structs
 ```go
@@ -271,6 +243,6 @@ func main() {
 
 ## Related Topics
 
-- If Go's lack of OOP features feels too restrictive, explore Enterprise **[Spring Boot (Java)](./spring-boot.md)**.
-- If you prefer rapid prototyping over raw multithreading speed, use **[Node.js / Express](./nodejs-express.md)**.
-- Go is the core language powering containers. See **[Docker & Kubernetes](../cloud-infra/docker.md)**.
+- If Go's lack of OOP features feels too restrictive, explore Enterprise **[[spring-boot|Spring Boot (Java)]]**.
+- If you prefer rapid prototyping over raw multithreading speed, use **[[nodejs-express|Node.js / Express]]**.
+- Go is the core language powering containers. See **[[docker|Docker & Kubernetes]]**.

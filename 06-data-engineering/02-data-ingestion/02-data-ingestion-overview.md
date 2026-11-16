@@ -1,3 +1,16 @@
+---
+title: "02 Data Ingestion"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 02-data-ingestion/02-data-ingestion-overview
+aliases:
+  - 02-data-ingestion-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 02 Data Ingestion
 
 > The gateway to Data Engineering: how to move data from operational databases, APIs, and logs into analytical storage systems securely and reliably.
@@ -14,4 +27,4 @@ Data doesn't magically appear in a Data Warehouse. It must be extracted from sou
 
 ## Deep Dives
 
-- [CDC & Idempotent Pipelines](./cdc-and-idempotent-pipelines.md) — Advanced ingestion using Debezium, ensuring exactly-once semantics, and designing pipelines that don't duplicate data upon failure.
+- [[cdc-and-idempotent-pipelines|CDC & Idempotent Pipelines]] — Advanced ingestion using Debezium, ensuring exactly-once semantics, and designing pipelines that don't duplicate data upon failure.

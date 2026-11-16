@@ -1,14 +1,22 @@
+---
+title: "05 — Backend Engineering (Advanced)"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - overview/05-backend-engineering-overview
+aliases:
+  - 05-backend-engineering-overview
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # 05 — Backend Engineering (Advanced)
 
 > Advanced learning path for Backend Engineers, focusing on deep technical skills, complex production architectures, and real-world system resilience.
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Lộ trình học nâng cao dành cho Backend Engineer, tập trung vào các kỹ năng kỹ thuật chuyên sâu, kiến trúc hệ thống phức tạp trên môi trường production, và khả năng chịu lỗi (resilience) của hệ thống thực tế. Phần này bỏ qua các khái niệm cơ bản (đã có ở phần `01-fundamentals` hoặc `03-technologies`) để tập trung vào giải quyết các bài toán khó.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Lộ trình học nâng cao dành cho Backend Engineer, tập trung vào các kỹ năng kỹ thuật chuyên sâu, kiến trúc hệ thống phức tạp trên môi trường production, và khả năng chịu lỗi (resilience) của hệ thống thực tế. Phần này bỏ qua các khái niệm cơ bản (đã có ở phần `01-fundamentals` hoặc `03-technologies`) để tập trung vào giải quyết các bài toán khó.
 
 ---
 
@@ -52,7 +60,7 @@ graph TD
 
 ## Related Sections
 
-- [10 — System Design](../10-system-design/10-system-design-overview.md) — System design case studies applying these advanced patterns.
-- [12 — Code Templates](../12-code-templates/12-code-templates-overview.md) — Production-ready Spring Boot templates utilizing these concepts.
-- [13 — Autonomous Agent Systems](../13-autonomous-agent-systems/13-autonomous-agent-systems-overview.md) — Agentic systems and MCP protocol.
-- [Trang chủ](../05-backend-engineering-overview.md) — Engineering Knowledge Base.
+- [[10-system-design-overview|10 — System Design]] — System design case studies applying these advanced patterns.
+- [[12-code-templates-overview|12 — Code Templates]] — Production-ready Spring Boot templates utilizing these concepts.
+- [[13-autonomous-agent-systems-overview|13 — Autonomous Agent Systems]] — Agentic systems and MCP protocol.
+- [[05-backend-engineering-overview|Trang chủ]] — Engineering Knowledge Base.

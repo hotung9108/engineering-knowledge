@@ -1,10 +1,23 @@
+---
+title: "07 — Cloud Engineering"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - overview/08-cloud-engineering-overview
+aliases:
+  - 08-cloud-engineering-overview
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # 07 — Cloud Engineering
 
 > Learning path cho **Cloud Engineer** — AWS deep dive, cloud architecture, serverless, và multi-cloud.
 
 ---
 
-##  Roadmap
+## Roadmap
 
 ```mermaid
 graph TD
@@ -22,14 +35,14 @@ graph TD
 
 ---
 
-##  Prerequisites
+## Prerequisites
 
 - [01 — Fundamentals](../01-fundamentals/) — Networking, Linux, Security
 - [06 — DevOps](../06-devops-engineering/) — Docker, Kubernetes, IaC (recommended)
 
 ---
 
-##  Nội dung
+## Nội dung
 
 | Subsection | Files | Mô tả |
 |---|---|---|
@@ -43,6 +56,6 @@ graph TD
 
 ## Related Sections
 
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — AWS services details and Docker.
-- [07 — DevOps Engineering](../07-devops-engineering/07-devops-engineering-overview.md) — Deployment & infrastructure.
-- [Trang chủ](../08-cloud-engineering-overview.md) — Engineering Knowledge Base.
+- [[03-technologies-overview|03 — Technologies]] — AWS services details and Docker.
+- [[07-devops-engineering-overview|07 — DevOps Engineering]] — Deployment & infrastructure.
+- [[08-cloud-engineering-overview|Trang chủ]] — Engineering Knowledge Base.

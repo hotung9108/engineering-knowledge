@@ -1,12 +1,20 @@
+---
+title: "AWS API Gateway"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 02-aws-deep-dive/aws-api-gateway
+aliases:
+  - aws-api-gateway
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # AWS API Gateway
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Cánh cửa chính để vào hệ thống Backend của bạn. Khám phá cách API Gateway đóng vai trò như một bảo vệ khó tính, giúp chặn Spam, xác thực người dùng, và định tuyến hàng triệu Request HTTP mỗi giây thẳng vào các hàm Lambda hoặc EC2.
-
-</details>
 
 > **Summary**: The front door to your Backend systems. Discover how API Gateway acts as a strict security guard—throttling spam, authenticating users, and flawlessly routing millions of HTTP requests directly into AWS Lambda functions or EC2 backends.
 
@@ -14,19 +22,14 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Bạn mở một nhà hàng siêu tốc (Backend).
-- **Không có API Gateway**: Bất kỳ khách vãng lai nào (User) cũng có thể chạy thẳng vào trong bếp (Lambda/EC2), túm lấy đầu bếp và hét lên "Làm cho tôi món này". Đầu bếp sẽ bị ngộp, kẻ xấu có thể ném rác vào bếp, và bạn không biết ai đã trả tiền ai chưa.
-- **Có API Gateway**: Bạn xây một quầy lễ tân. Tất cả khách hàng ĐỀU PHẢI đứng ở quầy lễ tân. Lễ tân (API Gateway) sẽ:
-  1. Yêu cầu đưa thẻ thành viên (Xác thực / Authentication).
-  2. Bắt khách xếp hàng nếu quá đông (Giới hạn tốc độ / Throttling).
-  3. Từ chối phục vụ những khách gọi món tào lao không có trong menu (Validation).
-  4. Đưa tờ ghi món ăn (Request) vào bếp cho đầu bếp (Lambda) làm, rồi mang đồ ăn (Response) ra cho khách.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Bạn mở một nhà hàng siêu tốc (Backend).
+> - **Không có API Gateway**: Bất kỳ khách vãng lai nào (User) cũng có thể chạy thẳng vào trong bếp (Lambda/EC2), túm lấy đầu bếp và hét lên "Làm cho tôi món này". Đầu bếp sẽ bị ngộp, kẻ xấu có thể ném rác vào bếp, và bạn không biết ai đã trả tiền ai chưa.
+> - **Có API Gateway**: Bạn xây một quầy lễ tân. Tất cả khách hàng ĐỀU PHẢI đứng ở quầy lễ tân. Lễ tân (API Gateway) sẽ:
+>   1. Yêu cầu đưa thẻ thành viên (Xác thực / Authentication).
+>   2. Bắt khách xếp hàng nếu quá đông (Giới hạn tốc độ / Throttling).
+>   3. Từ chối phục vụ những khách gọi món tào lao không có trong menu (Validation).
+>   4. Đưa tờ ghi món ăn (Request) vào bếp cho đầu bếp (Lambda) làm, rồi mang đồ ăn (Response) ra cho khách.
 
 You open a high-speed restaurant (Your Backend).
 - **Without API Gateway**: Any random person off the street (Users) can walk straight into the kitchen (Lambda/EC2), grab the Chef, and yell their order. The Chefs get overwhelmed, malicious actors can throw garbage into the kitchen, and you have no idea who has paid and who hasn't.
@@ -40,19 +43,14 @@ You open a high-speed restaurant (Your Backend).
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Amazon API Gateway** là một dịch vụ được quản lý toàn diện giúp các nhà phát triển dễ dàng tạo, xuất bản, bảo trì, giám sát và bảo mật các API ở mọi quy mô (REST, HTTP và WebSocket).
-
-**Các tính năng cốt lõi:**
-- **Routing (Định tuyến)**: Chuyển hướng URL (Ví dụ: `GET /users`) đến đúng hàm xử lý (Lambda, EC2, hoặc bất kỳ máy chủ nào trên Internet).
-- **Security (Bảo mật)**: Tích hợp sẵn với Amazon Cognito hoặc custom Lambda Authorizers để xác thực Token JWT trước khi cho phép vào hệ thống.
-- **Throttling (Giới hạn tỷ lệ)**: Chống DDoS và Spam. Tự động trả về lỗi `429 Too Many Requests` nếu 1 IP gọi API quá 100 lần/giây.
-- **Caching (Bộ nhớ đệm)**: Lưu lại các response thường gặp để không phải gọi xuống Backend, tăng tốc độ phản hồi.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Amazon API Gateway** là một dịch vụ được quản lý toàn diện giúp các nhà phát triển dễ dàng tạo, xuất bản, bảo trì, giám sát và bảo mật các API ở mọi quy mô (REST, HTTP và WebSocket).
+>
+> **Các tính năng cốt lõi:**
+> - **Routing (Định tuyến)**: Chuyển hướng URL (Ví dụ: `GET /users`) đến đúng hàm xử lý (Lambda, EC2, hoặc bất kỳ máy chủ nào trên Internet).
+> - **Security (Bảo mật)**: Tích hợp sẵn với Amazon Cognito hoặc custom Lambda Authorizers để xác thực Token JWT trước khi cho phép vào hệ thống.
+> - **Throttling (Giới hạn tỷ lệ)**: Chống DDoS và Spam. Tự động trả về lỗi `429 Too Many Requests` nếu 1 IP gọi API quá 100 lần/giây.
+> - **Caching (Bộ nhớ đệm)**: Lưu lại các response thường gặp để không phải gọi xuống Backend, tăng tốc độ phản hồi.
 
 **Amazon API Gateway** is a fully managed service that makes it easy for developers to create, publish, maintain, monitor, and secure APIs at any scale (REST, HTTP, and WebSocket APIs).
 
@@ -66,16 +64,11 @@ You open a high-speed restaurant (Your Backend).
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Khi AWS phát minh ra **AWS Lambda** (Serverless), có một vấn đề lớn: Lambda bản chất chỉ là những đoạn code chạy ngầm. Làm sao để ứng dụng Mobile App ở ngoài Internet có thể gọi hàm Lambda? Người dùng không thể cắm dây mạng trực tiếp vào Lambda được.
-**API Gateway** ra đời để làm cầu nối. Nó tạo ra các đường link HTTPS công khai trên Internet. Khi Mobile App gọi vào link đó, API Gateway sẽ dịch HTTP Request thành JSON Event, "đánh thức" hàm Lambda tương ứng dậy làm việc, và trả kết quả về dưới dạng HTTP Response.
-
-Nó cũng tách phần "Xác thực & Bảo mật" ra khỏi code Backend. Lập trình viên Backend không cần viết code kiểm tra Token nữa, API Gateway sẽ lo phần đó.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Khi AWS phát minh ra **AWS Lambda** (Serverless), có một vấn đề lớn: Lambda bản chất chỉ là những đoạn code chạy ngầm. Làm sao để ứng dụng Mobile App ở ngoài Internet có thể gọi hàm Lambda? Người dùng không thể cắm dây mạng trực tiếp vào Lambda được.
+> **API Gateway** ra đời để làm cầu nối. Nó tạo ra các đường link HTTPS công khai trên Internet. Khi Mobile App gọi vào link đó, API Gateway sẽ dịch HTTP Request thành JSON Event, "đánh thức" hàm Lambda tương ứng dậy làm việc, và trả kết quả về dưới dạng HTTP Response.
+>
+> Nó cũng tách phần "Xác thực & Bảo mật" ra khỏi code Backend. Lập trình viên Backend không cần viết code kiểm tra Token nữa, API Gateway sẽ lo phần đó.
 
 When AWS invented **AWS Lambda** (Serverless compute), a massive architectural problem arose: Lambda functions are just isolated code executing in the background. How does an iOS Mobile App out on the public Internet trigger a Lambda function? You can't just give an iOS app raw IAM permissions to invoke Lambdas directly.
 **API Gateway** was created as the crucial HTTP bridge. It exposes public-facing HTTPS endpoints (URLs). When the Mobile App makes a `GET` request, API Gateway translates the HTTP request into a JSON Event, wakes up the correct Lambda function, passes the data, and returns the Lambda's output as an HTTP Response.
@@ -86,17 +79,12 @@ Furthermore, it abstracts "Security & Rate Limiting" away from the backend code.
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**REST API vs. HTTP API vs. WebSocket API**
-API Gateway có 3 "hương vị" chính:
-1. **REST API (Bản Cổ điển/Đắt tiền)**: Rất mạnh mẽ. Hỗ trợ đủ trò (Validation dữ liệu, Transform dữ liệu, WAF, API Keys để bán API). Nhưng chậm hơn và Đắt.
-2. **HTTP API (Bản Đời mới/Rẻ)**: Chuyên dùng làm cầu nối siêu tốc cho Lambda. Nhanh hơn REST API 60%, Rẻ hơn 71%. Rất ít tính năng rườm rà. (Đa số dự án Serverless mới nên dùng cái này).
-3. **WebSocket API**: Dùng cho các ứng dụng cần kết nối 2 chiều liên tục (Real-time). Ví dụ: Ứng dụng chat, Game nhiều người chơi.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **REST API vs. HTTP API vs. WebSocket API**
+> API Gateway có 3 "hương vị" chính:
+> 1. **REST API (Bản Cổ điển/Đắt tiền)**: Rất mạnh mẽ. Hỗ trợ đủ trò (Validation dữ liệu, Transform dữ liệu, WAF, API Keys để bán API). Nhưng chậm hơn và Đắt.
+> 2. **HTTP API (Bản Đời mới/Rẻ)**: Chuyên dùng làm cầu nối siêu tốc cho Lambda. Nhanh hơn REST API 60%, Rẻ hơn 71%. Rất ít tính năng rườm rà. (Đa số dự án Serverless mới nên dùng cái này).
+> 3. **WebSocket API**: Dùng cho các ứng dụng cần kết nối 2 chiều liên tục (Real-time). Ví dụ: Ứng dụng chat, Game nhiều người chơi.
 
 ### API Types: REST vs HTTP vs WebSocket
 
@@ -109,18 +97,13 @@ API Gateway offers three distinct flavors:
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Serverless Web Backend**: Ứng dụng React/Vue (chứa trên S3) gọi API Gateway -> Gọi AWS Lambda -> Đọc dữ liệu DynamoDB. Kiến trúc thần thánh "Zero Server" (Không quản lý máy chủ).
-2. **Bán API (SaaS)**: Bạn có cục dữ liệu Thời tiết rất xịn. Bạn dùng API Gateway tạo ra các **API Keys** và **Usage Plans** (Gói cước). Khách hàng mua gói "Silver" chỉ được gọi 10 lần/ngày. Khách mua gói "Gold" được gọi 1000 lần/ngày. API Gateway tự động block ai xài lố.
-3. **Ứng dụng Chat (WebSocket)**: Tạo phòng chat ẩn danh. Kết hợp API Gateway (WebSocket) với Redis để giữ trạng thái kết nối của hàng ngàn người chơi.
-
-**Không nên làm (Anti-patterns):**
-- **Tải file lớn qua API Gateway**: API Gateway có giới hạn thời gian phản hồi (Timeout) tối đa là **29 giây**, và dung lượng tối đa là 10MB. Không bao giờ dùng API Gateway để người dùng tải lên file Video 1GB. (Thay vào đó, dùng S3 Pre-signed URLs).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Serverless Web Backend**: Ứng dụng React/Vue (chứa trên S3) gọi API Gateway -> Gọi AWS Lambda -> Đọc dữ liệu DynamoDB. Kiến trúc thần thánh "Zero Server" (Không quản lý máy chủ).
+> 2. **Bán API (SaaS)**: Bạn có cục dữ liệu Thời tiết rất xịn. Bạn dùng API Gateway tạo ra các **API Keys** và **Usage Plans** (Gói cước). Khách hàng mua gói "Silver" chỉ được gọi 10 lần/ngày. Khách mua gói "Gold" được gọi 1000 lần/ngày. API Gateway tự động block ai xài lố.
+> 3. **Ứng dụng Chat (WebSocket)**: Tạo phòng chat ẩn danh. Kết hợp API Gateway (WebSocket) với Redis để giữ trạng thái kết nối của hàng ngàn người chơi.
+>
+> **Không nên làm (Anti-patterns):**
+> - **Tải file lớn qua API Gateway**: API Gateway có giới hạn thời gian phản hồi (Timeout) tối đa là **29 giây**, và dung lượng tối đa là 10MB. Không bao giờ dùng API Gateway để người dùng tải lên file Video 1GB. (Thay vào đó, dùng S3 Pre-signed URLs).
 
 1. **Serverless Architectures**: A React Single Page Application (hosted on S3) makes AJAX calls to API Gateway -> triggers AWS Lambda -> queries DynamoDB. The legendary "Zero Server" architecture that costs nothing when idle.
 2. **API Monetization (SaaS)**: You built an AI Image Generator. You want to sell access to your API. You use API Gateway's **API Keys** and **Usage Plans**. You create a "Bronze Tier" (10 requests/day) and a "Gold Tier" (10,000 requests/day). You give clients API Keys. API Gateway automatically tracks usage and throttles clients who exceed their paid tier.
@@ -133,20 +116,15 @@ API Gateway offers three distinct flavors:
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Bảo mật: Lambda Authorizers**
-API của bạn phải bảo vệ thông tin nội bộ. Khi Client gửi một Request kèm thẻ `Authorization: Bearer <token>`, API Gateway có thể tự động gọi một hàm Lambda đặc biệt gọi là **Lambda Authorizer**. Hàm này sẽ giải mã Token, kiểm tra xem người này có quyền truy cập không.
-- Trả về `Allow` -> API Gateway cho phép đi tiếp vào Backend.
-- Trả về `Deny` -> API Gateway chặn lại ngay lập tức và trả lỗi `403 Forbidden`. Backend của bạn hoàn toàn không bị làm phiền.
-
-**2. Vấn đề CORS (Cross-Origin Resource Sharing)**
-Kẻ thù của mọi Web Developer! Nếu Frontend của bạn ở `app.com` và API Gateway ở `api.com`, trình duyệt sẽ chặn kết nối (Lỗi CORS).
-Trên API Gateway, bạn bắt buộc phải cấu hình trả về các header `Access-Control-Allow-Origin` cho các HTTP Method `OPTIONS`. Giao diện AWS có sẵn nút "Enable CORS" để tự động làm việc này.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Bảo mật: Lambda Authorizers**
+> API của bạn phải bảo vệ thông tin nội bộ. Khi Client gửi một Request kèm thẻ `Authorization: Bearer <token>`, API Gateway có thể tự động gọi một hàm Lambda đặc biệt gọi là **Lambda Authorizer**. Hàm này sẽ giải mã Token, kiểm tra xem người này có quyền truy cập không.
+> - Trả về `Allow` -> API Gateway cho phép đi tiếp vào Backend.
+> - Trả về `Deny` -> API Gateway chặn lại ngay lập tức và trả lỗi `403 Forbidden`. Backend của bạn hoàn toàn không bị làm phiền.
+>
+> **2. Vấn đề CORS (Cross-Origin Resource Sharing)**
+> Kẻ thù của mọi Web Developer! Nếu Frontend của bạn ở `app.com` và API Gateway ở `api.com`, trình duyệt sẽ chặn kết nối (Lỗi CORS).
+> Trên API Gateway, bạn bắt buộc phải cấu hình trả về các header `Access-Control-Allow-Origin` cho các HTTP Method `OPTIONS`. Giao diện AWS có sẵn nút "Enable CORS" để tự động làm việc này.
 
 ### 1. Advanced Security: Lambda Authorizers
 You don't want unauthorized users triggering your expensive backend Lambdas. When a client sends a request with an `Authorization: Bearer <jwt-token>` header, API Gateway can intercept it and execute a special Lambda function called a **Lambda Authorizer**.
@@ -162,13 +140,8 @@ You must configure API Gateway to intercept `OPTIONS` preflight requests and ret
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Rất ít ai thiết lập API Gateway bằng giao diện click chuột của AWS. Ngành công nghiệp thường dùng công cụ **Serverless Framework (YAML)** để định nghĩa cả API Gateway và Lambda cùng một lúc. Nó đơn giản hơn Terraform rất nhiều cho việc này.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Rất ít ai thiết lập API Gateway bằng giao diện click chuột của AWS. Ngành công nghiệp thường dùng công cụ **Serverless Framework (YAML)** để định nghĩa cả API Gateway và Lambda cùng một lúc. Nó đơn giản hơn Terraform rất nhiều cho việc này.
 
 ### Provisioning API Gateway (Serverless Framework - `serverless.yml`)
 
@@ -217,6 +190,6 @@ functions:
 
 ## Related Topics
 
-- [AWS Lambda](./aws-lambda.md) — The compute engine that API Gateway is explicitly designed to trigger.
-- [AWS Cognito](./aws-iam.md) — The Identity service that natively integrates with API Gateway for User Login.
-- [Serverless Framework](../04-serverless/event-driven-architectures.md) — How DevOps teams deploy APIs using Infrastructure as Code.
+- [[aws-lambda]] — The compute engine that API Gateway is explicitly designed to trigger.
+- [[aws-iam|AWS Cognito]] — The Identity service that natively integrates with API Gateway for User Login.
+- [[event-driven-architectures|Serverless Framework]] — How DevOps teams deploy APIs using Infrastructure as Code.

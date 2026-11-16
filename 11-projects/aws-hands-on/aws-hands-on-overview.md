@@ -1,3 +1,16 @@
+---
+title: "AWS Hands-on Projects"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - aws-hands-on/aws-hands-on-overview
+aliases:
+  - aws-hands-on-overview
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # AWS Hands-on Projects
 
 > Practical integration projects to practice deploying, configuring, and architecting solutions on AWS.

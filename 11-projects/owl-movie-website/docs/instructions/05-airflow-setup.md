@@ -1,3 +1,16 @@
+---
+title: "Hướng dẫn: Điều phối Data Pipeline bằng Apache Airflow"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - owl-movie-website/05-airflow-setup
+aliases:
+  - 05-airflow-setup
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # Hướng dẫn: Điều phối Data Pipeline bằng Apache Airflow
 
 Tuyệt vời! Bạn đã hoàn thành 3 module độc lập: Cào dữ liệu (Ingestion), Làm sạch (Processing), và Nạp DB (Storage). 

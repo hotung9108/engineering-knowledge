@@ -1,14 +1,22 @@
+---
+title: "01 — Web Fundamentals"
+date: 2026-11-16
+tags:
+  - module/04-frontend-engineering
+  - 01-web-fundamentals/01-web-fundamentals-overview
+aliases:
+  - 01-web-fundamentals-overview
+difficulty: Intermediate
+status: Evergreen
+module: "04-frontend-engineering"
+---
+
 # 01 — Web Fundamentals
 
 > Core web platform knowledge that every frontend engineer must master before diving into frameworks. Covers JavaScript engine internals, browser rendering mechanics, advanced TypeScript, and web performance optimization.
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Kiến thức cốt lõi về nền tảng web mà mọi kỹ sư frontend phải nắm vững trước khi đi sâu vào các framework. Bao gồm hoạt động bên trong của JavaScript engine, cơ chế render của trình duyệt, TypeScript nâng cao, và tối ưu hóa hiệu năng web.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Kiến thức cốt lõi về nền tảng web mà mọi kỹ sư frontend phải nắm vững trước khi đi sâu vào các framework. Bao gồm hoạt động bên trong của JavaScript engine, cơ chế render của trình duyệt, TypeScript nâng cao, và tối ưu hóa hiệu năng web.
 
 ---
 
@@ -23,10 +31,10 @@ Kiến thức cốt lõi về nền tảng web mà mọi kỹ sư frontend phả
 
 | # | File | Description |
 |---|---|---|
-| 1 | [JS Engine Internals](./js-engine-internals.md) | V8 architecture, JIT compilation (Ignition + TurboFan), Event Loop, Garbage Collection. |
-| 2 | [Browser Rendering Pipeline](./browser-rendering-pipeline.md) | Critical Rendering Path, Reflow/Repaint, GPU Compositing, `will-change`. |
-| 3 | [Advanced TypeScript](./advanced-typescript.md) | Type Narrowing, Utility Types, Conditional Types, `infer`, Branded Types, Cheatsheet. |
-| 4 | [Web Performance & Core Web Vitals](./web-performance-vitals.md) | LCP, INP, CLS optimization, Resource Hints, HTTP Caching, Service Workers. |
+| 1 | [[js-engine-internals]] | V8 architecture, JIT compilation (Ignition + TurboFan), Event Loop, Garbage Collection. |
+| 2 | [[browser-rendering-pipeline]] | Critical Rendering Path, Reflow/Repaint, GPU Compositing, `will-change`. |
+| 3 | [[advanced-typescript]] | Type Narrowing, Utility Types, Conditional Types, `infer`, Branded Types, Cheatsheet. |
+| 4 | [[web-performance-vitals|Web Performance & Core Web Vitals]] | LCP, INP, CLS optimization, Resource Hints, HTTP Caching, Service Workers. |
 
 ---
 

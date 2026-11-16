@@ -1,12 +1,20 @@
+---
+title: "Lakehouse & ACID Transactions"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 04-data-storage/lakehouse-and-acid-transactions
+aliases:
+  - lakehouse-and-acid-transactions
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # Lakehouse & ACID Transactions
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Sự tiến hóa từ Data Warehouse và Data Lake sang kiến trúc Lakehouse (Delta Lake, Apache Iceberg), mang lại khả năng giao dịch ACID an toàn, định dạng lưu trữ dạng cột (Parquet), và các kỹ thuật tối ưu hóa siêu cấp như Z-Ordering.
-
-</details>
 
 > **Summary**: The evolution from Data Warehouses and Data Lakes to the Lakehouse architecture (Delta Lake, Apache Iceberg), enabling safe ACID transactions, columnar storage formats (Parquet), and advanced optimizations like Z-Ordering.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Data Warehouse (Kho dữ liệu)**: Giống như một cái tủ hồ sơ đắt tiền, chia ngăn nắp (bảng, cột rõ ràng). Rất dễ tìm đồ, nhưng tủ rất đắt và không nhét vừa một bức tranh hay một cuộn băng video (dữ liệu phi cấu trúc).
-- **Data Lake (Hồ dữ liệu)**: Giống như một cái kho bãi khổng lồ, giá siêu rẻ. Bạn ném cái gì vào cũng được: từ văn bản, hình ảnh, video đến file rác. Điểm trừ: Rất khó để tìm lại một file cụ thể vì nó quá lộn xộn.
-- **Data Lakehouse**: Bạn mua cái kho bãi khổng lồ siêu rẻ đó (Data Lake), nhưng bạn thuê thêm một ông Quản Thủ Thư Viện cực kỳ xịn (Delta Lake / Iceberg) đứng ở cửa. Ông này ghi chép sổ sách rõ ràng mọi thứ bạn ném vào kho. Thế là bạn có cả 2 ưu điểm: Giá rẻ + Chứa được mọi thứ + Tìm kiếm cực nhanh và cực an toàn!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Data Warehouse (Kho dữ liệu)**: Giống như một cái tủ hồ sơ đắt tiền, chia ngăn nắp (bảng, cột rõ ràng). Rất dễ tìm đồ, nhưng tủ rất đắt và không nhét vừa một bức tranh hay một cuộn băng video (dữ liệu phi cấu trúc).
+> - **Data Lake (Hồ dữ liệu)**: Giống như một cái kho bãi khổng lồ, giá siêu rẻ. Bạn ném cái gì vào cũng được: từ văn bản, hình ảnh, video đến file rác. Điểm trừ: Rất khó để tìm lại một file cụ thể vì nó quá lộn xộn.
+> - **Data Lakehouse**: Bạn mua cái kho bãi khổng lồ siêu rẻ đó (Data Lake), nhưng bạn thuê thêm một ông Quản Thủ Thư Viện cực kỳ xịn (Delta Lake / Iceberg) đứng ở cửa. Ông này ghi chép sổ sách rõ ràng mọi thứ bạn ném vào kho. Thế là bạn có cả 2 ưu điểm: Giá rẻ + Chứa được mọi thứ + Tìm kiếm cực nhanh và cực an toàn!
 
 - **Data Warehouse**: Like an expensive, perfectly organized filing cabinet. It’s easy to find documents, but the cabinet is costly and you can't stuff a painting or a VHS tape (unstructured data) inside it.
 - **Data Lake**: Like a massive, ultra-cheap dumping ground. You can throw anything in there: text, images, videos, or junk. The downside: It’s incredibly difficult to find a specific item later because it's a disorganized mess.
@@ -32,18 +35,13 @@
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Data Lakehouse** là một kiến trúc quản lý dữ liệu hiện đại, kết hợp tính linh hoạt và chi phí rẻ của lưu trữ đám mây (Cloud Object Storage như Amazon S3) với các tính năng quản lý dữ liệu mạnh mẽ của một Database truyền thống (Giao dịch ACID, quản lý schema, lệnh UPDATE/DELETE).
-Nó đạt được điều này thông qua một lớp siêu dữ liệu (Metadata Layer) nằm đè lên trên các file Parquet/ORC tĩnh.
-
-**Phân loại:**
-- **Loại**: Kiến trúc Lưu trữ Dữ liệu (Data Storage).
-- **Các định dạng Lakehouse phổ biến**: Delta Lake (Databricks), Apache Iceberg (Netflix/Apple), Apache Hudi (Uber).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Data Lakehouse** là một kiến trúc quản lý dữ liệu hiện đại, kết hợp tính linh hoạt và chi phí rẻ của lưu trữ đám mây (Cloud Object Storage như Amazon S3) với các tính năng quản lý dữ liệu mạnh mẽ của một Database truyền thống (Giao dịch ACID, quản lý schema, lệnh UPDATE/DELETE).
+> Nó đạt được điều này thông qua một lớp siêu dữ liệu (Metadata Layer) nằm đè lên trên các file Parquet/ORC tĩnh.
+>
+> **Phân loại:**
+> - **Loại**: Kiến trúc Lưu trữ Dữ liệu (Data Storage).
+> - **Các định dạng Lakehouse phổ biến**: Delta Lake (Databricks), Apache Iceberg (Netflix/Apple), Apache Hudi (Uber).
 
 A **Data Lakehouse** is a modern data management architecture that combines the flexibility and cost-efficiency of Cloud Object Storage (like Amazon S3 or Google Cloud Storage) with the robust data management features of a traditional Database (ACID transactions, schema enforcement, `UPDATE`/`DELETE` commands).
 It achieves this via a Metadata Layer that sits on top of static data files (like Parquet or ORC).
@@ -56,18 +54,13 @@ It achieves this via a Metadata Layer that sits on top of static data files (lik
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Vào những năm 2010, Data Lake (Hồ dữ liệu) lên ngôi nhờ Hadoop và S3. Nó rất rẻ, nhưng mang theo những điểm yếu chết người:
-1. **Không có ACID**: Nếu 1 job Spark đang ghi dữ liệu vào Data Lake bị crash giữa chừng, người dùng sẽ đọc phải file dữ liệu rác (nửa có nửa không).
-2. **Không thể DELETE/UPDATE**: File trên S3 là file tĩnh (immutable). Nếu luật GDPR bắt bạn phải xóa thông tin của 1 user cụ thể, bạn phải tải TOÀN BỘ file Parquet 10GB về RAM, lọc dòng đó ra, rồi ghi lại thành 1 file 10GB mới. Cực kỳ tốn kém!
-3. **Data Swamp (Đầm lầy dữ liệu)**: Thiếu quản lý Schema khiến hồ dữ liệu biến thành đầm lầy, không ai dám dùng.
-
-Các định dạng Lakehouse ra đời để mang sự kiểm soát chặt chẽ của SQL Database xuống tận mức file tĩnh (S3). Bằng cách lưu một quyển sổ Transaction Log nhỏ bé bên cạnh các file data, Lakehouse cho phép làm được những việc tưởng chừng bất khả thi trên Data Lake.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Vào những năm 2010, Data Lake (Hồ dữ liệu) lên ngôi nhờ Hadoop và S3. Nó rất rẻ, nhưng mang theo những điểm yếu chết người:
+> 1. **Không có ACID**: Nếu 1 job Spark đang ghi dữ liệu vào Data Lake bị crash giữa chừng, người dùng sẽ đọc phải file dữ liệu rác (nửa có nửa không).
+> 2. **Không thể DELETE/UPDATE**: File trên S3 là file tĩnh (immutable). Nếu luật GDPR bắt bạn phải xóa thông tin của 1 user cụ thể, bạn phải tải TOÀN BỘ file Parquet 10GB về RAM, lọc dòng đó ra, rồi ghi lại thành 1 file 10GB mới. Cực kỳ tốn kém!
+> 3. **Data Swamp (Đầm lầy dữ liệu)**: Thiếu quản lý Schema khiến hồ dữ liệu biến thành đầm lầy, không ai dám dùng.
+>
+> Các định dạng Lakehouse ra đời để mang sự kiểm soát chặt chẽ của SQL Database xuống tận mức file tĩnh (S3). Bằng cách lưu một quyển sổ Transaction Log nhỏ bé bên cạnh các file data, Lakehouse cho phép làm được những việc tưởng chừng bất khả thi trên Data Lake.
 
 In the 2010s, Data Lakes rose to prominence with Hadoop and S3. They were cheap, but had fatal flaws:
 1. **No ACID Transactions**: If a Spark job crashed halfway while writing to the Data Lake, downstream users would read corrupted, half-written data.
@@ -80,14 +73,9 @@ Lakehouse formats were created to bring the strict control of an SQL Database do
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Raw Data Lake (S3 + Parquet)**: Dùng Spark để xóa 1 dòng. Rất phức tạp và nguy hiểm. Nếu 2 người cùng xóa 1 lúc, mất dữ liệu chắc chắn xảy ra.
-- **Data Lakehouse (S3 + Delta/Iceberg)**: Hỗ trợ lệnh SQL `DELETE FROM table WHERE id=1`. Hệ thống đảm bảo tính ACID, dù 100 người cùng xóa cũng không bị lỗi xung đột dữ liệu.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Raw Data Lake (S3 + Parquet)**: Dùng Spark để xóa 1 dòng. Rất phức tạp và nguy hiểm. Nếu 2 người cùng xóa 1 lúc, mất dữ liệu chắc chắn xảy ra.
+> - **Data Lakehouse (S3 + Delta/Iceberg)**: Hỗ trợ lệnh SQL `DELETE FROM table WHERE id=1`. Hệ thống đảm bảo tính ACID, dù 100 người cùng xóa cũng không bị lỗi xung đột dữ liệu.
 
 ### Without Lakehouse (Raw Data Lake)
 Deleting a specific record requires manually rewriting the entire partition. Unsafe for concurrent operations.
@@ -121,18 +109,13 @@ deltaTable.delete("user_id = 'USER_999'")
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Xử lý CDC (Change Data Capture)**: Lakehouse sinh ra là để xử lý các luồng Update/Delete liên tục từ Database gốc. Lệnh `MERGE` (Upsert) của Delta/Iceberg là vũ khí tối thượng cho việc này.
-2. **Time Travel (Du hành thời gian)**: Vì Lakehouse lưu lại nhật ký thay đổi, bạn có thể truy vấn dữ liệu của ngày hôm qua một cách dễ dàng: `SELECT * FROM users TIMESTAMP AS OF '2023-01-01'`. Rất hữu ích để huấn luyện Machine Learning (cần dữ liệu gốc lúc model được tạo) hoặc khôi phục dữ liệu lỡ tay xóa.
-3. **Phân tích siêu dữ liệu cực lớn**: Truy vấn hàng Petabyte dữ liệu Log người dùng mà không cần nạp vào Data Warehouse đắt đỏ.
-
-**Cảnh báo (Anti-patterns):**
-- **Sử dụng cho OLTP (Giao dịch trực tuyến)**: Lakehouse hỗ trợ ACID không có nghĩa là nó dùng để làm Backend cho Website bán hàng! Nó có độ trễ khá cao (hàng giây). Hãy dùng PostgreSQL cho Website (OLTP), và dùng Lakehouse cho phân tích báo cáo (OLAP).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Xử lý CDC (Change Data Capture)**: Lakehouse sinh ra là để xử lý các luồng Update/Delete liên tục từ Database gốc. Lệnh `MERGE` (Upsert) của Delta/Iceberg là vũ khí tối thượng cho việc này.
+> 2. **Time Travel (Du hành thời gian)**: Vì Lakehouse lưu lại nhật ký thay đổi, bạn có thể truy vấn dữ liệu của ngày hôm qua một cách dễ dàng: `SELECT * FROM users TIMESTAMP AS OF '2023-01-01'`. Rất hữu ích để huấn luyện Machine Learning (cần dữ liệu gốc lúc model được tạo) hoặc khôi phục dữ liệu lỡ tay xóa.
+> 3. **Phân tích siêu dữ liệu cực lớn**: Truy vấn hàng Petabyte dữ liệu Log người dùng mà không cần nạp vào Data Warehouse đắt đỏ.
+>
+> **Cảnh báo (Anti-patterns):**
+> - **Sử dụng cho OLTP (Giao dịch trực tuyến)**: Lakehouse hỗ trợ ACID không có nghĩa là nó dùng để làm Backend cho Website bán hàng! Nó có độ trễ khá cao (hàng giây). Hãy dùng PostgreSQL cho Website (OLTP), và dùng Lakehouse cho phân tích báo cáo (OLAP).
 
 1. **CDC (Change Data Capture) Ingestion**: Lakehouses are perfectly built to handle continuous Streams of Inserts/Updates/Deletes. The `MERGE` (Upsert) command in Delta/Iceberg is the ultimate weapon for this.
 2. **Time Travel & Auditing**: Because the Lakehouse keeps a transaction log, you can easily query what the table looked like exactly 3 months ago: `SELECT * FROM users TIMESTAMP AS OF '2023-01-01'`. This is crucial for Machine Learning reproducibility and recovering from accidental drops.
@@ -145,21 +128,16 @@ deltaTable.delete("user_id = 'USER_999'")
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. File Sizing & Compaction (Dọn rác)**
-Hệ thống Stream thường ghi ra hàng ngàn file Parquet bé xíu (mỗi file vài KB) cứ mỗi giây. Hệ thống HDFS/S3 cực kỳ ghét "Small files" (tốn RAM để duyệt file). Bạn phải lập lịch chạy lệnh `OPTIMIZE` định kỳ để gom các file nhỏ này thành file lớn 1GB. Nếu không, tốc độ đọc sẽ tụt dốc không phanh.
-
-**2. Z-Ordering / Data Skipping**
-Cơ sở dữ liệu truyền thống dùng B-Tree Index. Lakehouse không có B-Tree, nó dùng **Data Skipping** (Bỏ qua file). Metadata log lưu Min/Max của từng cột trong từng file. 
-- *Z-Ordering* là kỹ thuật gom các dòng dữ liệu có điểm chung nằm cạnh nhau trong cùng 1 file. Nếu bạn query `WHERE city = 'London'`, Lakehouse đọc log, thấy file A có city [Hanoi..HCM], nó sẽ BỎ QUA không thèm quét file A. Tốc độ query sẽ tăng gấp 100 lần!
-
-**3. Vấn đề "Bóng ma" (Vacuuming)**
-Khi bạn `DELETE` một dòng trên Lakehouse, file cũ không bị xóa ngay (để hỗ trợ Time Travel). Nếu không cẩn thận, chi phí ổ cứng S3 sẽ tăng chóng mặt. Hãy chạy lệnh `VACUUM` định kỳ (vd: xóa các file lịch sử cũ hơn 7 ngày) để tiết kiệm tiền.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. File Sizing & Compaction (Dọn rác)**
+> Hệ thống Stream thường ghi ra hàng ngàn file Parquet bé xíu (mỗi file vài KB) cứ mỗi giây. Hệ thống HDFS/S3 cực kỳ ghét "Small files" (tốn RAM để duyệt file). Bạn phải lập lịch chạy lệnh `OPTIMIZE` định kỳ để gom các file nhỏ này thành file lớn 1GB. Nếu không, tốc độ đọc sẽ tụt dốc không phanh.
+>
+> **2. Z-Ordering / Data Skipping**
+> Cơ sở dữ liệu truyền thống dùng B-Tree Index. Lakehouse không có B-Tree, nó dùng **Data Skipping** (Bỏ qua file). Metadata log lưu Min/Max của từng cột trong từng file. 
+> - *Z-Ordering* là kỹ thuật gom các dòng dữ liệu có điểm chung nằm cạnh nhau trong cùng 1 file. Nếu bạn query `WHERE city = 'London'`, Lakehouse đọc log, thấy file A có city [Hanoi..HCM], nó sẽ BỎ QUA không thèm quét file A. Tốc độ query sẽ tăng gấp 100 lần!
+>
+> **3. Vấn đề "Bóng ma" (Vacuuming)**
+> Khi bạn `DELETE` một dòng trên Lakehouse, file cũ không bị xóa ngay (để hỗ trợ Time Travel). Nếu không cẩn thận, chi phí ổ cứng S3 sẽ tăng chóng mặt. Hãy chạy lệnh `VACUUM` định kỳ (vd: xóa các file lịch sử cũ hơn 7 ngày) để tiết kiệm tiền.
 
 ### 1. File Sizing & Compaction (The Small File Problem)
 Streaming systems often write thousands of tiny Parquet files (a few KBs each) every minute. Distributed file systems (S3/HDFS) hate small files; the metadata overhead destroys read performance. You MUST schedule regular `OPTIMIZE` jobs to compact these tiny files into optimal 1GB files.
@@ -175,13 +153,8 @@ When you `DELETE` or `UPDATE` a record in a Lakehouse, the old physical files ar
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là đoạn code thực tế để tạo bảng, áp dụng Upsert (MERGE), Tối ưu hóa (OPTIMIZE) gom file nhỏ bằng thuật toán Z-Order, và Dọn rác (VACUUM) bằng Apache Iceberg (hoặc Delta Lake) qua PySpark.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là đoạn code thực tế để tạo bảng, áp dụng Upsert (MERGE), Tối ưu hóa (OPTIMIZE) gom file nhỏ bằng thuật toán Z-Order, và Dọn rác (VACUUM) bằng Apache Iceberg (hoặc Delta Lake) qua PySpark.
 
 ### Production Lakehouse Maintenance (PySpark & Delta Lake / Iceberg concepts)
 
@@ -230,6 +203,6 @@ spark.sql(f"""
 
 ## Related Topics
 
-- [Batch vs Stream Processing](../03-data-processing/streaming-vs-batch-architectures.md) — The engines (Spark/Flink) that process and write data to the Lakehouse.
-- [CDC & Idempotent Pipelines](../02-data-ingestion/cdc-and-idempotent-pipelines.md) — How the `MERGE` command is used for real-time replication.
-- [Data Modeling & Dimensional Design](../01-data-fundamentals/data-modeling-and-dimensional-design.md) — Designing the tables that reside inside the Lakehouse.
+- [[streaming-vs-batch-architectures|Batch vs Stream Processing]] — The engines (Spark/Flink) that process and write data to the Lakehouse.
+- [[cdc-and-idempotent-pipelines|CDC & Idempotent Pipelines]] — How the `MERGE` command is used for real-time replication.
+- [[data-modeling-and-dimensional-design|Data Modeling & Dimensional Design]] — Designing the tables that reside inside the Lakehouse.

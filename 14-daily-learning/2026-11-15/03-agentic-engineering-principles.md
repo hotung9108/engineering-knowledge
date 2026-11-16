@@ -18,15 +18,10 @@ module: "14-daily-learning"
 
 ---
 
-<details>
-<summary>Vietnamese Translation — Metadata & Context</summary>
-<br>
-
-- **Ngày ghi chép**: 2026-11-15
-- **Nguồn cảm hứng**: Bài nói *"All Code Is Slop (Except Mine)"* của Lauren Tan (Cursor / SpaceX AI)
-- **Trạng thái**: Hoàn tất (#status/completed)
-
-</details>
+> [!NOTE]- Vietnamese Translation — Metadata
+> - **Ngày ghi chép**: 2026-11-15
+> - **Nguồn cảm hứng**: Bài nói *"All Code Is Slop (Except Mine)"* của Lauren Tan (Cursor / SpaceX AI)
+> - **Trạng thái**: Hoàn tất (#status/completed)
 
 ---
 

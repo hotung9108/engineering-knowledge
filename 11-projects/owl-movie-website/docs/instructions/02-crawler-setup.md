@@ -1,3 +1,16 @@
+---
+title: "Hướng dẫn: Khởi tạo cấu trúc thư mục & Viết Crawler (Data Ingestion)"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - owl-movie-website/02-crawler-setup
+aliases:
+  - 02-crawler-setup
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # Hướng dẫn: Khởi tạo cấu trúc thư mục & Viết Crawler (Data Ingestion)
 
 Chào bạn, bước tiếp theo trong quy trình Data Pipeline của chúng ta là xây dựng lớp Ingestion. Bạn sẽ dùng mô hình Adapter Pattern để code dễ dàng mở rộng sau này.

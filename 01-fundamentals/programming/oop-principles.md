@@ -1,12 +1,20 @@
+---
+title: "Object-Oriented Programming (OOP) Principles"
+date: 2026-11-16
+tags:
+  - module/01-fundamentals
+  - programming/oop-principles
+aliases:
+  - oop-principles
+difficulty: Beginner
+status: Evergreen
+module: "01-fundamentals"
+---
+
 # Object-Oriented Programming (OOP) Principles
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: OOP là một "phong cách" lập trình dựa trên 4 trụ cột: Đóng gói (Encapsulation), Kế thừa (Inheritance), Đa hình (Polymorphism), và Trừu tượng (Abstraction). Đây là nền tảng bắt buộc trước khi học bất cứ thứ gì khác.
-
-</details>
 
 > **Summary**: OOP is a programming paradigm founded on four main pillars: Encapsulation, Inheritance, Polymorphism, and Abstraction. Understanding these principles is a mandatory prerequisite for software engineering.
 
@@ -14,24 +22,19 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Để hiểu OOP, trước tiên bạn cần phân biệt 2 khái niệm cốt lõi: **Class (Lớp)** và **Object (Đối tượng)**.
-Hãy tưởng tượng bạn đang nướng bánh quy:
-- **Class** chính là cái **khuôn đúc bánh**. Nó định nghĩa hình dáng con gấu, kích thước 5cm. Bản thân cái khuôn không ăn được.
-- **Object** chính là **từng chiếc bánh** được đổ ra từ cái khuôn đó. Bạn có thể đổ ra cái bánh màu xanh, bánh màu đỏ, bánh vị chocolate. Những cái bánh này ăn được, và mỗi cái là một thực thể độc lập.
-
-Lập trình hướng đối tượng (OOP) là cách chúng ta coi mọi thứ trong code là các chiếc bánh (Object), và chúng ta đi thiết kế các cái khuôn (Class) cho chúng.
-
-**4 Trụ cột của OOP giải thích siêu dễ:**
-1. **Đóng gói (Encapsulation)**: Giống như viên thuốc con nhộng. Bột thuốc đắng bên trong bị bọc lại, bạn không được tự ý moi móc bột ra uống. Chế tạo thuốc thế nào là việc của dược sĩ, bạn chỉ việc nuốt nguyên viên. Trong code: Giấu dữ liệu nhạy cảm đi, chỉ cho phép chỉnh sửa qua các cổng kiểm duyệt.
-2. **Kế thừa (Inheritance)**: Giống như bạn được thừa hưởng đôi mắt từ bố và nụ cười từ mẹ. Trong code: Class con nhận lại toàn bộ tính năng của Class cha, không cần phải viết lại từ đầu.
-3. **Đa hình (Polymorphism)**: Cùng là một hành động "Sủa", nhưng Chó ta sủa "Gâu gâu", Chó tây sủa "Woof woof". Trong code: Cùng một tên hàm, nhưng mỗi object sẽ thực hiện theo một cách riêng.
-4. **Trừu tượng (Abstraction)**: Khi bạn lái xe máy, bạn chỉ cần biết vặn ga là xe chạy. Bạn không cần biết bên trong bugi đánh lửa ra sao, xăng bơm thế nào. Trong code: Che giấu toàn bộ sự phức tạp bên trong, chỉ chìa ra vài nút bấm đơn giản cho người dùng.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Để hiểu OOP, trước tiên bạn cần phân biệt 2 khái niệm cốt lõi: **Class (Lớp)** và **Object (Đối tượng)**.
+> Hãy tưởng tượng bạn đang nướng bánh quy:
+> - **Class** chính là cái **khuôn đúc bánh**. Nó định nghĩa hình dáng con gấu, kích thước 5cm. Bản thân cái khuôn không ăn được.
+> - **Object** chính là **từng chiếc bánh** được đổ ra từ cái khuôn đó. Bạn có thể đổ ra cái bánh màu xanh, bánh màu đỏ, bánh vị chocolate. Những cái bánh này ăn được, và mỗi cái là một thực thể độc lập.
+>
+> Lập trình hướng đối tượng (OOP) là cách chúng ta coi mọi thứ trong code là các chiếc bánh (Object), và chúng ta đi thiết kế các cái khuôn (Class) cho chúng.
+>
+> **4 Trụ cột của OOP giải thích siêu dễ:**
+> 1. **Đóng gói (Encapsulation)**: Giống như viên thuốc con nhộng. Bột thuốc đắng bên trong bị bọc lại, bạn không được tự ý moi móc bột ra uống. Chế tạo thuốc thế nào là việc của dược sĩ, bạn chỉ việc nuốt nguyên viên. Trong code: Giấu dữ liệu nhạy cảm đi, chỉ cho phép chỉnh sửa qua các cổng kiểm duyệt.
+> 2. **Kế thừa (Inheritance)**: Giống như bạn được thừa hưởng đôi mắt từ bố và nụ cười từ mẹ. Trong code: Class con nhận lại toàn bộ tính năng của Class cha, không cần phải viết lại từ đầu.
+> 3. **Đa hình (Polymorphism)**: Cùng là một hành động "Sủa", nhưng Chó ta sủa "Gâu gâu", Chó tây sủa "Woof woof". Trong code: Cùng một tên hàm, nhưng mỗi object sẽ thực hiện theo một cách riêng.
+> 4. **Trừu tượng (Abstraction)**: Khi bạn lái xe máy, bạn chỉ cần biết vặn ga là xe chạy. Bạn không cần biết bên trong bugi đánh lửa ra sao, xăng bơm thế nào. Trong code: Che giấu toàn bộ sự phức tạp bên trong, chỉ chìa ra vài nút bấm đơn giản cho người dùng.
 
 To comprehend OOP, you must first distinguish between two core concepts: **Class** and **Object**.
 Imagine you are baking cookies:
@@ -50,13 +53,8 @@ Object-Oriented Programming (OOP) is a methodology where we treat components in 
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Object-Oriented Programming (OOP)** là một paradigm (hệ tư tưởng) lập trình tổ chức code thành các **objects** — đơn vị kết hợp **dữ liệu (data)** và **hành động (behavior)** thành một khối thống nhất.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Object-Oriented Programming (OOP)** là một paradigm (hệ tư tưởng) lập trình tổ chức code thành các **objects** — đơn vị kết hợp **dữ liệu (data)** và **hành động (behavior)** thành một khối thống nhất.
 
 **Object-Oriented Programming (OOP)** is a programming paradigm that organizes code into **objects** — units that combine **data** and **behavior** into a cohesive structure.
 
@@ -72,19 +70,14 @@ graph TD
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Trước khi có OOP, người ta code bằng **Procedural Programming (Lập trình hướng thủ tục)** - tức là viết từ trên xuống dưới, tạo các hàm rời rạc và dùng chung các biến toàn cục (global variables).
-
-| Vấn đề của cách code cũ | OOP giải quyết như thế nào? |
-|---|---|
-| **Dữ liệu bị sửa bừa bãi**: Hàm A vô tình sửa biến của Hàm B, gây ra bug cực khó tìm. | **Đóng gói**: Mỗi Object tự giữ dữ liệu của riêng mình. Người khác muốn sửa phải xin phép. |
-| **Code lặp lại**: Muốn tạo Quái vật Nước và Quái vật Lửa, phải copy/paste lại nguyên một đống code máu, mana... | **Kế thừa**: Viết một class Quái vật chung, Lửa và Nước chỉ cần kế thừa lại. |
-| **Quá nhiều `if-else`**: Nếu là mèo thì kêu meo, nếu là chó thì kêu gâu, nếu là gà thì kêu cục tác. | **Đa hình**: Gọi hàm `keu()` chung, tự con vật sẽ biết cách kêu. |
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Trước khi có OOP, người ta code bằng **Procedural Programming (Lập trình hướng thủ tục)** - tức là viết từ trên xuống dưới, tạo các hàm rời rạc và dùng chung các biến toàn cục (global variables).
+>
+> | Vấn đề của cách code cũ | OOP giải quyết như thế nào? |
+> |---|---|
+> | **Dữ liệu bị sửa bừa bãi**: Hàm A vô tình sửa biến của Hàm B, gây ra bug cực khó tìm. | **Đóng gói**: Mỗi Object tự giữ dữ liệu của riêng mình. Người khác muốn sửa phải xin phép. |
+> | **Code lặp lại**: Muốn tạo Quái vật Nước và Quái vật Lửa, phải copy/paste lại nguyên một đống code máu, mana... | **Kế thừa**: Viết một class Quái vật chung, Lửa và Nước chỉ cần kế thừa lại. |
+> | **Quá nhiều `if-else`**: Nếu là mèo thì kêu meo, nếu là chó thì kêu gâu, nếu là gà thì kêu cục tác. | **Đa hình**: Gọi hàm `keu()` chung, tự con vật sẽ biết cách kêu. |
 
 Prior to OOP, developers primarily used **Procedural Programming** - writing code sequentially, creating disconnected functions, and heavily utilizing global variables.
 
@@ -309,15 +302,10 @@ email.sendEmail("manager", "Requesting sick leave"); // Simple to use; SMTP comp
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Phát triển Game**: Mọi thứ đều là Object. Người chơi (Player), Quái vật (Monster), Vũ khí (Weapon).
-- **Lập trình UI/UX (Giao diện)**: Các nút bấm (Button), Khung chữ (TextField) đều kế thừa từ một class giao diện chung (View/Component).
-- **Hệ thống lớn (Enterprise)**: Quản lý ngân hàng, trường học, bệnh viện... Nơi mỗi thực thể trong đời thực được ánh xạ thành một Object trong code.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Phát triển Game**: Mọi thứ đều là Object. Người chơi (Player), Quái vật (Monster), Vũ khí (Weapon).
+> - **Lập trình UI/UX (Giao diện)**: Các nút bấm (Button), Khung chữ (TextField) đều kế thừa từ một class giao diện chung (View/Component).
+> - **Hệ thống lớn (Enterprise)**: Quản lý ngân hàng, trường học, bệnh viện... Nơi mỗi thực thể trong đời thực được ánh xạ thành một Object trong code.
 
 - **Game Development**: Everything is modeled as an Object. Players, Monsters, and Weapons are all distinct objects with encapsulated state and behavior.
 - **UI/UX Programming**: Interface elements like Buttons and TextFields inherit common properties from a base View or Component class.
@@ -329,16 +317,11 @@ email.sendEmail("manager", "Requesting sick leave"); // Simple to use; SMTP comp
 
 ### Best Practices
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Prefer Composition over Inheritance**: Đừng lạm dụng Kế thừa. Nếu Mèo và Chó đều biết "Thở", thay vì cho kế thừa từ `Animal`, hãy tạo một `class BreathingEngine` và gắn nó vào Mèo, Chó.
-2. **Tell, Don't Ask**: Đừng lấy dữ liệu từ Object ra để tính toán, hãy bảo Object tự tính.
-   - ❌ Sai: `if (player.health < 10) player.health = 10`
-   - ✅ Đúng: `player.heal_up_to(10)`
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Prefer Composition over Inheritance**: Đừng lạm dụng Kế thừa. Nếu Mèo và Chó đều biết "Thở", thay vì cho kế thừa từ `Animal`, hãy tạo một `class BreathingEngine` và gắn nó vào Mèo, Chó.
+> 2. **Tell, Don't Ask**: Đừng lấy dữ liệu từ Object ra để tính toán, hãy bảo Object tự tính.
+>    - ❌ Sai: `if (player.health < 10) player.health = 10`
+>    - ✅ Đúng: `player.heal_up_to(10)`
 
 1. **Prefer Composition over Inheritance**: Avoid overusing Inheritance. If both a Cat and a Dog "Breathe", instead of having them inherit from an `Animal` superclass solely for that trait, create a `BreathingEngine` class and compose the Cat and Dog objects with it.
 2. **Tell, Don't Ask**: Do not retrieve data from an Object to perform calculations externally; instruct the Object to perform the calculation itself.
@@ -347,14 +330,9 @@ email.sendEmail("manager", "Requesting sick leave"); // Simple to use; SMTP comp
 
 ### Common Pitfalls
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Anemic Domain Model**: Tạo ra Class có đủ Getter/Setter nhưng KHÔNG CÓ một tí logic nào bên trong (như một cái túi rỗng đựng data). Đây là code Procedural đội lốt OOP.
-2. **God Object**: Tạo ra một Class to chà bá (như `SystemManager`) chứa hàng nghìn hàm quản lý mọi thứ trên đời.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Anemic Domain Model**: Tạo ra Class có đủ Getter/Setter nhưng KHÔNG CÓ một tí logic nào bên trong (như một cái túi rỗng đựng data). Đây là code Procedural đội lốt OOP.
+> 2. **God Object**: Tạo ra một Class to chà bá (như `SystemManager`) chứa hàng nghìn hàm quản lý mọi thứ trên đời.
 
 1. **Anemic Domain Model**: Creating a Class with only Getters and Setters and absolutely no internal business logic. This is essentially Procedural programming masquerading as OOP.
 2. **God Object**: Creating a massive, monolithic Class (e.g., `SystemManager`) that contains thousands of functions and attempts to manage everything within the application.
@@ -363,5 +341,5 @@ email.sendEmail("manager", "Requesting sick leave"); // Simple to use; SMTP comp
 
 ## Related Topics
 
-- Proceed to **[SOLID Principles](./solid-principles.md)** to learn how to design Classes that are robust and maintainable.
-- Explore **[Design Patterns](./design-patterns.md)** to discover standardized solutions to complex OOP architectural challenges.
+- Proceed to **[[solid-principles]]** to learn how to design Classes that are robust and maintainable.
+- Explore **[[design-patterns]]** to discover standardized solutions to complex OOP architectural challenges.

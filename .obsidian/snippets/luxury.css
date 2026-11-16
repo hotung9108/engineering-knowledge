@@ -113,18 +113,61 @@
   font-weight: 600;
 }
 
-/* --- Sleek Obsidian Callouts (No heavy garish backgrounds) --- */
+/* --- Sleek Obsidian Callouts (Luxury Minimalist Editorial) --- */
 .callout {
   border-radius: 6px;
+  border: 1px solid var(--luxury-border-hairline);
   border-left-width: 3px;
-  padding: 1rem 1.25rem;
-  margin: 1.4rem 0;
+  padding: 0.9rem 1.25rem;
+  margin: 1.25rem 0;
+  background-color: var(--background-secondary-alt);
+  transition: all 0.2s ease-in-out;
+}
+
+.callout.is-collapsed {
+  padding: 0.6rem 1.25rem;
+  opacity: 0.88;
+}
+
+.callout.is-collapsed:hover {
+  opacity: 1;
+  border-color: var(--luxury-gold-border);
 }
 
 .callout-title {
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.callout-fold {
+  display: flex;
+  align-items: center;
+  padding-right: 0.5rem;
+  color: var(--luxury-gold);
+}
+
+/* Specific styling for Vietnamese Translation note callout */
+.callout[data-callout="note"] {
+  --callout-color: 197, 160, 89;
+  border-left-color: var(--luxury-gold);
+  background: var(--luxury-gold-dim);
+}
+
+.callout[data-callout="note"] .callout-title {
+  color: var(--luxury-gold);
+}
+
+.callout[data-callout="note"] .callout-icon {
+  color: var(--luxury-gold);
+}
+
+.callout[data-callout="note"] .callout-content {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-normal);
+  padding-top: 0.5rem;
 }
 
 /* --- Refined Minimalist Tables --- */

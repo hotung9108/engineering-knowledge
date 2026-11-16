@@ -17,15 +17,10 @@ module: "14-daily-learning"
 
 ---
 
-<details>
-<summary>Vietnamese Translation — Metadata & Summary</summary>
-<br>
-
-- **Ngày ghi chép**: 2026-11-15
-- **Chủ đề chính**: Tự động hóa tài liệu học thuật (Overleaf), Quản trị đồ án Agile/Scrum (Trello), Đồng bộ GitHub
-- **Trạng thái**: Hoàn tất (#status/completed)
-
-</details>
+> [!NOTE]- Vietnamese Translation — Metadata
+> - **Ngày ghi chép**: 2026-11-15
+> - **Chủ đề chính**: Tự động hóa tài liệu học thuật (Overleaf), Quản trị đồ án Agile/Scrum (Trello), Đồng bộ GitHub
+> - **Trạng thái**: Hoàn tất (#status/completed)
 
 ---
 

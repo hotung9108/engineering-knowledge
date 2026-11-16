@@ -16,15 +16,10 @@ module: "14-daily-learning"
 
 ---
 
-<details>
-<summary>Vietnamese Translation — Metadata & Summary</summary>
-<br>
-
-- **Ngày ghi chép**: 2026-11-15
-- **Chủ đề chính**: Chuẩn Antigravity, Streamable HTTP MCP, Đồng bộ Git Mobile
-- **Trạng thái**: Hoàn tất (#status/completed)
-
-</details>
+> [!NOTE]- Vietnamese Translation — Metadata
+> - **Ngày ghi chép**: 2026-11-15
+> - **Chủ đề chính**: Chuẩn Antigravity, Streamable HTTP MCP, Đồng bộ Git Mobile
+> - **Trạng thái**: Hoàn tất (#status/completed)
 
 ---
 

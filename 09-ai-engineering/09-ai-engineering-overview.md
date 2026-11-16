@@ -1,3 +1,16 @@
+---
+title: "09 — AI Engineering"
+date: 2026-11-16
+tags:
+  - module/09-ai-engineering
+  - overview/09-ai-engineering-overview
+aliases:
+  - 09-ai-engineering-overview
+difficulty: Intermediate
+status: Evergreen
+module: "09-ai-engineering"
+---
+
 # 09 — AI Engineering
 
 > Learning path cho **AI Engineer** — từ ML fundamentals đến LLM, RAG, và MLOps.
@@ -24,8 +37,8 @@ graph TD
 
 ## Prerequisites
 
-- [01 — Fundamentals](../01-fundamentals/README.md) — Python, Math basics.
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — Python data libraries and Docker.
+- [[README|01 — Fundamentals]] — Python, Math basics.
+- [[03-technologies-overview|03 — Technologies]] — Python data libraries and Docker.
 
 ---
 
@@ -43,6 +56,6 @@ graph TD
 
 ## Related Sections
 
-- [06 — Data Engineering](../06-data-engineering/06-data-engineering-overview.md) — Data pipelines for ML.
-- [13 — Autonomous Agent Systems](../13-autonomous-agent-systems/13-autonomous-agent-systems-overview.md) — Advanced agentic architectures & MCP.
-- [Trang chủ](../09-ai-engineering-overview.md) — Engineering Knowledge Base.
+- [[06-data-engineering-overview|06 — Data Engineering]] — Data pipelines for ML.
+- [[13-autonomous-agent-systems-overview|13 — Autonomous Agent Systems]] — Advanced agentic architectures & MCP.
+- [[09-ai-engineering-overview|Trang chủ]] — Engineering Knowledge Base.

@@ -1,3 +1,16 @@
+---
+title: "02 — Concepts (Architecture Patterns & Concepts)"
+date: 2026-11-16
+tags:
+  - module/02-concepts
+  - overview/02-concepts-overview
+aliases:
+  - 02-concepts-overview
+difficulty: Intermediate
+status: Evergreen
+module: "02-concepts"
+---
+
 # 02 — Concepts (Architecture Patterns & Concepts)
 
 > Architectural patterns and concepts that are universally applicable across multiple systems, independent of any specific technology.
@@ -32,7 +45,7 @@ graph TD
 
 ## Prerequisites
 
-- [01 — Fundamentals](../01-fundamentals/README.md) — OOP, SOLID, Networking, Database basics.
+- [[README|01 — Fundamentals]] — OOP, SOLID, Networking, Database basics.
 
 ---
 
@@ -68,7 +81,7 @@ Upon completing this section, you will be able to:
 
 ## Related Sections
 
-- [01 — Fundamentals](../01-fundamentals/README.md) — Prerequisites for these concepts.
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — Concrete implementations (e.g., Redis, Kafka).
-- [05 — Backend Engineering](../05-backend-engineering/05-backend-engineering-overview.md) — Practical application of these concepts in backend systems.
-- [Trang chủ](../02-concepts-overview.md) — Engineering Knowledge Base.
+- [[README|01 — Fundamentals]] — Prerequisites for these concepts.
+- [[03-technologies-overview|03 — Technologies]] — Concrete implementations (e.g., Redis, Kafka).
+- [[05-backend-engineering-overview|05 — Backend Engineering]] — Practical application of these concepts in backend systems.
+- [[02-concepts-overview|Trang chủ]] — Engineering Knowledge Base.

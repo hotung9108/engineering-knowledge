@@ -1,3 +1,19 @@
+---
+title: "Obsidian Git Sync & Antigravity MCP Setup Guide"
+date: 2026-11-16
+tags:
+  - module/docs
+  - obsidian/setup
+  - tooling/git-sync
+  - mcp/integration
+aliases:
+  - obsidian-setup
+  - cam-nang-obsidian
+difficulty: Intermediate
+status: Evergreen
+module: "docs"
+---
+
 # Cẩm Nang Toàn Diện: Thiết Lập Obsidian Git Sync & Antigravity MCP
 
 > Hướng dẫn thiết lập hệ sinh thái ghi chú kỹ thuật đa thiết bị: Đồng bộ Git 2 chiều giữa PC và Điện thoại (Android & iOS), kết nối Antigravity Agent qua Model Context Protocol (MCP), và danh sách các plugin tối ưu cho Knowledge Base.
@@ -25,7 +41,7 @@
 
 ### B. Trải nghiệm Soạn thảo & Định dạng
 3. **[Editing Toolbar](obsidian://show-plugin?id=editing-toolbar)** (hoặc **[cMenu](obsidian://show-plugin?id=cmenu)**):
-   - **Công dụng**: Cung cấp thanh công cụ nổi (formatting bar) trực quan như Word hay Notion. Rất tiện để chèn nhanh bảng biểu (Table), Callout, và khối `<details>` song ngữ cho tài liệu mà không cần gõ thủ công thẻ HTML.
+   - **Công dụng**: Cung cấp thanh công cụ nổi (formatting bar) trực quan như Word hay Notion. Rất tiện để chèn nhanh bảng biểu (Table), Callout, và khối Callout song ngữ `> [!NOTE]- Vietnamese Translation` cho tài liệu mà không cần gõ thủ công thẻ HTML.
 
 4. **[Paste URL into Selection](obsidian://show-plugin?id=paste-url-into-selection)**:
    - **Công dụng**: Phím tắt `Ctrl + V` tự động chuyển đổi văn bản đang bôi đen thành định dạng Markdown Hyperlink `[Văn bản](URL)` thay vì ghi đè lên từ đó.

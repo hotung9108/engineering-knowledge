@@ -1,12 +1,20 @@
+---
+title: "Idempotency & Rate Limiting"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 01-advanced-api-design/idempotency-and-rate-limiting
+aliases:
+  - idempotency-and-rate-limiting
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # Idempotency & Rate Limiting
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Kỹ thuật thiết yếu để thiết kế API mạnh mẽ có thể xử lý an toàn các request trùng lặp (Idempotency - Tính lũy đẳng) và bảo vệ hệ thống khỏi tình trạng quá tải (Rate Limiting - Giới hạn tỷ lệ).
-
-</details>
 
 > **Summary**: Essential techniques for designing robust APIs that can safely handle duplicate requests (Idempotency) and protect systems from overload (Rate Limiting).
 
@@ -14,14 +22,9 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Idempotency (Tính lũy đẳng)**: Tưởng tượng nút "Gọi Thang Máy". Bạn bấm 1 lần hay bấm liên tục 10 lần thì kết quả vẫn chỉ là 1 cái thang máy chạy tới đón bạn. Thang máy không bao giờ mang tới 10 cái lồng sắt chỉ vì bạn lỡ tay bấm 10 lần. API cũng phải như vậy: Bấm nút "Thanh Toán" 10 lần do mạng lag thì hệ thống cũng chỉ trừ tiền 1 lần.
-- **Rate Limiting (Giới hạn tỷ lệ)**: Tưởng tượng một quán phở rất ngon nhưng chỉ có 1 bác đầu bếp. Nếu 100 khách ùa vào đòi ăn ngay cùng lúc, bác đầu bếp sẽ ngất xỉu. Giải pháp: Phát cho mỗi người 1 cái vé số. Một phút bác chỉ phục vụ đúng 5 vé. Ai hết vé thì mời đứng đợi ngoài cửa. Hệ thống máy chủ sẽ được cứu!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Idempotency (Tính lũy đẳng)**: Tưởng tượng nút "Gọi Thang Máy". Bạn bấm 1 lần hay bấm liên tục 10 lần thì kết quả vẫn chỉ là 1 cái thang máy chạy tới đón bạn. Thang máy không bao giờ mang tới 10 cái lồng sắt chỉ vì bạn lỡ tay bấm 10 lần. API cũng phải như vậy: Bấm nút "Thanh Toán" 10 lần do mạng lag thì hệ thống cũng chỉ trừ tiền 1 lần.
+> - **Rate Limiting (Giới hạn tỷ lệ)**: Tưởng tượng một quán phở rất ngon nhưng chỉ có 1 bác đầu bếp. Nếu 100 khách ùa vào đòi ăn ngay cùng lúc, bác đầu bếp sẽ ngất xỉu. Giải pháp: Phát cho mỗi người 1 cái vé số. Một phút bác chỉ phục vụ đúng 5 vé. Ai hết vé thì mời đứng đợi ngoài cửa. Hệ thống máy chủ sẽ được cứu!
 
 - **Idempotency**: Imagine an elevator call button. Whether you press it once or smash it 10 times, the result is the same: one elevator arrives to pick you up. The system doesn't send 10 elevators just because you pressed it 10 times. APIs must behave similarly: If a user clicks "Pay" 10 times because their internet is lagging, the system should only charge them once.
 - **Rate Limiting**: Imagine a popular noodle shop with only one chef. If 100 customers rush in and demand food all at once, the chef will pass out. Solution: Hand out tickets. The chef only serves 5 tickets per minute. Anyone without a ticket waits outside. This saves the server from crashing!
@@ -30,19 +33,14 @@
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Idempotency**: Một thuộc tính của API nơi mà việc gọi một request nhiều lần sẽ mang lại kết quả y hệt như gọi một lần. REST định nghĩa `GET`, `PUT`, và `DELETE` sinh ra đã có sẵn tính lũy đẳng, trong khi `POST` thì không.
-- **Rate Limiting**: Cơ chế kiểm soát tốc độ lưu lượng mạng gửi hoặc nhận của một API. Nó áp đặt một hạn ngạch (quota) nghiêm ngặt (ví dụ: 100 request / phút / người dùng).
-
-**Phân loại:**
-- **Loại**: Mẫu kiến trúc Backend / API Gateway.
-- **Thuật toán (Rate Limiting)**: Token Bucket, Leaky Bucket, Fixed Window, Sliding Window.
-- **Lớp triển khai**: Thường nằm ở tầng API Gateway (Kong, AWS API Gateway) hoặc dùng Redis ở tầng Application.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Idempotency**: Một thuộc tính của API nơi mà việc gọi một request nhiều lần sẽ mang lại kết quả y hệt như gọi một lần. REST định nghĩa `GET`, `PUT`, và `DELETE` sinh ra đã có sẵn tính lũy đẳng, trong khi `POST` thì không.
+> - **Rate Limiting**: Cơ chế kiểm soát tốc độ lưu lượng mạng gửi hoặc nhận của một API. Nó áp đặt một hạn ngạch (quota) nghiêm ngặt (ví dụ: 100 request / phút / người dùng).
+>
+> **Phân loại:**
+> - **Loại**: Mẫu kiến trúc Backend / API Gateway.
+> - **Thuật toán (Rate Limiting)**: Token Bucket, Leaky Bucket, Fixed Window, Sliding Window.
+> - **Lớp triển khai**: Thường nằm ở tầng API Gateway (Kong, AWS API Gateway) hoặc dùng Redis ở tầng Application.
 
 - **Idempotency**: A property of an API endpoint where making multiple identical requests has the same effect as making a single request. REST defines `GET`, `PUT`, and `DELETE` as naturally idempotent, while `POST` is not.
 - **Rate Limiting**: A mechanism to control the rate of traffic sent or received by a network interface or API. It enforces a strict quota (e.g., 100 requests per minute per user).
@@ -56,17 +54,12 @@
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Vấn đề nếu thiếu Idempotency**
-Trong hệ thống mạng, kết nối luôn thiếu ổn định. Nếu điện thoại gửi lệnh `POST /payments`, máy chủ xử lý trừ tiền thành công nhưng đang trả kết quả về thì rớt mạng. Điện thoại tưởng lỗi nên gửi lại lệnh trừ tiền lần nữa. Thiếu Idempotency, khách hàng sẽ bị trừ tiền 2 lần.
-
-**Vấn đề nếu thiếu Rate Limiting**
-Nếu không có giới hạn, một người dùng ác ý (hoặc code bị lỗi tạo vòng lặp vô hạn) có thể bắn hàng triệu request vào API của bạn. Nó sẽ vắt kiệt CPU và Database, làm sập toàn bộ hệ thống, khiến những khách hàng khác không thể sử dụng (Vấn đề Hàng xóm ồn ào - Noisy Neighbor).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Vấn đề nếu thiếu Idempotency**
+> Trong hệ thống mạng, kết nối luôn thiếu ổn định. Nếu điện thoại gửi lệnh `POST /payments`, máy chủ xử lý trừ tiền thành công nhưng đang trả kết quả về thì rớt mạng. Điện thoại tưởng lỗi nên gửi lại lệnh trừ tiền lần nữa. Thiếu Idempotency, khách hàng sẽ bị trừ tiền 2 lần.
+>
+> **Vấn đề nếu thiếu Rate Limiting**
+> Nếu không có giới hạn, một người dùng ác ý (hoặc code bị lỗi tạo vòng lặp vô hạn) có thể bắn hàng triệu request vào API của bạn. Nó sẽ vắt kiệt CPU và Database, làm sập toàn bộ hệ thống, khiến những khách hàng khác không thể sử dụng (Vấn đề Hàng xóm ồn ào - Noisy Neighbor).
 
 ### The Problem without Idempotency
 In distributed systems, networks are unreliable. If a client sends a `POST /payments` request, the server processes the payment but fails to send the HTTP 200 response due to a network timeout. The client retries the exact same request. Without idempotency, the user is charged twice.
@@ -78,14 +71,9 @@ Without strict limits, a single misconfigured client (or a malicious actor) can 
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Nếu không có Idempotency: API Thanh toán cực kỳ nguy hiểm. Gửi lại request = Trừ tiền lần nữa.
-Nếu có Idempotency: API yêu cầu một cái "Mã Hóa Đơn" (Idempotency-Key). Nó dùng mã đó lưu vào Redis. Lần sau gửi đúng mã đó lên, hệ thống phát hiện ra ngay và chỉ trả về kết quả cũ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nếu không có Idempotency: API Thanh toán cực kỳ nguy hiểm. Gửi lại request = Trừ tiền lần nữa.
+> Nếu có Idempotency: API yêu cầu một cái "Mã Hóa Đơn" (Idempotency-Key). Nó dùng mã đó lưu vào Redis. Lần sau gửi đúng mã đó lên, hệ thống phát hiện ra ngay và chỉ trả về kết quả cũ.
 
 ### Without Idempotency (Vulnerable Payment API)
 ```java
@@ -127,24 +115,19 @@ public PaymentResponse charge(
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Idempotency**
-1. **Xử lý thanh toán**: Stripe bắt buộc bạn phải truyền header `Idempotency-Key` cho mọi thao tác `POST`.
-2. **Tạo đơn hàng**: Chống tạo 2 đơn nếu người dùng click đúp (double-click) nút "Mua hàng".
-3. **Webhooks**: Xử lý an toàn các luồng webhook vì các hệ thống ngoài (GitHub, Stripe) thường gửi cùng 1 webhook nhiều lần để đảm bảo không bị sót.
-
-**Rate Limiting**
-1. **API Công khai**: Chia gói giá (Gói Free: 100 req/phút, Gói Pro: 1000 req/phút).
-2. **Đăng nhập**: Giới hạn số lần thử mật khẩu sai để chống Brute-force.
-3. **Chức năng hao tài nguyên**: Đặt giới hạn gắt gao cho các thao tác xuất PDF hoặc AI suy luận.
-
-**Không nên làm**:
-- Dùng khóa Unique DB để làm Idempotency. Nó chặn trùng lặp nhưng lại quăng lỗi 500. Một API chuẩn phải trả về kết quả y chang lần 1 (200 OK) chứ không phải báo lỗi.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Idempotency**
+> 1. **Xử lý thanh toán**: Stripe bắt buộc bạn phải truyền header `Idempotency-Key` cho mọi thao tác `POST`.
+> 2. **Tạo đơn hàng**: Chống tạo 2 đơn nếu người dùng click đúp (double-click) nút "Mua hàng".
+> 3. **Webhooks**: Xử lý an toàn các luồng webhook vì các hệ thống ngoài (GitHub, Stripe) thường gửi cùng 1 webhook nhiều lần để đảm bảo không bị sót.
+>
+> **Rate Limiting**
+> 1. **API Công khai**: Chia gói giá (Gói Free: 100 req/phút, Gói Pro: 1000 req/phút).
+> 2. **Đăng nhập**: Giới hạn số lần thử mật khẩu sai để chống Brute-force.
+> 3. **Chức năng hao tài nguyên**: Đặt giới hạn gắt gao cho các thao tác xuất PDF hoặc AI suy luận.
+>
+> **Không nên làm**:
+> - Dùng khóa Unique DB để làm Idempotency. Nó chặn trùng lặp nhưng lại quăng lỗi 500. Một API chuẩn phải trả về kết quả y chang lần 1 (200 OK) chứ không phải báo lỗi.
 
 ### Idempotency
 1. **Payment Processing**: Stripe requires an `Idempotency-Key` header for all `POST` requests.
@@ -164,20 +147,15 @@ public PaymentResponse charge(
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Thực tiễn Idempotency**:
-1. Client (Mobile/Web) phải là người tự sinh ra một mã UUID v4 và nhét vào header `Idempotency-Key`.
-2. Phải khóa (Distributed Lock) request. Nếu 2 request y hệt nhau bay tới server cách nhau đúng 1 phần nghìn giây, bạn phải khóa 1 cái lại bắt đợi, nếu không hàm xử lý tiền sẽ chạy 2 lần song song. Redisson là thư viện tuyệt vời cho việc này.
-3. Cache kết quả trong 24 giờ là chuẩn chung.
-
-**Thực tiễn Rate Limiting**:
-1. Khi chặn, LUÔN LUÔN trả về mã HTTP `429 Too Many Requests`.
-2. Phải có Headers báo tình trạng: `X-RateLimit-Limit` (Tổng số), `X-RateLimit-Remaining` (Còn lại), `X-RateLimit-Reset` (Mấy giờ thì được gửi tiếp).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Thực tiễn Idempotency**:
+> 1. Client (Mobile/Web) phải là người tự sinh ra một mã UUID v4 và nhét vào header `Idempotency-Key`.
+> 2. Phải khóa (Distributed Lock) request. Nếu 2 request y hệt nhau bay tới server cách nhau đúng 1 phần nghìn giây, bạn phải khóa 1 cái lại bắt đợi, nếu không hàm xử lý tiền sẽ chạy 2 lần song song. Redisson là thư viện tuyệt vời cho việc này.
+> 3. Cache kết quả trong 24 giờ là chuẩn chung.
+>
+> **Thực tiễn Rate Limiting**:
+> 1. Khi chặn, LUÔN LUÔN trả về mã HTTP `429 Too Many Requests`.
+> 2. Phải có Headers báo tình trạng: `X-RateLimit-Limit` (Tổng số), `X-RateLimit-Remaining` (Còn lại), `X-RateLimit-Reset` (Mấy giờ thì được gửi tiếp).
 
 ### Best Practices for Idempotency
 1. **Idempotency Key Generation**: Clients should generate a V4 UUID and send it in the `Idempotency-Key` header.
@@ -197,13 +175,8 @@ public PaymentResponse charge(
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Sử dụng Spring Boot Interceptor để chặn ở cửa ngõ. Lệnh `setIfAbsent` (hay `SETNX` trong Redis) là chìa khóa vàng: Nó vừa ghi vào Redis vừa kiểm tra xem đã có ai ghi trước đó chưa trong 1 thao tác duy nhất (Atomic), giúp chặn đứng Race Condition.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Sử dụng Spring Boot Interceptor để chặn ở cửa ngõ. Lệnh `setIfAbsent` (hay `SETNX` trong Redis) là chìa khóa vàng: Nó vừa ghi vào Redis vừa kiểm tra xem đã có ai ghi trước đó chưa trong 1 thao tác duy nhất (Atomic), giúp chặn đứng Race Condition.
 
 ### Advanced Redis-based Idempotency Interceptor (Spring Boot)
 
@@ -297,5 +270,5 @@ public class HighTrafficController {
 
 ## Related Topics
 
-- [Advanced Redis Patterns](../03-high-performance-data/advanced-redis-patterns.md) — For deep dives into SETNX and Redisson distributed locks.
-- [Transactional Outbox Pattern](../04-distributed-async/transactional-outbox-pattern.md) — Ensures events are emitted reliably, complementing idempotency.
+- [[advanced-redis-patterns]] — For deep dives into SETNX and Redisson distributed locks.
+- [[transactional-outbox-pattern]] — Ensures events are emitted reliably, complementing idempotency.

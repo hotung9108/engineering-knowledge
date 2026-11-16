@@ -1,3 +1,16 @@
+---
+title: "06 Data Governance"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 06-data-governance/06-data-governance-overview
+aliases:
+  - 06-data-governance-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 06 Data Governance
 
 > Ensuring data is trustworthy, secure, compliant, and clearly understood across the entire organization.
@@ -14,4 +27,4 @@ Having petabytes of data is useless if no one trusts it or knows what it means. 
 
 ## Deep Dives
 
-- [Data Contracts & Quality](./data-contracts-and-quality.md) — Implementing Data Contracts using Schema Registries, automated Data Quality checks, and an introduction to the Data Mesh paradigm.
+- [[data-contracts-and-quality|Data Contracts & Quality]] — Implementing Data Contracts using Schema Registries, automated Data Quality checks, and an introduction to the Data Mesh paradigm.

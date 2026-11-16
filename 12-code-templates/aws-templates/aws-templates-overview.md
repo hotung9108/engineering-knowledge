@@ -1,3 +1,16 @@
+---
+title: "AWS Code Templates & Infrastructure as Code (IaC)"
+date: 2026-11-16
+tags:
+  - module/12-code-templates
+  - aws-templates/aws-templates-overview
+aliases:
+  - aws-templates-overview
+difficulty: Intermediate
+status: Evergreen
+module: "12-code-templates"
+---
+
 # AWS Code Templates & Infrastructure as Code (IaC)
 
 > Ready-to-use boilerplate code, Terraform scripts, and AWS CDK templates for real-world production setups.

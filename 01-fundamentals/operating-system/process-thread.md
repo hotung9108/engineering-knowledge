@@ -17,28 +17,18 @@ module: "01-fundamentals"
 
 ---
 
-<details>
-<summary>Vietnamese Translation — Executive Summary</summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation — Executive Summary
 > **Tóm tắt cốt lõi**: Tiến trình (Process) cung cấp ranh giới cách ly lỗi an toàn tuyệt đối ở cấp độ phần cứng nhưng phải trả giá bằng chi phí chuyển ngữ cảnh (Context Switch) đắt đỏ. Ngược lại, Luồng (Thread) xóa bỏ độ trễ giao tiếp nhờ dùng chung không gian bộ nhớ ảo, nhưng lại mang đến những hiểm họa khôn lường của lập trình đồng thời: tranh chấp dữ liệu (Race Conditions), bế tắc (Deadlocks) và hiện tượng nảy dòng cache (False Sharing / Cache Bouncing).
-
-</details>
 
 ---
 
 ## ELI5: Corporate Isolation vs. Office Desk Sharing
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Hãy hình dung sự khác biệt giữa hai mô hình làm việc:
-1. **Process (Hai Tòa Nhà Công Ty Riêng Biệt)**: Google và Apple là hai Process khác nhau. Mỗi công ty có tòa nhà riêng, cổng bảo vệ riêng (Không gian địa chỉ bộ nhớ ảo riêng). Một nhân viên Apple không thể tự tiện bước vào văn phòng Google để đọc trộm tài liệu trên bàn (Bảo vệ phần cứng MMU). Nếu công ty Google bị cháy, tòa nhà Apple hoàn toàn không bị ảnh hưởng (Fault Isolation). Nếu Google muốn gửi tài liệu cho Apple, họ phải gửi qua đường bưu điện (IPC - Inter-Process Communication: Sockets, Pipes), rất an toàn nhưng tốn thời gian.
-2. **Thread (Các Nhân Viên Trong Cùng Một Phòng)**: Bên trong tòa nhà Google, có 5 kỹ sư ngồi chung một chiếc bàn dài (Dùng chung Heap Memory). Một người vừa viết code lên bảng, 4 người kia nhìn thấy ngay lập tức (0ms độ trễ, không cần gửi bưu điện). 
-   - *Hiểm họa*: Nếu 2 người cùng cầm bút viết đè lên một dòng chữ cùng lúc mà không phân chia lượt (Race Condition), tài liệu sẽ biến thành rác. Nếu một người làm nổ tung căn phòng, tất cả 5 người đều thiệt mạng (Một thread ném Uncaught Exception làm sập toàn bộ Process).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy hình dung sự khác biệt giữa hai mô hình làm việc:
+> 1. **Process (Hai Tòa Nhà Công Ty Riêng Biệt)**: Google và Apple là hai Process khác nhau. Mỗi công ty có tòa nhà riêng, cổng bảo vệ riêng (Không gian địa chỉ bộ nhớ ảo riêng). Một nhân viên Apple không thể tự tiện bước vào văn phòng Google để đọc trộm tài liệu trên bàn (Bảo vệ phần cứng MMU). Nếu công ty Google bị cháy, tòa nhà Apple hoàn toàn không bị ảnh hưởng (Fault Isolation). Nếu Google muốn gửi tài liệu cho Apple, họ phải gửi qua đường bưu điện (IPC - Inter-Process Communication: Sockets, Pipes), rất an toàn nhưng tốn thời gian.
+> 2. **Thread (Các Nhân Viên Trong Cùng Một Phòng)**: Bên trong tòa nhà Google, có 5 kỹ sư ngồi chung một chiếc bàn dài (Dùng chung Heap Memory). Một người vừa viết code lên bảng, 4 người kia nhìn thấy ngay lập tức (0ms độ trễ, không cần gửi bưu điện). 
+>    - *Hiểm họa*: Nếu 2 người cùng cầm bút viết đè lên một dòng chữ cùng lúc mà không phân chia lượt (Race Condition), tài liệu sẽ biến thành rác. Nếu một người làm nổ tung căn phòng, tất cả 5 người đều thiệt mạng (Một thread ném Uncaught Exception làm sập toàn bộ Process).
 
 Imagine two working environments:
 - **Process (Separate Corporate Headquarters)**: Company A and Company B operate in separate skyscrapers across town. Each has its own armed security guards and locked gates (Virtual Memory Page Tables enforced by the CPU MMU). An employee of Company A cannot walk over and read files sitting on Company B's desks. If Company A suffers an electrical fire and burns down, Company B operates completely unaffected (Strict Fault Isolation). To exchange data, they must arrange formal courier deliveries (Inter-Process Communication via Unix Domain Sockets or Pipes) — secure, but slow.
@@ -49,14 +39,9 @@ Imagine two working environments:
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-- **Process (Tiến trình)**: Là một đơn vị cấp phát tài nguyên độc lập của hệ điều hành. Khi một chương trình được nạp vào bộ nhớ, OS cấp cho nó một không gian địa chỉ bộ nhớ ảo (Virtual Address Space), bao gồm: Text (mã máy), Data (biến toàn cục), Heap (cấp phát động), và các File Descriptors (kết nối socket, file mở).
-- **Thread (Luồng)**: Là đơn vị lập lịch và thực thi nhỏ nhất của CPU. Một Process luôn có ít nhất một luồng (Main Thread). Các thread trong cùng Process chia sẻ chung Text, Data, Heap và File Descriptors, nhưng mỗi thread sở hữu riêng: **Program Counter (PC)**, **CPU Registers**, và **Thread Stack** (vùng nhớ cục bộ cho hàm).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Process (Tiến trình)**: Là một đơn vị cấp phát tài nguyên độc lập của hệ điều hành. Khi một chương trình được nạp vào bộ nhớ, OS cấp cho nó một không gian địa chỉ bộ nhớ ảo (Virtual Address Space), bao gồm: Text (mã máy), Data (biến toàn cục), Heap (cấp phát động), và các File Descriptors (kết nối socket, file mở).
+> - **Thread (Luồng)**: Là đơn vị lập lịch và thực thi nhỏ nhất của CPU. Một Process luôn có ít nhất một luồng (Main Thread). Các thread trong cùng Process chia sẻ chung Text, Data, Heap và File Descriptors, nhưng mỗi thread sở hữu riêng: **Program Counter (PC)**, **CPU Registers**, và **Thread Stack** (vùng nhớ cục bộ cho hàm).
 
 At the operating system kernel layer, the distinction between a Process and a Thread is defined by **resource ownership** versus **execution context**:
 
@@ -103,23 +88,18 @@ graph TD
 
 ## Layer 2: The Brutal Cost of Context Switching
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Chuyển ngữ cảnh (Context Switch) là quá trình CPU dừng chạy một luồng/tiến trình này để chuyển sang chạy một luồng/tiến trình khác. Đây là chi phí ẩn lớn nhất trong các hệ thống chịu tải cao:
-
-1. **Thread Context Switch (Rẻ hơn)**:
-   - Lưu trữ các thanh ghi CPU (Registers), con trỏ ngăn xếp (Stack Pointer) và con trỏ lệnh (Program Counter) của thread cũ vào `task_struct`.
-   - Nạp trạng thái thanh ghi của thread mới.
-   - *Chi phí*: Khoảng **1 đến 2 microsecond** (khoảng vài trăm chu kỳ CPU).
-2. **Process Context Switch (Cực kỳ đắt đỏ)**:
-   - Ngoài việc lưu thanh ghi, OS phải **đổi Page Table** (thanh ghi `CR3` trên x86_64).
-   - Đổi Page Table làm vô hiệu hóa toàn bộ bộ nhớ đệm dịch địa chỉ **TLB (Translation Lookaside Buffer)**.
-   - Khi TLB bị xóa (TLB Flush), các lần truy cập RAM tiếp theo của CPU sẽ bị "Cache Miss" liên tục (phải duyệt lại Page Table 4 cấp trong RAM, mất từ 50 đến 200 CPU cycles mỗi lần).
-   - *Chi phí tổng thể*: Tụt hiệu năng P99 nghiêm trọng nếu hệ thống fork quá nhiều process.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Chuyển ngữ cảnh (Context Switch) là quá trình CPU dừng chạy một luồng/tiến trình này để chuyển sang chạy một luồng/tiến trình khác. Đây là chi phí ẩn lớn nhất trong các hệ thống chịu tải cao:
+>
+> 1. **Thread Context Switch (Rẻ hơn)**:
+>    - Lưu trữ các thanh ghi CPU (Registers), con trỏ ngăn xếp (Stack Pointer) và con trỏ lệnh (Program Counter) của thread cũ vào `task_struct`.
+>    - Nạp trạng thái thanh ghi của thread mới.
+>    - *Chi phí*: Khoảng **1 đến 2 microsecond** (khoảng vài trăm chu kỳ CPU).
+> 2. **Process Context Switch (Cực kỳ đắt đỏ)**:
+>    - Ngoài việc lưu thanh ghi, OS phải **đổi Page Table** (thanh ghi `CR3` trên x86_64).
+>    - Đổi Page Table làm vô hiệu hóa toàn bộ bộ nhớ đệm dịch địa chỉ **TLB (Translation Lookaside Buffer)**.
+>    - Khi TLB bị xóa (TLB Flush), các lần truy cập RAM tiếp theo của CPU sẽ bị "Cache Miss" liên tục (phải duyệt lại Page Table 4 cấp trong RAM, mất từ 50 đến 200 CPU cycles mỗi lần).
+>    - *Chi phí tổng thể*: Tụt hiệu năng P99 nghiêm trọng nếu hệ thống fork quá nhiều process.
 
 When the OS Preemptive Scheduler interrupts a task, the hardware context switch cost varies drastically:
 
@@ -151,13 +131,8 @@ The CPU does not read physical memory directly; it reads virtual memory translat
 
 ## Layer 3: Architectural Trade-Off Matrix
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Bảng so sánh chi tiết giữa Mô hình Đa Tiến Trình (Multi-Processing) và Đa Luồng (Multi-Threading):
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Bảng so sánh chi tiết giữa Mô hình Đa Tiến Trình (Multi-Processing) và Đa Luồng (Multi-Threading):
 
 | Engineering Metric | Multi-Process (e.g., NGINX, PostgreSQL) | Multi-Threaded (e.g., Netty, Java JVM, Go Goroutines) |
 | :--- | :--- | :--- |
@@ -172,23 +147,18 @@ Bảng so sánh chi tiết giữa Mô hình Đa Tiến Trình (Multi-Processing)
 
 ## Layer 4: Production Sizing & Thread Pool Engineering
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Sai lầm phổ biến nhất của lập trình viên là tạo Thread Pool một cách cảm tính (ví dụ: gán cứng 100 hay 500 thread). 
-- Nếu tạo quá ít thread: CPU rảnh rỗi, hệ thống nghẽn hàng đợi (Queue saturation).
-- Nếu tạo quá nhiều thread: CPU tiêu tốn 80% năng lực chỉ để làm **Context Switch** và tranh chấp khóa (Lock Contention), thông lượng thực tế (Throughput) giảm dốc đứng.
-
-**Công thức Brian Goetz (Java Concurrency in Practice)**:
-$$N_{\text{threads}} = N_{\text{CPU}} \times U_{\text{CPU}} \times \left(1 + \frac{W}{C}\right)$$
-- Trong đó:
-  - $N_{\text{CPU}}$: Số lượng CPU core vật lý.
-  - $U_{\text{CPU}}$: Hiệu suất CPU mong muốn ($0.0 \le U \le 1.0$).
-  - $W$: Thời gian chờ I/O (Wait Time: đợi Database, gọi mạng API, đọc đĩa).
-  - $C$: Thời gian tính toán trên CPU (Compute Time).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Sai lầm phổ biến nhất của lập trình viên là tạo Thread Pool một cách cảm tính (ví dụ: gán cứng 100 hay 500 thread). 
+> - Nếu tạo quá ít thread: CPU rảnh rỗi, hệ thống nghẽn hàng đợi (Queue saturation).
+> - Nếu tạo quá nhiều thread: CPU tiêu tốn 80% năng lực chỉ để làm **Context Switch** và tranh chấp khóa (Lock Contention), thông lượng thực tế (Throughput) giảm dốc đứng.
+>
+> **Công thức Brian Goetz (Java Concurrency in Practice)**:
+> $$N_{\text{threads}} = N_{\text{CPU}} \times U_{\text{CPU}} \times \left(1 + \frac{W}{C}\right)$$
+> - Trong đó:
+>   - $N_{\text{CPU}}$: Số lượng CPU core vật lý.
+>   - $U_{\text{CPU}}$: Hiệu suất CPU mong muốn ($0.0 \le U \le 1.0$).
+>   - $W$: Thời gian chờ I/O (Wait Time: đợi Database, gọi mạng API, đọc đĩa).
+>   - $C$: Thời gian tính toán trên CPU (Compute Time).
 
 ### Mathematical Thread Pool Sizing
 Never guess thread pool bounds. Use the Goetz-Little formulation:
@@ -209,19 +179,14 @@ $$N_{\text{threads}} = N_{\text{CPU}} \times U_{\text{CPU}} \times \left(1 + \fr
 
 ## Layer 5: Production Gotchas & Failure Modes
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-1. **Hiện tượng False Sharing (Cache Line Bouncing)**:
-   - CPU đọc và ghi bộ nhớ theo từng dòng cache (**Cache Line**, thường là 64 bytes).
-   - Nếu hai biến độc lập của hai thread khác nhau vô tình nằm chung trên cùng 1 cache line 64 bytes, việc Thread 1 cập nhật biến A sẽ làm CPU vô hiệu hóa (Invalidate) toàn bộ cache line của Thread 2 trên Core bên cạnh (theo giao thức MESI). Hai Core sẽ liên tục "tranh giành" và bắn tín hiệu qua bus, làm tốc độ tụt hàng chục lần dù code hoàn toàn không có Lock!
-   - *Cách khắc phục*: Sử dụng Padding (độn thêm bytes trống) hoặc annotation `@Contended` trong Java.
-2. **Deadlock thứ tự khóa (AB-BA Lock Deadlock)**:
-   - Thread 1 giữ Lock A và đợi Lock B. Thread 2 giữ Lock B và đợi Lock A. Hệ thống đứng hình vĩnh viễn.
-   - *Quy tắc vàng*: Luôn chiếm giữ Lock theo một thứ tự toàn cục cố định (Global Strict Ordering), hoặc sử dụng `try_lock()` với timeout.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Hiện tượng False Sharing (Cache Line Bouncing)**:
+>    - CPU đọc và ghi bộ nhớ theo từng dòng cache (**Cache Line**, thường là 64 bytes).
+>    - Nếu hai biến độc lập của hai thread khác nhau vô tình nằm chung trên cùng 1 cache line 64 bytes, việc Thread 1 cập nhật biến A sẽ làm CPU vô hiệu hóa (Invalidate) toàn bộ cache line của Thread 2 trên Core bên cạnh (theo giao thức MESI). Hai Core sẽ liên tục "tranh giành" và bắn tín hiệu qua bus, làm tốc độ tụt hàng chục lần dù code hoàn toàn không có Lock!
+>    - *Cách khắc phục*: Sử dụng Padding (độn thêm bytes trống) hoặc annotation `@Contended` trong Java.
+> 2. **Deadlock thứ tự khóa (AB-BA Lock Deadlock)**:
+>    - Thread 1 giữ Lock A và đợi Lock B. Thread 2 giữ Lock B và đợi Lock A. Hệ thống đứng hình vĩnh viễn.
+>    - *Quy tắc vàng*: Luôn chiếm giữ Lock theo một thứ tự toàn cục cố định (Global Strict Ordering), hoặc sử dụng `try_lock()` với timeout.
 
 > [!FAILURE]
 > **Production Outage: The Unbounded Queue Catastrophe**
@@ -245,13 +210,8 @@ $$N_{\text{threads}} = N_{\text{CPU}} \times U_{\text{CPU}} \times \left(1 + \fr
 
 ## Layer 6: Code Benchmark — Mutex Contention vs. Lock-Free Atomic CAS
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Đoạn mã Python đa tiến trình / đa luồng dưới đây minh họa chi phí thực tế giữa việc đồng bộ bằng Khóa chặn (Blocking Mutex) và thuật toán Không dùng khóa (Lock-Free Compare-And-Swap / Atomic operations) khi có nhiều luồng cùng tranh chấp một biến đếm:
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đoạn mã Python đa tiến trình / đa luồng dưới đây minh họa chi phí thực tế giữa việc đồng bộ bằng Khóa chặn (Blocking Mutex) và thuật toán Không dùng khóa (Lock-Free Compare-And-Swap / Atomic operations) khi có nhiều luồng cùng tranh chấp một biến đếm:
 
 ```python
 """

@@ -1,3 +1,18 @@
+---
+title: "Engineering Knowledge Base: Master Vault & Curriculum"
+date: 2026-11-16
+tags:
+  - module/root
+  - knowledge-vault/index
+aliases:
+  - home
+  - index
+  - Engineering-Knowledge-Base
+difficulty: Beginner
+status: Evergreen
+module: "root"
+---
+
 # Engineering Knowledge Base
 
 > A comprehensive knowledge base covering Software Engineering — from foundational theory to advanced best practices, catering to Backend, Frontend, Data, DevOps, Cloud, and AI Engineering.

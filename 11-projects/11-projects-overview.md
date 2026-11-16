@@ -1,18 +1,26 @@
+---
+title: "11 - Projects (Real-world Implementations)"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - overview/11-projects-overview
+aliases:
+  - 11-projects-overview
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # 11 - Projects (Real-world Implementations)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-> **Tóm tắt**: Lý thuyết sẽ mãi là lý thuyết nếu không được áp dụng vào thực tế. Thư mục này (và repo tương ứng) chứa mã nguồn của các dự án thực tế, nơi kết hợp toàn bộ các kiến thức từ `01-fundamentals` đến `10-soft-skills` để xây dựng nên các sản phẩm hoàn chỉnh. 
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Tóm tắt**: Lý thuyết sẽ mãi là lý thuyết nếu không được áp dụng vào thực tế. Thư mục này (và repo tương ứng) chứa mã nguồn của các dự án thực tế, nơi kết hợp toàn bộ các kiến thức từ `01-fundamentals` đến `10-soft-skills` để xây dựng nên các sản phẩm hoàn chỉnh.
 
 > **Summary**: Theory remains theory until it is applied in practice. This directory (and its corresponding repository) contains the source code for real-world projects, synthesizing all the knowledge from `01-fundamentals` through `10-soft-skills` to build complete, production-ready applications.
 
 ---
 
-## 🎯 Purpose of this Directory
+## Purpose of this Directory
 
 This directory serves as the **Implementation Layer** of the engineering-knowledge repository. While previous directories focus on concepts, architectures, and deep-dive theories, this section is dedicated to pure, hands-on coding. 
 
@@ -20,7 +28,7 @@ These projects are designed to demonstrate how to properly structure a codebase,
 
 ---
 
-## 🛠️ Active Projects & Case Studies
+## Active Projects & Case Studies
 
 | Dự án | Ngăn xếp công nghệ | Mô tả |
 |---|---|---|
@@ -30,15 +38,15 @@ These projects are designed to demonstrate how to properly structure a codebase,
 
 ---
 
-## 🔗 Related Sections
+## Related Sections
 
-- [05 — Backend Engineering](../05-backend-engineering/05-backend-engineering-overview.md) — Backend architecture applied in these projects.
-- [12 — Code Templates](../12-code-templates/12-code-templates-overview.md) — Reusable boilerplates.
-- [Trang chủ](../11-projects-overview.md) — Engineering Knowledge Base.
+- [[05-backend-engineering-overview|05 — Backend Engineering]] — Backend architecture applied in these projects.
+- [[12-code-templates-overview|12 — Code Templates]] — Reusable boilerplates.
+- [[11-projects-overview|Trang chủ]] — Engineering Knowledge Base.
 
 ---
 
-## 📖 How to Use
+## How to Use
 
 Each project inside this directory will have its own dedicated `README.md` detailing:
 - The system architecture and technology stack.

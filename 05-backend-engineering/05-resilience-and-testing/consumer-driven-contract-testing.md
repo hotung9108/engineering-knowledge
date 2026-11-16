@@ -1,12 +1,20 @@
+---
+title: "Consumer-Driven Contract Testing"
+date: 2026-11-16
+tags:
+  - module/05-backend-engineering
+  - 05-resilience-and-testing/consumer-driven-contract-testing
+aliases:
+  - consumer-driven-contract-testing
+difficulty: Advanced
+status: Evergreen
+module: "05-backend-engineering"
+---
+
 # Consumer-Driven Contract Testing
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Một chiến lược kiểm thử (testing) nâng cao dành cho kiến trúc Microservices, đảm bảo rằng các API và các sự kiện truyền tin không bao giờ bị hỏng khi bên Cung cấp (Producer) và bên Tiêu thụ (Consumer) cập nhật code độc lập với nhau.
-
-</details>
 
 > **Summary**: An advanced testing strategy for microservices that guarantees APIs and messaging events do not break when producers and consumers evolve independently.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Tưởng tượng Team A là quán Phở (Provider). Team B là khách hàng (Consumer).
-- **Cách cũ (Test tích hợp)**: Khách hàng mua phở về ăn, thấy quán bỏ hành lá vào (trong khi khách không ăn hành). Khách giận dỗi không thèm ăn (Hệ thống sập).
-- **Contract Testing (Test theo Hợp đồng)**: Trước khi mua, khách hàng (Team B) viết ra một bản hợp đồng: "Tôi mua 1 tô phở, yêu cầu BẮT BUỘC KHÔNG CÓ HÀNH". Quán Phở (Team A) nhận bản hợp đồng đó và treo trong bếp. Mỗi khi Quán nấu xong 1 tô mới, họ phải tự đối chiếu với bản Hợp đồng của khách. Nếu lỡ tay bỏ hành vào, bát phở bị hắt đi làm lại từ trong bếp (Code build thất bại), không bao giờ đến tay khách hàng. Nhờ vậy, khách hàng luôn nhận được đúng thứ họ cần!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Tưởng tượng Team A là quán Phở (Provider). Team B là khách hàng (Consumer).
+> - **Cách cũ (Test tích hợp)**: Khách hàng mua phở về ăn, thấy quán bỏ hành lá vào (trong khi khách không ăn hành). Khách giận dỗi không thèm ăn (Hệ thống sập).
+> - **Contract Testing (Test theo Hợp đồng)**: Trước khi mua, khách hàng (Team B) viết ra một bản hợp đồng: "Tôi mua 1 tô phở, yêu cầu BẮT BUỘC KHÔNG CÓ HÀNH". Quán Phở (Team A) nhận bản hợp đồng đó và treo trong bếp. Mỗi khi Quán nấu xong 1 tô mới, họ phải tự đối chiếu với bản Hợp đồng của khách. Nếu lỡ tay bỏ hành vào, bát phở bị hắt đi làm lại từ trong bếp (Code build thất bại), không bao giờ đến tay khách hàng. Nhờ vậy, khách hàng luôn nhận được đúng thứ họ cần!
 
 Imagine Team A is a Noodle Shop (Provider). Team B is a customer (Consumer).
 - **The Old Way (Integration Test)**: The customer buys noodles, takes them home, and sees green onions inside (which they hate). The customer refuses to eat (System crash).
@@ -32,18 +35,13 @@ Imagine Team A is a Noodle Shop (Provider). Team B is a customer (Consumer).
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Kiểm thử Hợp đồng do Người Tiêu Dùng Thúc Đẩy (CDC Testing)** là một phương pháp luận nơi người dùng của một API (hoặc message broker) sẽ là người định nghĩa chính xác cấu trúc dữ liệu mà họ mong đợi. Những kỳ vọng này được ghi lại thành các "Hợp đồng". Bên cung cấp (Provider/Producer) sau đó sẽ phải chạy các kịch bản test tự động đối chiếu với các hợp đồng này để đảm bảo họ không phá vỡ mong đợi của bất kỳ consumer nào.
-
-**Phân loại:**
-- **Loại**: Chiến lược Test Microservices.
-- **Frameworks**: Spring Cloud Contract, Pact.
-- **Mục đích thay thế**: Thay thế cho các bài Test E2E (End-to-End) thông qua UI thường rất chậm và thiếu ổn định.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Kiểm thử Hợp đồng do Người Tiêu Dùng Thúc Đẩy (CDC Testing)** là một phương pháp luận nơi người dùng của một API (hoặc message broker) sẽ là người định nghĩa chính xác cấu trúc dữ liệu mà họ mong đợi. Những kỳ vọng này được ghi lại thành các "Hợp đồng". Bên cung cấp (Provider/Producer) sau đó sẽ phải chạy các kịch bản test tự động đối chiếu với các hợp đồng này để đảm bảo họ không phá vỡ mong đợi của bất kỳ consumer nào.
+>
+> **Phân loại:**
+> - **Loại**: Chiến lược Test Microservices.
+> - **Frameworks**: Spring Cloud Contract, Pact.
+> - **Mục đích thay thế**: Thay thế cho các bài Test E2E (End-to-End) thông qua UI thường rất chậm và thiếu ổn định.
 
 **Consumer-Driven Contract (CDC) Testing** is a methodology where consumers of an API (or message broker) define the exact shape of the data they expect. These expectations are recorded as "Contracts." The provider (producer) then runs automated tests against these contracts to ensure they do not violate any consumer's expectations.
 
@@ -56,18 +54,13 @@ Imagine Team A is a Noodle Shop (Provider). Team B is a customer (Consumer).
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Khi số lượng microservices tăng lên, việc đảm bảo chúng có thể giao tiếp an toàn với nhau trở nên phức tạp theo cấp số nhân.
-- **Unit Tests** (Test Đơn vị) chỉ chứng minh được code chạy đúng trong phạm vi nội bộ.
-- **Integration Tests** (Test Tích hợp) chứng minh code kết nối được với DB, nhưng lại thường dùng dữ liệu "giả" (mock) khi gọi API sang service khác. Dữ liệu giả thì luôn đúng, nhưng thực tế bên kia đã đổi API rồi!
-- **E2E Tests** (Test Đầu cuối) phải bật toàn bộ cụm 50 service lên để test. Nó chạy cực kỳ chậm, hay hên xui (flaky), và tốn tiền duy trì một môi trường Staging khổng lồ.
-
-Contract Testing mang lại **sự tự tin của E2E testing** nhưng với **tốc độ và sự cô lập của Unit Testing**.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Khi số lượng microservices tăng lên, việc đảm bảo chúng có thể giao tiếp an toàn với nhau trở nên phức tạp theo cấp số nhân.
+> - **Unit Tests** (Test Đơn vị) chỉ chứng minh được code chạy đúng trong phạm vi nội bộ.
+> - **Integration Tests** (Test Tích hợp) chứng minh code kết nối được với DB, nhưng lại thường dùng dữ liệu "giả" (mock) khi gọi API sang service khác. Dữ liệu giả thì luôn đúng, nhưng thực tế bên kia đã đổi API rồi!
+> - **E2E Tests** (Test Đầu cuối) phải bật toàn bộ cụm 50 service lên để test. Nó chạy cực kỳ chậm, hay hên xui (flaky), và tốn tiền duy trì một môi trường Staging khổng lồ.
+>
+> Contract Testing mang lại **sự tự tin của E2E testing** nhưng với **tốc độ và sự cô lập của Unit Testing**.
 
 As the number of microservices grows, ensuring they can safely communicate becomes exponential in complexity.
 - **Unit Tests** only prove that a service works in isolation.
@@ -80,14 +73,9 @@ Contract Testing provides the **confidence of E2E testing** with the **speed and
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Không có Contract Test: Team A (Quản lý User) âm thầm đổi tên biến `firstName` thành `first_name`. Team A chạy Unit Test thấy vẫn Pass nên deploy lên Production. Team B (Thanh toán) gọi qua Team A, tìm không thấy biến `firstName` đâu, lỗi `NullPointerException`. Sập server!
-Có Contract Test: Team B quăng 1 bản hợp đồng cho Team A ghi rõ: "Tôi cần biến `firstName`". Khi Team A đổi thành `first_name` và nhấn nút Build, hệ thống tự động đối chiếu với hợp đồng của Team B và báo FAILED ngay lập tức. Code không được phép deploy. Không có server nào bị sập!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Không có Contract Test: Team A (Quản lý User) âm thầm đổi tên biến `firstName` thành `first_name`. Team A chạy Unit Test thấy vẫn Pass nên deploy lên Production. Team B (Thanh toán) gọi qua Team A, tìm không thấy biến `firstName` đâu, lỗi `NullPointerException`. Sập server!
+> Có Contract Test: Team B quăng 1 bản hợp đồng cho Team A ghi rõ: "Tôi cần biến `firstName`". Khi Team A đổi thành `first_name` và nhấn nút Build, hệ thống tự động đối chiếu với hợp đồng của Team B và báo FAILED ngay lập tức. Code không được phép deploy. Không có server nào bị sập!
 
 ### Without Contract Testing (The Integration Nightmare)
 ```text
@@ -125,19 +113,14 @@ Team A's deployment is blocked. Outage prevented.
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **REST APIs**: Xác thực cấu trúc JSON, mã HTTP status, và headers không bị thay đổi phá vỡ (breaking changes).
-2. **Message Brokers (Kafka/RabbitMQ)**: Đảm bảo cấu trúc gói tin sự kiện (ví dụ `OrderCreatedEvent`) luôn chứa trường `totalAmount`.
-3. **GraphQL**: Đảm bảo việc thêm sửa schema không làm chết các app Mobile cũ (khách hàng chưa update app).
-
-**Không nên làm**:
-- **Dùng Contract Test để check logic kinh doanh**: Contract chỉ quan tâm đến HÌNH DÁNG dữ liệu (kiểu String, tên field). Nó không quan tâm đến việc `amount = 100` tính thuế đúng hay sai. Việc đó là của Unit Test.
-- **Provider-Driven Contracts (Bên cung cấp tự viết hợp đồng)**: Nếu Team A tự viết hợp đồng, họ sẽ tự test chính họ, điều này vô nghĩa. Giá trị thật sự nằm ở việc **Team B (Người dùng)** áp đặt những gì họ cần lên Team A.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **REST APIs**: Xác thực cấu trúc JSON, mã HTTP status, và headers không bị thay đổi phá vỡ (breaking changes).
+> 2. **Message Brokers (Kafka/RabbitMQ)**: Đảm bảo cấu trúc gói tin sự kiện (ví dụ `OrderCreatedEvent`) luôn chứa trường `totalAmount`.
+> 3. **GraphQL**: Đảm bảo việc thêm sửa schema không làm chết các app Mobile cũ (khách hàng chưa update app).
+>
+> **Không nên làm**:
+> - **Dùng Contract Test để check logic kinh doanh**: Contract chỉ quan tâm đến HÌNH DÁNG dữ liệu (kiểu String, tên field). Nó không quan tâm đến việc `amount = 100` tính thuế đúng hay sai. Việc đó là của Unit Test.
+> - **Provider-Driven Contracts (Bên cung cấp tự viết hợp đồng)**: Nếu Team A tự viết hợp đồng, họ sẽ tự test chính họ, điều này vô nghĩa. Giá trị thật sự nằm ở việc **Team B (Người dùng)** áp đặt những gì họ cần lên Team A.
 
 1. **REST APIs**: Validating that JSON schemas, HTTP status codes, and headers remain compatible.
 2. **Message Brokers (Kafka/RabbitMQ)**: Validating the payload structure of events (e.g., ensuring `OrderCreatedEvent` always contains `totalAmount`).
@@ -151,20 +134,15 @@ Team A's deployment is blocked. Outage prevented.
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**Thực tiễn tốt nhất**:
-1. **Dùng Pact cho hệ thống Đa ngôn ngữ (Polyglot)**: Nếu công ty bạn dùng cả Node.js, Python, và Java, hãy dùng thư viện Pact (pact.io) vì nó hỗ trợ mọi ngôn ngữ.
-2. **Dùng Spring Cloud Contract cho hệ thống thuần Java**: Nếu 100% backend là Spring Boot, Spring Cloud Contract tích hợp cực sâu, nó tự động sinh ra các file `.java` (JUnit Test) từ file hợp đồng `.yml`.
-3. **Định lý Postel (Bao dung khi làm Consumer)**: Team B chỉ nên viết hợp đồng cho những field MÀ HỌ THỰC SỰ DÙNG. Nếu API trả về 50 trường dữ liệu, nhưng Team B chỉ xài 2 trường, hợp đồng chỉ được phép test 2 trường đó. Việc này giúp Team A thoải mái sửa đổi 48 trường kia mà không làm fail test của Team B.
-
-**Cạm bẫy**:
-1. **Viết quá nhiều test**: Đừng viết Contract để ép Team A trả về lỗi 400, 401, 403, 404 cho mọi ngóc ngách. Chỉ test những mã lỗi mà code của Team B thực sự có dòng `if/else` để xử lý.
-2. **Bỏ quên Trạng thái dữ liệu (Provider State)**: Hợp đồng ghi "Khi tôi xin User ID 1, hãy trả về tên John". Team A chạy test bị fail vì trong Database ảo của họ lúc chạy test KHÔNG CÓ user nào ID 1. Team A bắt buộc phải thiết lập Mock Data (Provider State) trước khi chạy contract test.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **Thực tiễn tốt nhất**:
+> 1. **Dùng Pact cho hệ thống Đa ngôn ngữ (Polyglot)**: Nếu công ty bạn dùng cả Node.js, Python, và Java, hãy dùng thư viện Pact (pact.io) vì nó hỗ trợ mọi ngôn ngữ.
+> 2. **Dùng Spring Cloud Contract cho hệ thống thuần Java**: Nếu 100% backend là Spring Boot, Spring Cloud Contract tích hợp cực sâu, nó tự động sinh ra các file `.java` (JUnit Test) từ file hợp đồng `.yml`.
+> 3. **Định lý Postel (Bao dung khi làm Consumer)**: Team B chỉ nên viết hợp đồng cho những field MÀ HỌ THỰC SỰ DÙNG. Nếu API trả về 50 trường dữ liệu, nhưng Team B chỉ xài 2 trường, hợp đồng chỉ được phép test 2 trường đó. Việc này giúp Team A thoải mái sửa đổi 48 trường kia mà không làm fail test của Team B.
+>
+> **Cạm bẫy**:
+> 1. **Viết quá nhiều test**: Đừng viết Contract để ép Team A trả về lỗi 400, 401, 403, 404 cho mọi ngóc ngách. Chỉ test những mã lỗi mà code của Team B thực sự có dòng `if/else` để xử lý.
+> 2. **Bỏ quên Trạng thái dữ liệu (Provider State)**: Hợp đồng ghi "Khi tôi xin User ID 1, hãy trả về tên John". Team A chạy test bị fail vì trong Database ảo của họ lúc chạy test KHÔNG CÓ user nào ID 1. Team A bắt buộc phải thiết lập Mock Data (Provider State) trước khi chạy contract test.
 
 ### Best Practices
 1. **Use Pact for Polyglot Environments**: If you have Node.js, Python, and Java services, use Pact (pact.io) because it is language-agnostic.
@@ -180,14 +158,9 @@ Team A's deployment is blocked. Outage prevented.
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là file Hợp đồng `.yml` do Team B viết. Nó không yêu cầu giá trị chính xác là "1" (vì data ảo thường thay đổi), nó dùng Regular Expression (`[0-9]+`) để chỉ yêu cầu "miễn là 1 con số là được".
-Bên dưới là file JUnit Test được tự động sinh ra bên phía code của Team A dựa trên bản hợp đồng đó. Team A chỉ việc cung cấp hàm `setup()` để giả lập (Mock) dữ liệu cho bài test.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là file Hợp đồng `.yml` do Team B viết. Nó không yêu cầu giá trị chính xác là "1" (vì data ảo thường thay đổi), nó dùng Regular Expression (`[0-9]+`) để chỉ yêu cầu "miễn là 1 con số là được".
+> Bên dưới là file JUnit Test được tự động sinh ra bên phía code của Team A dựa trên bản hợp đồng đó. Team A chỉ việc cung cấp hàm `setup()` để giả lập (Mock) dữ liệu cho bài test.
 
 ### Spring Cloud Contract (YAML Definition)
 
@@ -249,6 +222,6 @@ public class ContractTestBase {
 
 ## Related Topics
 
-- [API Layer Design](../01-advanced-api-design/idempotency-and-rate-limiting.md) — The APIs that these contracts protect.
-- [Transactional Outbox Pattern](../04-distributed-async/transactional-outbox-pattern.md) — Contract testing applies to async messaging just as much as synchronous REST APIs.
-- [CI/CD & Deployment](../../06-build-tools/frontend-ci-cd.md) — Where the "Can I Deploy" contract checks are executed.
+- [[idempotency-and-rate-limiting|API Layer Design]] — The APIs that these contracts protect.
+- [[transactional-outbox-pattern]] — Contract testing applies to async messaging just as much as synchronous REST APIs.
+- [[frontend-ci-cd|CI/CD & Deployment]] — Where the "Can I Deploy" contract checks are executed.

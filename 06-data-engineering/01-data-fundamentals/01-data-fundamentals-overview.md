@@ -1,3 +1,16 @@
+---
+title: "01 Data Fundamentals"
+date: 2026-11-16
+tags:
+  - module/06-data-engineering
+  - 01-data-fundamentals/01-data-fundamentals-overview
+aliases:
+  - 01-data-fundamentals-overview
+difficulty: Advanced
+status: Evergreen
+module: "06-data-engineering"
+---
+
 # 01 Data Fundamentals
 
 > The foundational concepts of Data Engineering, focusing on how data is structured, modeled, and organized for analytics at scale.
@@ -14,4 +27,4 @@ Before building complex data pipelines, it's crucial to understand how to model 
 
 ## Deep Dives
 
-- [Data Modeling & Dimensional Design](./data-modeling-and-dimensional-design.md) — Star Schema, Snowflake Schema, Slowly Changing Dimensions (SCDs), and Data Vault.
+- [[data-modeling-and-dimensional-design|Data Modeling & Dimensional Design]] — Star Schema, Snowflake Schema, Slowly Changing Dimensions (SCDs), and Data Vault.

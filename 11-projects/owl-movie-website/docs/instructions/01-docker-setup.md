@@ -1,3 +1,16 @@
+---
+title: "Hướng dẫn: Cài đặt Docker Compose cho Data Pipeline"
+date: 2026-11-16
+tags:
+  - module/11-projects
+  - owl-movie-website/01-docker-setup
+aliases:
+  - 01-docker-setup
+difficulty: Intermediate
+status: Evergreen
+module: "11-projects"
+---
+
 # Hướng dẫn: Cài đặt Docker Compose cho Data Pipeline
 
 Chào bạn! Dựa trên bản thiết kế đã duyệt, đây là hướng dẫn chi tiết để bạn tự tay viết file `docker-compose.yml`. Bạn hãy tạo file và làm theo cấu trúc sau nhé:

@@ -1,10 +1,23 @@
+---
+title: "07 — DevOps Engineering"
+date: 2026-11-16
+tags:
+  - module/07-devops-engineering
+  - overview/07-devops-engineering-overview
+aliases:
+  - 07-devops-engineering-overview
+difficulty: Intermediate
+status: Evergreen
+module: "07-devops-engineering"
+---
+
 # 07 — DevOps Engineering
 
 > Learning path cho **DevOps Engineer** — CI/CD, containerization, IaC, monitoring, và SRE.
 
 ---
 
-##  Roadmap
+## Roadmap
 
 ```mermaid
 graph TD
@@ -26,12 +39,12 @@ graph TD
 
 ## Prerequisites
 
-- [01 — Fundamentals](../01-fundamentals/README.md) — Linux, Git, Networking.
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — Docker and containerization basics.
+- [[README|01 — Fundamentals]] — Linux, Git, Networking.
+- [[03-technologies-overview|03 — Technologies]] — Docker and containerization basics.
 
 ---
 
-##  Nội dung
+## Nội dung
 
 | Subsection | Files | Mô tả |
 |---|---|---|
@@ -46,7 +59,7 @@ graph TD
 
 ## Related Sections
 
-- [03 — Technologies](../03-technologies/03-technologies-overview.md) — Container fundamentals.
-- [08 — Cloud Engineering](../08-cloud-engineering/08-cloud-engineering-overview.md) — Cloud platform deployment.
-- [02 — Concepts](../02-concepts/02-concepts-overview.md) — Monitoring and resilience concepts.
-- [Trang chủ](../07-devops-engineering-overview.md) — Engineering Knowledge Base.
+- [[03-technologies-overview|03 — Technologies]] — Container fundamentals.
+- [[08-cloud-engineering-overview|08 — Cloud Engineering]] — Cloud platform deployment.
+- [[02-concepts-overview|02 — Concepts]] — Monitoring and resilience concepts.
+- [[07-devops-engineering-overview|Trang chủ]] — Engineering Knowledge Base.

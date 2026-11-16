@@ -16,13 +16,8 @@ module: "14-daily-learning"
 
 ---
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Tài liệu này tổng hợp toàn bộ lịch sử các phiên làm việc của AI Agent (Antigravity CLI / AGY) được trích xuất trực tiếp từ kho lưu trữ `~/.gemini/antigravity-cli/brain/` (hơn 126 phiên làm việc). Báo cáo phân loại chi tiết theo từng dự án (Workspace), kiến trúc kỹ thuật, luồng nghiệp vụ (Business logic), giải pháp kỹ thuật cốt lõi và các bài học kinh nghiệm (Lessons learned).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Tài liệu này tổng hợp toàn bộ lịch sử các phiên làm việc của AI Agent (Antigravity CLI / AGY) được trích xuất trực tiếp từ kho lưu trữ `~/.gemini/antigravity-cli/brain/` (hơn 126 phiên làm việc). Báo cáo phân loại chi tiết theo từng dự án (Workspace), kiến trúc kỹ thuật, luồng nghiệp vụ (Business logic), giải pháp kỹ thuật cốt lõi và các bài học kinh nghiệm (Lessons learned).
 
 ---
 
@@ -56,13 +51,8 @@ graph TD
 - **Key Sessions**: `83317a4e`, `9a62d9b5`, `1aebcb35`, `8ae5b39a`, `98f9d994`, `a82f97ea`, `ceff8fac`, `c73a797d`, `e0cfa33f`, `e613ef1d`, `f1d50e0d`, `dabb2aad` (~35 sessions).
 - **Domain**: Comprehensive Learning Management System (LMS) for English learning and automated IELTS band scoring (Listening, Reading, Writing, Speaking).
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Hệ thống quản lý trung tâm Anh ngữ toàn diện tích hợp AI chấm điểm 4 kỹ năng IELTS, gồm 35 Use Case, 5 nhóm Actor (Admin, Teacher, Student, Guest, AI Service), hệ thống báo cáo khóa luận/tốt nghiệp LaTeX đồng bộ thời gian thực với Overleaf, và quy trình quản trị Sprint chuẩn Agile qua Trello MCP.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hệ thống quản lý trung tâm Anh ngữ toàn diện tích hợp AI chấm điểm 4 kỹ năng IELTS, gồm 35 Use Case, 5 nhóm Actor (Admin, Teacher, Student, Guest, AI Service), hệ thống báo cáo khóa luận/tốt nghiệp LaTeX đồng bộ thời gian thực với Overleaf, và quy trình quản trị Sprint chuẩn Agile qua Trello MCP.
 
 ### B. Core Technical Achievements & Patterns
 1. **Full-Spectrum IELTS Grading Engine**:
@@ -85,13 +75,8 @@ Hệ thống quản lý trung tâm Anh ngữ toàn diện tích hợp AI chấm 
 - **Key Sessions**: `0f296c59`, `109375ff`, `388ad299`, `8c8528c3`, `921b6450`, `b4f62ec1`, `c2a9d3b6`, `8806d017`, `9c1cfb13`, `d9338842`, `0c14cbe8`, `c090cbf2` (~25 sessions).
 - **Domain**: High-scale national reserve, logistics, and inventory management platform (Dự Trữ Nhà Nước - DTNN).
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Hệ thống quản lý kho, logistics và kế toán vật tư dự trữ quốc gia quy mô lớn. Đặc trưng bởi xử lý giao dịch dữ liệu phân cấp sâu (Parent-Child hierarchy), tính toán tổng hợp tự động (Rollup sum), đồng bộ dữ liệu giao dịch bất đồng bộ qua JobRunr, và thiết lập hàng rào bảo mật nghiêm ngặt ngăn ngừa rò rỉ mã nguồn khi làm việc với AI Agent.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hệ thống quản lý kho, logistics và kế toán vật tư dự trữ quốc gia quy mô lớn. Đặc trưng bởi xử lý giao dịch dữ liệu phân cấp sâu (Parent-Child hierarchy), tính toán tổng hợp tự động (Rollup sum), đồng bộ dữ liệu giao dịch bất đồng bộ qua JobRunr, và thiết lập hàng rào bảo mật nghiêm ngặt ngăn ngừa rò rỉ mã nguồn khi làm việc với AI Agent.
 
 ### B. Core Technical Achievements & Patterns
 1. **High-Throughput Asynchronous Processing**:
@@ -111,13 +96,8 @@ Hệ thống quản lý kho, logistics và kế toán vật tư dự trữ quố
 - **Key Sessions**: `c6d4edf6`, `92dbaeba`, `24a1eb50`, `84fd6ac3`
 - **Domain**: Computer Vision, Satellite Remote Sensing, and Automated Oil Spill Detection from SAR (Synthetic Aperture Radar) imagery (Đề tài 18 BTL Xử Lý Ảnh).
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Dự án nghiên cứu và phát triển hệ thống phát hiện vết tràn dầu trên biển từ ảnh vệ tinh radar khẩu độ tổng hợp (SAR). Tích hợp pipeline tiền xử lý ảnh nâng cao, thuật toán phân đoạn hình thái học, mô hình Deep Learning (MLConvTrans), hệ thống tự động cào ảnh NASA, và Web Studio trực quan hóa bản đồ không gian địa lý.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dự án nghiên cứu và phát triển hệ thống phát hiện vết tràn dầu trên biển từ ảnh vệ tinh radar khẩu độ tổng hợp (SAR). Tích hợp pipeline tiền xử lý ảnh nâng cao, thuật toán phân đoạn hình thái học, mô hình Deep Learning (MLConvTrans), hệ thống tự động cào ảnh NASA, và Web Studio trực quan hóa bản đồ không gian địa lý.
 
 ### B. Core Technical Achievements & Patterns
 1. **Multi-Agent Research & Verification Team (`.agents/agents/`)**:
@@ -138,13 +118,8 @@ Dự án nghiên cứu và phát triển hệ thống phát hiện vết tràn d
 - **Key Session**: `e5257a64`
 - **Domain**: AI-Powered Adaptive Developer Mentoring & Spaced Repetition System.
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Nền tảng cố vấn phát triển phần mềm thông minh ứng dụng thuật toán lặp lại ngắt quãng (FSRS) và phương pháp đối thoại Socratic. Kiến trúc Polyglot Monorepo hiện đại phân tách rõ ràng giữa backend xử lý DAG và frontend trực quan hóa React Flow.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Nền tảng cố vấn phát triển phần mềm thông minh ứng dụng thuật toán lặp lại ngắt quãng (FSRS) và phương pháp đối thoại Socratic. Kiến trúc Polyglot Monorepo hiện đại phân tách rõ ràng giữa backend xử lý DAG và frontend trực quan hóa React Flow.
 
 ### B. Core Technical Achievements & Patterns
 - **Backend**: Python 3.11+ using `uv`, FastAPI, SQLAlchemy 2.0 Async, PostgreSQL 16 (pgvector), Redis 7, and ARQ background job worker.
@@ -160,13 +135,8 @@ Nền tảng cố vấn phát triển phần mềm thông minh ứng dụng thu�
 - **Key Session**: `20737251`
 - **Domain**: Automated CV Parsing, Candidate Qualification Matching, and Profile Synchronization.
 
-<details>
-<summary>Vietnamese Translation</summary>
-<br>
-
-Hệ sinh thái phân tích hồ sơ ứng viên tự động, trích xuất kỹ năng bằng NLP/LLM, đối soát yêu cầu tuyển dụng và đồng bộ dữ liệu đa kênh thông qua giao thức MCP.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hệ sinh thái phân tích hồ sơ ứng viên tự động, trích xuất kỹ năng bằng NLP/LLM, đối soát yêu cầu tuyển dụng và đồng bộ dữ liệu đa kênh thông qua giao thức MCP.
 
 ---
 
@@ -174,7 +144,7 @@ Hệ sinh thái phân tích hồ sơ ứng viên tự động, trích xuất k�
 
 | Capability / Technique | Originated In | Standardized & Integrated Into |
 | :--- | :--- | :--- |
-| **Bilingual Dual-Language `<details>`** | `engineering-knowledge` | Project-wide standard across all modules |
+| **Bilingual Dual-Language Callouts** | `engineering-knowledge` | Project-wide standard across all modules |
 | **Official MCP Protocol (HTTP/Streamable)** | `Adaptive-mentor` & `EnglishHub` | Global config (`~/.gemini/config/mcp_config.json`) & Obsidian MCP |
 | **Strict AI Security & Blind Coding** | `work/project` (`c090cbf2`) | AGY Guardrails & `.gitignore` hygiene |
 | **Multi-Agent Specialist Swarm** | `SAR Oil Spill` (`24a1eb50`) | Standard `.agents/` team patterns |

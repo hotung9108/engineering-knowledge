@@ -1,12 +1,20 @@
+---
+title: "MongoDB"
+date: 2026-11-16
+tags:
+  - module/03-technologies
+  - databases/mongodb
+aliases:
+  - mongodb
+difficulty: Intermediate
+status: Evergreen
+module: "03-technologies"
+---
+
 # MongoDB
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Trong kỉ nguyên SQL, lập trình viên bị trói buộc bởi những "Bảng" (Tables) cứng nhắc. Muốn thêm một Cột mới? Bạn phải chạy lệnh `ALTER TABLE` rủi ro, làm khóa toàn bộ Database. **MongoDB** xuất hiện như một cuộc cách mạng giải phóng. Nó là cơ sở dữ liệu **NoSQL Document** phổ biến nhất thế giới. Thay vì lưu dữ liệu dạng Bảng-Cột như Excel, MongoDB lưu mọi thứ dưới dạng JSON (chính xác là BSON). Nó cho phép bạn lưu một cấu trúc lộn xộn, lồng nhau chằng chịt mà không cần khai báo trước (Schema-less). Đặc biệt, vì sinh ra cùng thời điểm với Node.js, cú pháp truy vấn của MongoDB sử dụng 100% JavaScript, khiến nó trở thành sự lựa chọn "Mặc định" của các Lập trình viên Frontend/Node.js khi mới học làm Backend (MERN Stack).
-
-</details>
 
 > **Summary**: For decades, Relational Databases forced developers to strictly map Object-Oriented code into rigid, tabular schemas—a painful friction point known as the Object-Relational Impedance Mismatch. **MongoDB** was engineered to eliminate this friction. As the world's most dominant **Document-Oriented NoSQL Database**, it stores data as rich, nested BSON (Binary JSON) documents. It explicitly abandons `JOINs` and strict Schema Enforcement in favor of extreme flexibility and Schema-on-Read dynamics. Because its native query language is JavaScript, it achieved meteoric adoption alongside Node.js, forming the backbone of the ubiquitous **MEAN/MERN Stack**. While it is entirely inappropriate for highly relational financial ledgers, it is unparalleled for managing highly polymorphic data, product catalogs, and rapidly evolving MVPs.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng bạn lưu trữ Hồ sơ Bệnh án.
-1. **SQL (Cách cũ)**: Bệnh viện bắt bạn chia nhỏ thông tin: Giấy tờ tùy thân để tủ A, Lịch sử uống thuốc để tủ B, Ảnh chụp X-Quang để tủ C. Mỗi lần bác sĩ muốn xem hồ sơ của bạn, y tá phải chạy đi 3 tủ khác nhau, lấy giấy ra và "Khâu" chúng lại với nhau (Phép `JOIN` trong SQL) rồi mới đưa cho bác sĩ. Rất an toàn, nhưng cực kì mất thời gian.
-2. **MongoDB (Cách mới)**: Bạn có một cái Kẹp hồ sơ duy nhất (Document). Mọi thứ: CMND, Lịch sử bệnh, Ảnh X-Quang đều được nhét chung vào cái kẹp đó. Y tá chỉ cần vọc tay vào tủ đúng 1 lần, rút cái kẹp ra là có 100% thông tin. Rất nhanh! Nhưng bù lại, nếu lỡ bạn đổi Địa chỉ nhà, Y tá phải mò đi tìm từng cái kẹp liên quan để sửa lại (thay vì chỉ sửa 1 lần ở Tủ A như cách cũ).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng bạn lưu trữ Hồ sơ Bệnh án.
+> 1. **SQL (Cách cũ)**: Bệnh viện bắt bạn chia nhỏ thông tin: Giấy tờ tùy thân để tủ A, Lịch sử uống thuốc để tủ B, Ảnh chụp X-Quang để tủ C. Mỗi lần bác sĩ muốn xem hồ sơ của bạn, y tá phải chạy đi 3 tủ khác nhau, lấy giấy ra và "Khâu" chúng lại với nhau (Phép `JOIN` trong SQL) rồi mới đưa cho bác sĩ. Rất an toàn, nhưng cực kì mất thời gian.
+> 2. **MongoDB (Cách mới)**: Bạn có một cái Kẹp hồ sơ duy nhất (Document). Mọi thứ: CMND, Lịch sử bệnh, Ảnh X-Quang đều được nhét chung vào cái kẹp đó. Y tá chỉ cần vọc tay vào tủ đúng 1 lần, rút cái kẹp ra là có 100% thông tin. Rất nhanh! Nhưng bù lại, nếu lỡ bạn đổi Địa chỉ nhà, Y tá phải mò đi tìm từng cái kẹp liên quan để sửa lại (thay vì chỉ sửa 1 lần ở Tủ A như cách cũ).
 
 Imagine packing a Backpack for a trip.
 1. **SQL (Relational)**: You have a perfectly compartmentalized tactical bag. There is a specific slot tailored exactly to the millimeter for your Laptop, a specific pouch for 3 pens, and nothing else. If you buy a new Camera, you cannot put it in the bag until you go back to the factory and pay them to sew a brand-new custom pocket onto the bag (Schema Migration).
@@ -32,17 +35,12 @@ Imagine packing a Backpack for a trip.
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Cấu trúc của MongoDB thay đổi hoàn toàn từ vựng của thế giới SQL:
-1. Không có Bảng (Table), mà gọi là **Collection** (Tập hợp).
-2. Không có Dòng (Row), mà gọi là **Document** (Tài liệu).
-3. **BSON (Binary JSON)**: MongoDB không lưu dữ liệu dưới dạng Text thuần. Nó biên dịch cục JSON của bạn thành mã Nhị phân (Binary). Việc này giúp tăng tốc độ đọc máy tính, đồng thời cho phép lưu thêm các kiểu dữ liệu mà JSON gốc không có (như `Date` nguyên bản, `ObjectId`, hoặc `Double`).
-4. **Sharding (Cắt lớp Dữ liệu)**: Sức mạnh bá đạo nhất của Mongo. Khi dữ liệu của bạn phình lên 10 Terabytes, một máy tính không chứa nổi. Mongo tự động băm 10TB đó ra làm 10 phần, ném sang 10 máy chủ khác nhau một cách hoàn toàn tự động.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Cấu trúc của MongoDB thay đổi hoàn toàn từ vựng của thế giới SQL:
+> 1. Không có Bảng (Table), mà gọi là **Collection** (Tập hợp).
+> 2. Không có Dòng (Row), mà gọi là **Document** (Tài liệu).
+> 3. **BSON (Binary JSON)**: MongoDB không lưu dữ liệu dưới dạng Text thuần. Nó biên dịch cục JSON của bạn thành mã Nhị phân (Binary). Việc này giúp tăng tốc độ đọc máy tính, đồng thời cho phép lưu thêm các kiểu dữ liệu mà JSON gốc không có (như `Date` nguyên bản, `ObjectId`, hoặc `Double`).
+> 4. **Sharding (Cắt lớp Dữ liệu)**: Sức mạnh bá đạo nhất của Mongo. Khi dữ liệu của bạn phình lên 10 Terabytes, một máy tính không chứa nổi. Mongo tự động băm 10TB đó ra làm 10 phần, ném sang 10 máy chủ khác nhau một cách hoàn toàn tự động.
 
 MongoDB fundamentally replaces standard RDBMS concepts with the Document Paradigm:
 1. **Collections & Documents**: Instead of rigid Tables, MongoDB groups data into `Collections`. Instead of strictly-typed Rows, data is stored as `Documents` (JSON objects).
@@ -53,16 +51,11 @@ MongoDB fundamentally replaces standard RDBMS concepts with the Document Paradig
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Thế giới Cầu thay đổi. Trong kỉ nguyên Big Data, dữ liệu thường có hình thù cực kì phức tạp (Polymorphic). 
-Ví dụ: Làm một trang thương mại điện tử như Shopee.
-Nếu dùng SQL: Cái Áo thun thì có `Size`, `Màu`. Cái Laptop thì có `RAM`, `CPU`. Cái Tủ lạnh thì có `Công suất`. Nếu bạn cố gắng nhét tất cả vào 1 Bảng `Product` trong SQL, bạn sẽ tạo ra một cái bảng khổng lồ có 500 cột, trong đó 498 cột bị bỏ trống (NULL), cực kì lãng phí và không thể bảo trì.
-MongoDB sinh ra để xử lý các dạng dữ liệu "Đa hình" này. Mỗi Sản phẩm (Document) tự quyết định cấu trúc của chính nó. Document số 1 có trường `RAM`, Document số 2 hoàn toàn không cần có trường `RAM`. Bỏ qua hoàn toàn giới hạn của `ALTER TABLE`.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Thế giới Cầu thay đổi. Trong kỉ nguyên Big Data, dữ liệu thường có hình thù cực kì phức tạp (Polymorphic). 
+> Ví dụ: Làm một trang thương mại điện tử như Shopee.
+> Nếu dùng SQL: Cái Áo thun thì có `Size`, `Màu`. Cái Laptop thì có `RAM`, `CPU`. Cái Tủ lạnh thì có `Công suất`. Nếu bạn cố gắng nhét tất cả vào 1 Bảng `Product` trong SQL, bạn sẽ tạo ra một cái bảng khổng lồ có 500 cột, trong đó 498 cột bị bỏ trống (NULL), cực kì lãng phí và không thể bảo trì.
+> MongoDB sinh ra để xử lý các dạng dữ liệu "Đa hình" này. Mỗi Sản phẩm (Document) tự quyết định cấu trúc của chính nó. Document số 1 có trường `RAM`, Document số 2 hoàn toàn không cần có trường `RAM`. Bỏ qua hoàn toàn giới hạn của `ALTER TABLE`.
 
 MongoDB was engineered to resolve the **Object-Relational Impedance Mismatch** and scale massively across distributed cloud environments.
 In Object-Oriented Programming (Java/Node), data is intrinsically hierarchical and nested (An `Order` object contains an array of `Items`, which contains an array of `Tags`). Saving this deeply nested object into a Relational SQL database requires disassembling it, executing 3 distinct `INSERT` statements across 3 tables, and setting up Foreign Keys. Reconstructing it requires expensive `JOIN` operations.
@@ -72,11 +65,8 @@ MongoDB exists to mirror Application code directly to the Database. You pass the
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-So sánh việc Nâng cấp ứng dụng (Thêm 1 Cột dữ liệu mới vào Database đang có 1 tỷ dòng).
-</details>
+> [!NOTE]- Vietnamese Translation
+> So sánh việc Nâng cấp ứng dụng (Thêm 1 Cột dữ liệu mới vào Database đang có 1 tỷ dòng).
 
 Visualizing Schema Migrations (SQL vs MongoDB).
 
@@ -90,15 +80,10 @@ Visualizing Schema Migrations (SQL vs MongoDB).
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Khởi nghiệp và Prototype (MERN Stack)**: Vì cú pháp gọi DB bằng JavaScript thuần, các đội Node.js dùng Mongo có tốc độ viết code nháp nhanh gấp 3 lần SQL. Không cần lo nghĩ thiết kế Cột, Bảng. Cứ nhét JSON vào là chạy.
-2. **Catalog Sản phẩm Đa hình (E-Commerce)**: Lưu trữ dữ liệu Tivi, Tủ lạnh, Quần áo chung một chỗ. Mỗi loại hàng hóa có các thuộc tính lồng nhau cực kì khác biệt. MongoDB cực kì mạnh mẽ ở khoản này.
-3. **Phân tích Log / Dữ liệu IoT (Internet of Things)**: Máy đo nhiệt độ cứ mỗi 1 giây gửi một cục JSON báo cáo trạng thái. Mongo ghi dữ liệu siêu nhanh và cấu trúc JSON lồng nhau giúp lưu cả Mảng Lịch sử đo nhiệt độ vào chung 1 Document cực kỳ tiện lợi.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Khởi nghiệp và Prototype (MERN Stack)**: Vì cú pháp gọi DB bằng JavaScript thuần, các đội Node.js dùng Mongo có tốc độ viết code nháp nhanh gấp 3 lần SQL. Không cần lo nghĩ thiết kế Cột, Bảng. Cứ nhét JSON vào là chạy.
+> 2. **Catalog Sản phẩm Đa hình (E-Commerce)**: Lưu trữ dữ liệu Tivi, Tủ lạnh, Quần áo chung một chỗ. Mỗi loại hàng hóa có các thuộc tính lồng nhau cực kì khác biệt. MongoDB cực kì mạnh mẽ ở khoản này.
+> 3. **Phân tích Log / Dữ liệu IoT (Internet of Things)**: Máy đo nhiệt độ cứ mỗi 1 giây gửi một cục JSON báo cáo trạng thái. Mongo ghi dữ liệu siêu nhanh và cấu trúc JSON lồng nhau giúp lưu cả Mảng Lịch sử đo nhiệt độ vào chung 1 Document cực kỳ tiện lợi.
 
 1. **Rapid Prototyping & Startups (MEAN/MERN Stack)**: The canonical use case. Startups pivot constantly; their data schemas change weekly. Running SQL migrations every 3 days is agonizing. MongoDB allows developers to ship MVPs rapidly. Because the entire stack (React $\rightarrow$ Node $\rightarrow$ Mongo) uses JavaScript/JSON end-to-end, the mental friction is zero.
 2. **Polymorphic Product Catalogs**: E-Commerce platforms. A shoe has `size` and `color`. A laptop has `cpu_cores`, `ram`, and `gpu_teraflops`. Modeling this in SQL requires complex Anti-Patterns (EAV Pattern) or massive Sparse Tables filled with NULLs. MongoDB handles polymorphic structures natively.
@@ -110,29 +95,19 @@ Visualizing Schema Migrations (SQL vs MongoDB).
 
 ### Best Practices
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Khử chuẩn hóa (Denormalization)**: Đừng mang tư duy SQL sang MongoDB. Trong SQL, bạn tạo bảng `User` và bảng `Address` rồi nối lại bằng `User_ID`. Trong Mongo, hãy NHÉT LUÔN mảng `Address` vào làm 1 trường bên trong `User`. Mongo khuyến khích gom mọi thứ cần thiết vào chung 1 cục JSON để khi đọc chỉ tốn ĐÚNG 1 LẦN đọc ổ cứng.
-2. **Bảo vệ bằng Mongoose (Node.js)**: Vì Mongo cho phép lưu "Rác" (bạn có thể lưu tuổi là chữ "Mười"), nó cực kỳ nguy hiểm. Ở tầng Node.js, BẮT BUỘC phải dùng thư viện như `Mongoose` hoặc `Zod` để ép kiểu dữ liệu chặt chẽ TRƯỚC KHI đẩy vào MongoDB.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Khử chuẩn hóa (Denormalization)**: Đừng mang tư duy SQL sang MongoDB. Trong SQL, bạn tạo bảng `User` và bảng `Address` rồi nối lại bằng `User_ID`. Trong Mongo, hãy NHÉT LUÔN mảng `Address` vào làm 1 trường bên trong `User`. Mongo khuyến khích gom mọi thứ cần thiết vào chung 1 cục JSON để khi đọc chỉ tốn ĐÚNG 1 LẦN đọc ổ cứng.
+> 2. **Bảo vệ bằng Mongoose (Node.js)**: Vì Mongo cho phép lưu "Rác" (bạn có thể lưu tuổi là chữ "Mười"), nó cực kỳ nguy hiểm. Ở tầng Node.js, BẮT BUỘC phải dùng thư viện như `Mongoose` hoặc `Zod` để ép kiểu dữ liệu chặt chẽ TRƯỚC KHI đẩy vào MongoDB.
 
 1. **Embrace Denormalization (Embed over Reference)**: The most fatal mistake developers make is treating MongoDB like a Relational DB. If an `Order` has 5 `Items`, do NOT create an `Orders` collection and an `Items` collection and reference them via ObjectIds. MongoDB lacks robust `JOIN` optimization. **Rule**: Embed the `Items` as an Array directly *inside* the `Order` document. If data is read together, it must be stored together on disk.
 2. **Enforce Schema at the Application Layer (Mongoose)**: MongoDB's greatest strength (Schema-less flexibility) is also its greatest danger. Without constraints, a typo in your API can accidentally save `{ gae: 25 }` instead of `{ age: 25 }`, corrupting the database silently. **Rule**: Always enforce a rigid Schema at the Application Level. In Node.js ecosystems, this is non-negotiable. Utilize **Mongoose** (an ODM - Object Data Modeling library) to mathematically validate types, `required` fields, and `unique` constraints before the JSON payload ever touches the raw Database Driver.
 
 ### Common Pitfalls
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Giới hạn 16MB (Sát thủ ngầm)**: Một Document của Mongo có giới hạn cứng là 16 Megabytes. Nếu bạn thiết kế App Nhắn tin, và bạn nhét TẤT CẢ tin nhắn của phòng Chat vào 1 cái mảng `messages: []` bên trong Document `Room`. Sau vài tháng trò chuyện, mảng đó phình to vượt quá 16MB. Toàn bộ tính năng Chat sẽ sập ngay lập tức và không thể lưu thêm tin nhắn.
-   - *Luật*: Không bao giờ Embed (Nhét) mảng dữ liệu có khả năng phình to vô hạn vào bên trong 1 Document. Với mảng vô hạn (như Comment, Tin nhắn), bắt buộc phải tách ra thành Collection mới.
-2. **Không hỗ trợ Giao dịch chặt chẽ (ACID)**: Dù MongoDB bản mới đã hỗ trợ ACID Transactions, nhưng nó chạy khá chậm và phức tạp. Tuyệt đối KHÔNG DÙNG MongoDB làm cơ sở dữ liệu lõi cho Ngân hàng, Kế toán - nơi liên quan đến tiền bạc.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Giới hạn 16MB (Sát thủ ngầm)**: Một Document của Mongo có giới hạn cứng là 16 Megabytes. Nếu bạn thiết kế App Nhắn tin, và bạn nhét TẤT CẢ tin nhắn của phòng Chat vào 1 cái mảng `messages: []` bên trong Document `Room`. Sau vài tháng trò chuyện, mảng đó phình to vượt quá 16MB. Toàn bộ tính năng Chat sẽ sập ngay lập tức và không thể lưu thêm tin nhắn.
+>    - *Luật*: Không bao giờ Embed (Nhét) mảng dữ liệu có khả năng phình to vô hạn vào bên trong 1 Document. Với mảng vô hạn (như Comment, Tin nhắn), bắt buộc phải tách ra thành Collection mới.
+> 2. **Không hỗ trợ Giao dịch chặt chẽ (ACID)**: Dù MongoDB bản mới đã hỗ trợ ACID Transactions, nhưng nó chạy khá chậm và phức tạp. Tuyệt đối KHÔNG DÙNG MongoDB làm cơ sở dữ liệu lõi cho Ngân hàng, Kế toán - nơi liên quan đến tiền bạc.
 
 1. **The 16MB Document Limit & Unbounded Arrays**: The most notorious architectural failure in MongoDB. A single BSON Document cannot exceed 16MB. If you design a Blog system and embed all Comments inside the `Post` document (`comments: [{...}, {...}]`), a viral post with 50,000 comments will hit the 16MB limit, causing the Database to fatally reject all further inserts. **Rule**: Understand the Bounded vs. Unbounded Relationship. Embed *Bounded* data (e.g., a User has max 5 Addresses). Reference *Unbounded* data (e.g., a Post has infinite Comments; Comments MUST go into a separate collection).
 2. **Ignoring Data Duplication Anomalies**: When you denormalize (embed) a User's `fullName` directly into 10,000 of their `Order` documents for faster read speed, what happens when the User legally changes their name? You are forced to execute a massive write operation to locate and update those 10,000 disparate documents. If the server crashes halfway through, you have massive data inconsistency. **Rule**: Do not use MongoDB for Financial Ledgers or systems where strict, single-source-of-truth normalization is legally required.
@@ -141,11 +116,8 @@ Visualizing Schema Migrations (SQL vs MongoDB).
 
 ## Layer 6: Cheatsheet
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-Tổng hợp cách sử dụng MongoDB thông qua thư viện Mongoose (Node.js).
-</details>
+> [!NOTE]- Vietnamese Translation
+> Tổng hợp cách sử dụng MongoDB thông qua thư viện Mongoose (Node.js).
 
 ### Mongoose Schema Definition (Node.js)
 MongoDB is schema-less, so we enforce the rules in code.
@@ -250,5 +222,5 @@ const analyzeUsers = async () => {
 
 ## Related Topics
 
-- MongoDB is the "M" in the widely used MERN stack, alongside **[Node.js / Express](../backend/nodejs-express.md)** and **[React](../frontend/react.md)**.
-- If your data has strict relationships and you need ACID guarantees, use **[PostgreSQL](./postgresql.md)** instead.
+- MongoDB is the "M" in the widely used MERN stack, alongside **[[nodejs-express|Node.js / Express]]** and **[[react]]**.
+- If your data has strict relationships and you need ACID guarantees, use **[[postgresql]]** instead.

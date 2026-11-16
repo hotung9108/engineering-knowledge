@@ -1,12 +1,25 @@
+---
+title: "05 - Multi-Cloud & Hybrid Cloud"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 05-multi-cloud/05-multi-cloud-overview
+aliases:
+  - 05-multi-cloud-overview
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # 05 - Multi-Cloud & Hybrid Cloud
 
 > *"Don't put all your eggs in one basket, unless the cost of two baskets bankrupts you."*
 
 This section explores the realities, benefits, and severe challenges of operating across multiple cloud providers (AWS, Azure, GCP) or mixing Cloud with On-Premise data centers.
 
-## 📂 Contents
+## Contents
 
-### 1. [Multi-Cloud Strategies](./multi-cloud-strategies.md)
+### 1. [[multi-cloud-strategies|Multi-Cloud Strategies]]
 The holy grail of vendor independence, or a massive architectural anti-pattern?
 - The Vendor Lock-in debate
 - Polycloud (Best-of-Breed) vs. Multi-Cloud (Portability)
@@ -21,7 +34,7 @@ Connecting your private corporate data center to the public cloud.
 
 ---
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 By the end of this section, you will be able to:
 1. Articulate the massive trade-offs between "Cloud-Agnostic" architectures and "Cloud-Native" architectures.

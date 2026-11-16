@@ -1,12 +1,20 @@
+---
+title: "SQS, SNS & EventBridge (Messaging)"
+date: 2026-11-16
+tags:
+  - module/08-cloud-engineering
+  - 02-aws-deep-dive/aws-sqs-sns-eventbridge
+aliases:
+  - aws-sqs-sns-eventbridge
+difficulty: Advanced
+status: Evergreen
+module: "08-cloud-engineering"
+---
+
 # SQS, SNS & EventBridge (Messaging)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Chìa khóa để xây dựng các hệ thống Microservices không bao giờ sập. Tìm hiểu cách chia cắt hệ thống (Decoupling) bằng Hàng đợi SQS, phát thanh tin nhắn bằng SNS (Pub/Sub) và định tuyến sự kiện thông minh với EventBridge.
-
-</details>
 
 > **Summary**: The key to building indestructible Microservices. Learn how to decouple monolithic systems using SQS Queues, broadcast messages with SNS (Pub/Sub), and intelligently route events using EventBridge.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-- **Kiến trúc đồng bộ (Tồi)**: Khách hàng gọi món (Gửi API). Thu ngân hét vào bếp "Làm 1 burger". Thu ngân BẮT BUỘC phải đứng đợi đầu bếp làm xong (3 phút). Trong 3 phút đó, không khách nào khác được gọi món. Nếu đầu bếp lăn ra xỉu, thu ngân cũng báo lỗi với khách.
-- **SQS (Hàng đợi - Queue)**: Thu ngân ghi món ăn ra một tờ giấy (Message), ghim nó lên "Bảng Đợi" (SQS Queue), rồi lập tức quay lại phục vụ khách tiếp theo. Đầu bếp cứ rảnh lúc nào thì ra Bảng Đợi xé 1 tờ giấy xuống làm. Nếu đầu bếp xỉu, giấy vẫn nằm an toàn trên Bảng Đợi. Khi có đầu bếp mới, họ lại tiếp tục làm. Hệ thống không bao giờ mất đơn hàng!
-- **SNS (Phát thanh - Pub/Sub)**: Giống như một cái loa phát thanh. Khi Sếp nói "Có lương rồi" vào mic (Publisher), ngay lập tức TẤT CẢ nhân viên đăng ký kênh đó (Subscribers) đều nhận được tin báo cùng một lúc (Gửi Email, Gửi SMS, Gửi cho SQS).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> - **Kiến trúc đồng bộ (Tồi)**: Khách hàng gọi món (Gửi API). Thu ngân hét vào bếp "Làm 1 burger". Thu ngân BẮT BUỘC phải đứng đợi đầu bếp làm xong (3 phút). Trong 3 phút đó, không khách nào khác được gọi món. Nếu đầu bếp lăn ra xỉu, thu ngân cũng báo lỗi với khách.
+> - **SQS (Hàng đợi - Queue)**: Thu ngân ghi món ăn ra một tờ giấy (Message), ghim nó lên "Bảng Đợi" (SQS Queue), rồi lập tức quay lại phục vụ khách tiếp theo. Đầu bếp cứ rảnh lúc nào thì ra Bảng Đợi xé 1 tờ giấy xuống làm. Nếu đầu bếp xỉu, giấy vẫn nằm an toàn trên Bảng Đợi. Khi có đầu bếp mới, họ lại tiếp tục làm. Hệ thống không bao giờ mất đơn hàng!
+> - **SNS (Phát thanh - Pub/Sub)**: Giống như một cái loa phát thanh. Khi Sếp nói "Có lương rồi" vào mic (Publisher), ngay lập tức TẤT CẢ nhân viên đăng ký kênh đó (Subscribers) đều nhận được tin báo cùng một lúc (Gửi Email, Gửi SMS, Gửi cho SQS).
 
 - **Synchronous Architecture (Bad)**: A customer places an order (API Call). The Cashier turns to the Chef and says "Make 1 burger". The Cashier MUST stand there and wait for 3 minutes until the burger is done. During that time, no other customer can order. If the Chef faints, the Cashier also crashes and drops the order.
 - **SQS (Queueing)**: The Cashier writes the order on a sticky note (Message), slaps it onto an Order Board (SQS Queue), and immediately turns around to serve the next customer. The Chef looks at the Order Board, pulls down one sticky note at a time, and cooks at their own pace. If the Chef faints, the sticky notes remain perfectly safe on the board. When a new Chef arrives, they just resume pulling tickets. No order is ever lost!
@@ -32,16 +35,11 @@
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Đây là bộ 3 dịch vụ tích hợp (Integration) giúp các phần mềm tách rời nhau (Decoupled).
-1. **Amazon SQS (Simple Queue Service)**: Dịch vụ Hàng đợi. Máy gửi (Producer) ném tin nhắn vào SQS. Máy nhận (Consumer) liên tục hỏi SQS "Có tin nào không?" (Polling) để lấy về xử lý. Mô hình **1-to-1** (1 tin nhắn chỉ do 1 người xử lý).
-2. **Amazon SNS (Simple Notification Service)**: Dịch vụ Phát thanh (Pub/Sub). Bạn gửi 1 tin vào SNS Topic. SNS sẽ chủ động "Đẩy" (Push) tin nhắn đó cho TẤT CẢ những ai đã đăng ký (Email, SMS, Lambda, SQS). Mô hình **1-to-Many**.
-3. **Amazon EventBridge**: Phiên bản nâng cấp cực xịn của SNS. Nó nhận sự kiện từ khắp nơi trên AWS (VD: "Có EC2 vừa bị sập"), dùng các "Quy tắc lọc" (Rules) cực kỳ thông minh để quyết định xem nên gửi sự kiện đó cho ai.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Đây là bộ 3 dịch vụ tích hợp (Integration) giúp các phần mềm tách rời nhau (Decoupled).
+> 1. **Amazon SQS (Simple Queue Service)**: Dịch vụ Hàng đợi. Máy gửi (Producer) ném tin nhắn vào SQS. Máy nhận (Consumer) liên tục hỏi SQS "Có tin nào không?" (Polling) để lấy về xử lý. Mô hình **1-to-1** (1 tin nhắn chỉ do 1 người xử lý).
+> 2. **Amazon SNS (Simple Notification Service)**: Dịch vụ Phát thanh (Pub/Sub). Bạn gửi 1 tin vào SNS Topic. SNS sẽ chủ động "Đẩy" (Push) tin nhắn đó cho TẤT CẢ những ai đã đăng ký (Email, SMS, Lambda, SQS). Mô hình **1-to-Many**.
+> 3. **Amazon EventBridge**: Phiên bản nâng cấp cực xịn của SNS. Nó nhận sự kiện từ khắp nơi trên AWS (VD: "Có EC2 vừa bị sập"), dùng các "Quy tắc lọc" (Rules) cực kỳ thông minh để quyết định xem nên gửi sự kiện đó cho ai.
 
 These are the holy trinity of Application Integration on AWS, heavily used to decouple Microservices.
 1. **Amazon SQS (Simple Queue Service)**: A Pull-based message queue. Producers throw messages into the queue. Consumers constantly poll (ask) the queue for messages, process them, and delete them. It is a **1-to-1** model (A message is processed by exactly one consumer).
@@ -52,16 +50,11 @@ These are the holy trinity of Application Integration on AWS, heavily used to de
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Trong hệ thống nguyên khối (Monolith), các hàm gọi trực tiếp lẫn nhau. Nếu hàm Gửi Email bị lỗi, cả chức năng Thanh toán Đơn hàng cũng bị lỗi theo (Chết chùm - Tightly Coupled).
-Các kỹ sư muốn tách Hệ thống Thanh toán và Hệ thống Gửi Email ra. Làm sao để chúng nói chuyện?
-- Cắm trực tiếp API? (Sai! Nếu máy Email sập, API sẽ Timeout và rớt đơn).
-- Dùng SQS? (Chuẩn!). Hệ thống Thanh toán chỉ cần ném tờ giấy "Gửi email cho ID 123" vào SQS rồi kết thúc giao dịch thành công. Hệ thống Email cứ tà tà lấy giấy từ SQS ra để gửi. Dù hệ thống Email có chết 3 tiếng, lúc sống lại nó vẫn gửi bù được (Tin nhắn giữ trong SQS tối đa 14 ngày). **Đây gọi là Decoupling (Tách rời).**
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Trong hệ thống nguyên khối (Monolith), các hàm gọi trực tiếp lẫn nhau. Nếu hàm Gửi Email bị lỗi, cả chức năng Thanh toán Đơn hàng cũng bị lỗi theo (Chết chùm - Tightly Coupled).
+> Các kỹ sư muốn tách Hệ thống Thanh toán và Hệ thống Gửi Email ra. Làm sao để chúng nói chuyện?
+> - Cắm trực tiếp API? (Sai! Nếu máy Email sập, API sẽ Timeout và rớt đơn).
+> - Dùng SQS? (Chuẩn!). Hệ thống Thanh toán chỉ cần ném tờ giấy "Gửi email cho ID 123" vào SQS rồi kết thúc giao dịch thành công. Hệ thống Email cứ tà tà lấy giấy từ SQS ra để gửi. Dù hệ thống Email có chết 3 tiếng, lúc sống lại nó vẫn gửi bù được (Tin nhắn giữ trong SQS tối đa 14 ngày). **Đây gọi là Decoupling (Tách rời).**
 
 In monolithic systems, functions call each other synchronously. If the `SendEmail()` function crashes, the entire `CheckoutOrder()` process fails and rolls back (Tightly Coupled).
 Engineers wanted to separate the Order Service from the Email Service. How do they communicate?
@@ -72,16 +65,11 @@ Engineers wanted to separate the Order Service from the Email Service. How do th
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**SQS Standard vs SQS FIFO**
-AWS cung cấp 2 loại hàng đợi SQS:
-1. **SQS Standard**: Nhanh vô đối (không giới hạn số lượng). Nhưng có 2 nhược điểm: Thứ tự tin nhắn có thể bị xáo trộn (Gửi 1-2-3, nhận 2-1-3), và đôi khi 1 tin nhắn bị gửi trùng 2 lần (At-least-once delivery).
-2. **SQS FIFO (First-In-First-Out)**: Rất khắt khe. Tin nhắn vào trước CHẮC CHẮN ra trước (Gửi 1-2-3, nhận đúng 1-2-3). Đảm bảo 100% không bao giờ trùng lặp (Exactly-once). Đổi lại, tốc độ bị giới hạn (khoảng 3,000 tin/giây) và đắt hơn.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **SQS Standard vs SQS FIFO**
+> AWS cung cấp 2 loại hàng đợi SQS:
+> 1. **SQS Standard**: Nhanh vô đối (không giới hạn số lượng). Nhưng có 2 nhược điểm: Thứ tự tin nhắn có thể bị xáo trộn (Gửi 1-2-3, nhận 2-1-3), và đôi khi 1 tin nhắn bị gửi trùng 2 lần (At-least-once delivery).
+> 2. **SQS FIFO (First-In-First-Out)**: Rất khắt khe. Tin nhắn vào trước CHẮC CHẮN ra trước (Gửi 1-2-3, nhận đúng 1-2-3). Đảm bảo 100% không bao giờ trùng lặp (Exactly-once). Đổi lại, tốc độ bị giới hạn (khoảng 3,000 tin/giây) và đắt hơn.
 
 ### Queue Types: SQS Standard vs. SQS FIFO
 
@@ -93,18 +81,13 @@ AWS provides two types of SQS Queues based on your exact business needs:
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Worker Queues (SQS + EC2 Auto Scaling)**: Một hàng đợi chứa 100,000 tin nhắn (đơn hàng cần xử lý). Gắn CloudWatch để theo dõi. Nếu hàng đợi dài ra, tự động gọi thêm EC2 Worker để phụ làm. Hàng đợi ngắn lại thì tắt bớt EC2.
-2. **Mô hình Fan-out (SNS + SQS)**: Khách hàng mua hàng xong. Thay vì bắt hệ thống thanh toán gọi 3 cái API khác nhau, nó chỉ cần bắn 1 tin lên **SNS Topic**. Topic này tự động nhân bản tin nhắn đó ra, ném vào **3 cái SQS Queues khác nhau**: 1 cho team Kho bãi, 1 cho team Email, 1 cho team Kế toán. Các team tự đi mà xử lý song song.
-3. **Event-Driven Security (EventBridge)**: Cấu hình EventBridge: "Nếu phát hiện ai đó đăng nhập Root User, ngay lập tức kích hoạt Lambda function khóa tài khoản và bắn tin nhắn Slack cho Giám đốc".
-
-**Không nên làm (Anti-patterns):**
-- **Dùng SQS để truyền dữ liệu lớn**: SQS giới hạn tin nhắn tối đa 256KB! Nó chỉ dùng để gửi "Lệnh" hoặc "Siêu dữ liệu". Nếu bạn muốn gửi 1 cái video 50MB qua SQS? Hãy đẩy video vào S3, rồi lấy cái URL của video đó gửi qua SQS.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Worker Queues (SQS + EC2 Auto Scaling)**: Một hàng đợi chứa 100,000 tin nhắn (đơn hàng cần xử lý). Gắn CloudWatch để theo dõi. Nếu hàng đợi dài ra, tự động gọi thêm EC2 Worker để phụ làm. Hàng đợi ngắn lại thì tắt bớt EC2.
+> 2. **Mô hình Fan-out (SNS + SQS)**: Khách hàng mua hàng xong. Thay vì bắt hệ thống thanh toán gọi 3 cái API khác nhau, nó chỉ cần bắn 1 tin lên **SNS Topic**. Topic này tự động nhân bản tin nhắn đó ra, ném vào **3 cái SQS Queues khác nhau**: 1 cho team Kho bãi, 1 cho team Email, 1 cho team Kế toán. Các team tự đi mà xử lý song song.
+> 3. **Event-Driven Security (EventBridge)**: Cấu hình EventBridge: "Nếu phát hiện ai đó đăng nhập Root User, ngay lập tức kích hoạt Lambda function khóa tài khoản và bắn tin nhắn Slack cho Giám đốc".
+>
+> **Không nên làm (Anti-patterns):**
+> - **Dùng SQS để truyền dữ liệu lớn**: SQS giới hạn tin nhắn tối đa 256KB! Nó chỉ dùng để gửi "Lệnh" hoặc "Siêu dữ liệu". Nếu bạn muốn gửi 1 cái video 50MB qua SQS? Hãy đẩy video vào S3, rồi lấy cái URL của video đó gửi qua SQS.
 
 1. **Worker Queues (SQS + Auto Scaling)**: A queue is filled with 100,000 background tasks. You configure an EC2 Auto Scaling Group metric based on the `ApproximateNumberOfMessagesVisible`. As the queue grows, AWS automatically spins up more EC2 instances to drain the queue faster.
 2. **The Fan-Out Pattern (SNS -> Multiple SQS)**: A user purchases an item. The Order Service publishes exactly ONE message to an **SNS Topic**. This Topic pushes a clone of the message into **3 separate SQS Queues**: one for the Inventory team, one for the Shipping team, and one for the Email team. Each microservice team processes the queue at their own pace, totally isolated from the others.
@@ -117,20 +100,15 @@ AWS provides two types of SQS Queues based on your exact business needs:
 
 ## Layer 5: Deep Practice
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-**1. Dead Letter Queue (DLQ) - Bãi rác tái chế**
-Điều gì xảy ra nếu code trong Consumer bị lỗi (Ví dụ: Thiếu thư viện), nó lấy tin nhắn từ SQS, xử lý lỗi, trả lại SQS, rồi lại lấy, lại lỗi... Tạo ra một vòng lặp vô hạn đốt cháy CPU.
-*Giải pháp*: Luôn luôn cấu hình **DLQ**. Quy định: "Nếu 1 tin nhắn xử lý thất bại quá 3 lần, tự động vứt nó sang thùng rác DLQ". Ứng dụng sẽ tiếp tục chạy tin nhắn khác. Cuối tuần, Kỹ sư mở DLQ ra xem tại sao tin nhắn đó bị lỗi và sửa code.
-
-**2. Visibility Timeout (Thời gian tàng hình)**
-Khi EC2 kéo 1 tờ giấy (tin nhắn) khỏi SQS, tờ giấy đó KHÔNG bị xóa ngay. Nó bị làm "tàng hình" (Visibility Timeout) trong 30 giây để các EC2 khác không nhìn thấy. 
-- Nếu trong 30s đó, EC2 xử lý xong, nó báo SQS: "Đã làm xong, xóa giấy đi".
-- Nếu EC2 bị sập đột ngột? Sau 30s, tờ giấy tự động hiện hình lại trên SQS để EC2 khác lấy làm. Tuyệt đối không mất việc!
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> **1. Dead Letter Queue (DLQ) - Bãi rác tái chế**
+> Điều gì xảy ra nếu code trong Consumer bị lỗi (Ví dụ: Thiếu thư viện), nó lấy tin nhắn từ SQS, xử lý lỗi, trả lại SQS, rồi lại lấy, lại lỗi... Tạo ra một vòng lặp vô hạn đốt cháy CPU.
+> *Giải pháp*: Luôn luôn cấu hình **DLQ**. Quy định: "Nếu 1 tin nhắn xử lý thất bại quá 3 lần, tự động vứt nó sang thùng rác DLQ". Ứng dụng sẽ tiếp tục chạy tin nhắn khác. Cuối tuần, Kỹ sư mở DLQ ra xem tại sao tin nhắn đó bị lỗi và sửa code.
+>
+> **2. Visibility Timeout (Thời gian tàng hình)**
+> Khi EC2 kéo 1 tờ giấy (tin nhắn) khỏi SQS, tờ giấy đó KHÔNG bị xóa ngay. Nó bị làm "tàng hình" (Visibility Timeout) trong 30 giây để các EC2 khác không nhìn thấy. 
+> - Nếu trong 30s đó, EC2 xử lý xong, nó báo SQS: "Đã làm xong, xóa giấy đi".
+> - Nếu EC2 bị sập đột ngột? Sau 30s, tờ giấy tự động hiện hình lại trên SQS để EC2 khác lấy làm. Tuyệt đối không mất việc!
 
 ### 1. Dead Letter Queues (DLQ) - The Safety Net
 What happens if a Consumer receives a message, but there is a bug in the code (e.g., a `NullPointerException`), so it crashes? The message goes back to SQS. The Consumer pulls it again, crashes again. This is an infinite loop that burns CPU and blocks the queue ("Poison Pill").
@@ -145,13 +123,8 @@ When an EC2 Consumer pulls a message from SQS, the message is NOT deleted. It is
 
 ## Layer 6: Code Templates & Integration
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Dưới đây là một đoạn mã Terraform cực chuẩn để thiết lập mô hình **Fan-Out**. Khởi tạo một SNS Topic (Cái loa), tạo 2 SQS Queue (Người nghe), và nối chúng lại với nhau (Subscribe).
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Dưới đây là một đoạn mã Terraform cực chuẩn để thiết lập mô hình **Fan-Out**. Khởi tạo một SNS Topic (Cái loa), tạo 2 SQS Queue (Người nghe), và nối chúng lại với nhau (Subscribe).
 
 ### The Fan-Out Architecture (Terraform)
 
@@ -193,6 +166,6 @@ resource "aws_sns_topic_subscription" "shipping_sub" {
 
 ## Related Topics
 
-- [AWS Lambda](./aws-lambda.md) — The most common Serverless consumer that reads from SQS automatically.
-- [AWS EC2](./aws-ec2.md) — EC2 instances in an Auto Scaling Group reading from SQS is a classic decoupled architecture.
-- [Event-Driven Architectures](../04-serverless/event-driven-architectures.md) — Expanding further on how these 3 services define modern serverless design.
+- [[aws-lambda]] — The most common Serverless consumer that reads from SQS automatically.
+- [[aws-ec2]] — EC2 instances in an Auto Scaling Group reading from SQS is a classic decoupled architecture.
+- [[event-driven-architectures|Event-Driven Architectures]] — Expanding further on how these 3 services define modern serverless design.

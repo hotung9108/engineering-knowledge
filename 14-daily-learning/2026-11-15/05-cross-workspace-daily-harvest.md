@@ -15,14 +15,9 @@ module: "14-daily-learning"
 > [!NOTE]
 > **Automated Synthesis from Antigravity Brain**: Analyzed **14 verified engineering sessions** executed strictly between `00:00:00` and `23:59:59` on `2026-11-15` across all machine workspaces.
 
-<details>
-<summary>Vietnamese Translation — Executive Summary</summary>
-<br>
-
-Hôm nay hệ sinh thái Antigravity đã đồng hành cùng kỹ sư trên **5 dự án trọng điểm**.
-Mọi thay đổi kiến trúc, lệnh kiểm thử, và tài liệu thiết kế đều được đối soát và chuẩn hóa tự động vào kho tri thức.
-
-</details>
+> [!NOTE]- Vietnamese Translation — Executive Summary
+> Hôm nay hệ sinh thái Antigravity đã đồng hành cùng kỹ sư trên **5 dự án trọng điểm**.
+> Mọi thay đổi kiến trúc, lệnh kiểm thử, và tài liệu thiết kế đều được đối soát và chuẩn hóa tự động vào kho tri thức.
 
 ---
 

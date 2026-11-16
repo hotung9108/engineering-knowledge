@@ -1,12 +1,20 @@
+---
+title: "Failover"
+date: 2026-11-16
+tags:
+  - module/02-concepts
+  - availability/failover
+aliases:
+  - failover
+difficulty: Intermediate
+status: Evergreen
+module: "02-concepts"
+---
+
 # Failover
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
+> [!NOTE]- Vietnamese Translation
 > **Tóm tắt**: Chữ "Fail" nghĩa là lỗi, "Over" là chuyển giao. **Failover (Chuyển đổi dự phòng)** là hành động tự động hoặc thủ công chuyển luồng truy cập của khách hàng từ một máy chủ (hoặc hệ thống) ĐANG CHẾT sang một máy chủ DỰ PHÒNG đang sống. Nó giống như việc cầu thủ đá chính bị gãy chân, huấn luyện viên lập tức đưa cầu thủ dự bị vào sân đá thay để trận đấu không bị hủy. Để làm được Failover, bạn bắt buộc phải có máy chủ dự phòng (Redundancy) và phải có cơ chế **Heartbeat (Nhịp tim)** để biết chính xác khi nào máy chủ chính bị chết.
-
-</details>
 
 > **Summary**: Redundancy (having backup hardware) is useless if the system cannot automatically route traffic to it during an outage. **Failover** is the active operational mechanism within High Availability that executes the transition. When a Primary node (Active) suffers a critical fault, the Failover process detects the failure—usually via a missed TCP/UDP Heartbeat—and aggressively re-routes all incoming network traffic and systemic responsibilities to the Secondary node (Passive/Standby). The goal of Failover is to execute this transfer so rapidly that the end-user experiences nothing more than a momentary spike in latency, completely masking the catastrophic hardware failure underneath.
 
@@ -14,15 +22,10 @@
 
 ## ELI5 (Explain Like I'm 5)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hãy tưởng tượng một chiếc máy bay có 2 Phi công: Cơ trưởng (Chính) và Cơ phó (Dự phòng).
-1. **Không có Failover**: Cơ trưởng đang lái máy bay thì bị đột quỵ ngất xỉu. Cơ phó ngồi bên cạnh nhưng không biết lái (hoặc không được quyền cầm cần lái). Máy bay rơi tự do. (Hệ thống sập).
-2. **Có Failover**: Cơ trưởng ngất xỉu. Bàn tay ông ấy buông khỏi cần gạt (Mất Heartbeat). Ngay lập tức, màn hình máy tính của Cơ phó hiện dòng chữ màu đỏ: "BẠN ĐÃ NẮM QUYỀN ĐIỀU KHIỂN". Cơ phó lập tức cầm cần lái kéo máy bay bay thẳng lên. Hành khách ngồi phía sau chỉ thấy máy bay hơi rung lắc một chút rồi lại êm ru, không ai biết ông Cơ trưởng vừa đột quỵ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hãy tưởng tượng một chiếc máy bay có 2 Phi công: Cơ trưởng (Chính) và Cơ phó (Dự phòng).
+> 1. **Không có Failover**: Cơ trưởng đang lái máy bay thì bị đột quỵ ngất xỉu. Cơ phó ngồi bên cạnh nhưng không biết lái (hoặc không được quyền cầm cần lái). Máy bay rơi tự do. (Hệ thống sập).
+> 2. **Có Failover**: Cơ trưởng ngất xỉu. Bàn tay ông ấy buông khỏi cần gạt (Mất Heartbeat). Ngay lập tức, màn hình máy tính của Cơ phó hiện dòng chữ màu đỏ: "BẠN ĐÃ NẮM QUYỀN ĐIỀU KHIỂN". Cơ phó lập tức cầm cần lái kéo máy bay bay thẳng lên. Hành khách ngồi phía sau chỉ thấy máy bay hơi rung lắc một chút rồi lại êm ru, không ai biết ông Cơ trưởng vừa đột quỵ.
 
 Imagine a Live TV News Broadcast.
 1. **No Failover**: The Main Anchor is reading the news. Her microphone suddenly breaks. The screen goes completely silent. Millions of viewers change the channel. The broadcast is ruined.
@@ -32,19 +35,14 @@ Imagine a Live TV News Broadcast.
 
 ## Layer 1: What is it? (What)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Hệ thống Failover được chia thành 2 mô hình chính:
-1. **Active - Passive (Chính - Phụ)**: Máy Chính (Active) gánh 100% người dùng. Máy Phụ (Passive) nổ máy sẵn, đồng bộ dữ liệu liên tục nhưng CHỈ NGỒI CHƠI, không phục vụ ai cả. Khi máy Chính chết, máy Phụ mới nhảy lên làm Máy Chính.
-   - *Ưu điểm*: Code rất dễ, không bao giờ lo dữ liệu bị xung đột.
-   - *Nhược điểm*: Rất phí tiền. Bạn mua cái Server 10.000$ chỉ để nó ngồi chơi.
-2. **Active - Active (Chính - Chính)**: Cả 2 máy đều mở cửa đón khách (Ví dụ 50% - 50%). Khi 1 máy chết, Load Balancer tự động dồn 100% khách sang máy còn sống.
-   - *Ưu điểm*: Tận dụng tối đa 100% tiền mua Server.
-   - *Nhược điểm*: Code cực khó (Làm sao để 2 máy tính cách nhau 50km cùng sửa 1 dòng Database mà không bị ghi đè lên nhau?). Thường chỉ dùng cho Web Server (Stateless), hiếm khi dùng cho Database.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Hệ thống Failover được chia thành 2 mô hình chính:
+> 1. **Active - Passive (Chính - Phụ)**: Máy Chính (Active) gánh 100% người dùng. Máy Phụ (Passive) nổ máy sẵn, đồng bộ dữ liệu liên tục nhưng CHỈ NGỒI CHƠI, không phục vụ ai cả. Khi máy Chính chết, máy Phụ mới nhảy lên làm Máy Chính.
+>    - *Ưu điểm*: Code rất dễ, không bao giờ lo dữ liệu bị xung đột.
+>    - *Nhược điểm*: Rất phí tiền. Bạn mua cái Server 10.000$ chỉ để nó ngồi chơi.
+> 2. **Active - Active (Chính - Chính)**: Cả 2 máy đều mở cửa đón khách (Ví dụ 50% - 50%). Khi 1 máy chết, Load Balancer tự động dồn 100% khách sang máy còn sống.
+>    - *Ưu điểm*: Tận dụng tối đa 100% tiền mua Server.
+>    - *Nhược điểm*: Code cực khó (Làm sao để 2 máy tính cách nhau 50km cùng sửa 1 dòng Database mà không bị ghi đè lên nhau?). Thường chỉ dùng cho Web Server (Stateless), hiếm khi dùng cho Database.
 
 Failover topologies are broadly categorized into two architectural paradigms:
 1. **Active-Passive (Standby) Failover**: Only the Primary node actively processes incoming traffic. The Secondary node is fully booted and constantly replicates state from the Primary, but it does not serve requests. It strictly monitors the Primary. If the Primary dies, the Secondary assumes the Primary IP/Role.
@@ -58,20 +56,15 @@ Failover topologies are broadly categorized into two architectural paradigms:
 
 ## Layer 2: Why does it exist? (Why)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-Failover tồn tại để giải quyết bài toán "Thời gian Phục hồi" (RTO - Recovery Time Objective).
-Nếu một máy chủ Database vật lý bốc cháy. Quy trình phục hồi bằng Sức Người (Manual) sẽ là: 
-1. Kỹ sư bị gọi dậy lúc 2h sáng. 
-2. Mở máy tính, dò tìm nguyên nhân. 
-3. Lên Cloud thuê 1 cái máy chủ mới. 
-4. Tải file Backup 500GB từ hôm qua về $\rightarrow$ Tốn 4 tiếng đồng hồ. 
-Công ty mất hàng triệu đô la doanh thu.
-Failover Tự động (Automated Failover) được sinh ra để biến cái quy trình 4 tiếng đồng hồ đó thành... 10 GIÂY. Không cần kỹ sư phải thức dậy. Phần mềm sẽ tự động phát hiện lỗi, tự động trỏ IP sang máy phụ (đã có sẵn data đồng bộ). Công ty vẫn kiếm tiền trong lúc kỹ sư đang ngủ.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> Failover tồn tại để giải quyết bài toán "Thời gian Phục hồi" (RTO - Recovery Time Objective).
+> Nếu một máy chủ Database vật lý bốc cháy. Quy trình phục hồi bằng Sức Người (Manual) sẽ là: 
+> 1. Kỹ sư bị gọi dậy lúc 2h sáng. 
+> 2. Mở máy tính, dò tìm nguyên nhân. 
+> 3. Lên Cloud thuê 1 cái máy chủ mới. 
+> 4. Tải file Backup 500GB từ hôm qua về $\rightarrow$ Tốn 4 tiếng đồng hồ. 
+> Công ty mất hàng triệu đô la doanh thu.
+> Failover Tự động (Automated Failover) được sinh ra để biến cái quy trình 4 tiếng đồng hồ đó thành... 10 GIÂY. Không cần kỹ sư phải thức dậy. Phần mềm sẽ tự động phát hiện lỗi, tự động trỏ IP sang máy phụ (đã có sẵn data đồng bộ). Công ty vẫn kiếm tiền trong lúc kỹ sư đang ngủ.
 
 Failover strictly exists to aggressively minimize the **RTO (Recovery Time Objective)**.
 Consider a manual recovery protocol when a primary PostgreSQL instance kernel panics at 3:00 AM:
@@ -84,11 +77,8 @@ This 4-hour RTO is an unacceptable business catastrophe. Automated Failover tran
 
 ## Layer 3: Without vs. With Comparison (Compare)
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-So sánh hiện tượng khi Máy chủ Web (App Server) bị cúp điện.
-</details>
+> [!NOTE]- Vietnamese Translation
+> So sánh hiện tượng khi Máy chủ Web (App Server) bị cúp điện.
 
 Visualizing an App Server failure behind a Load Balancer.
 
@@ -104,15 +94,10 @@ Visualizing an App Server failure behind a Load Balancer.
 
 ## Layer 4: Common Use Cases
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **DNS Failover (Amazon Route 53)**: Ở cấp độ toàn cầu. Bạn có 2 cụm máy chủ ở VN và Sing. Route 53 sẽ "Ping" cụm VN liên tục. Nếu đứt cáp quang biển làm cụm VN sập, Route 53 sẽ tự động sửa Tên miền `congty.com` trỏ thẳng sang IP của cụm ở Sing. Toàn bộ người dùng tự động được kéo sang Sing.
-2. **Database Failover (Redis Sentinel / Patroni)**: Database rất khó để tự động đổi ngôi. Người ta phải tạo ra các phần mềm đứng trung gian "Giám sát" (Ví dụ Redis Sentinel). Khi Sentinel thấy Redis Master bị chết, nó sẽ ra lệnh cho Redis Slave: "Mày lên làm Master đi", sau đó nó báo cho Code Backend biết: "IP mới của Master là xxx nhé, ghi vào đó đi".
-3. **Floating IP (IP Ảo nổi)**: Một kỹ thuật cực hay của các Load Balancer (HAProxy). Hai máy chủ A và B có 2 IP thực khác nhau. Nhưng chúng dùng chung 1 cái IP Ảo (Ví dụ `10.0.0.99`). Bằng giao thức VRRP, mạng sẽ trỏ IP 99 vào máy A. Nếu máy A chết, máy B lập tức giật lấy cái IP 99 đó. Khách hàng chỉ cần nhớ IP 99, không cần biết máy A hay B đang chạy.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **DNS Failover (Amazon Route 53)**: Ở cấp độ toàn cầu. Bạn có 2 cụm máy chủ ở VN và Sing. Route 53 sẽ "Ping" cụm VN liên tục. Nếu đứt cáp quang biển làm cụm VN sập, Route 53 sẽ tự động sửa Tên miền `congty.com` trỏ thẳng sang IP của cụm ở Sing. Toàn bộ người dùng tự động được kéo sang Sing.
+> 2. **Database Failover (Redis Sentinel / Patroni)**: Database rất khó để tự động đổi ngôi. Người ta phải tạo ra các phần mềm đứng trung gian "Giám sát" (Ví dụ Redis Sentinel). Khi Sentinel thấy Redis Master bị chết, nó sẽ ra lệnh cho Redis Slave: "Mày lên làm Master đi", sau đó nó báo cho Code Backend biết: "IP mới của Master là xxx nhé, ghi vào đó đi".
+> 3. **Floating IP (IP Ảo nổi)**: Một kỹ thuật cực hay của các Load Balancer (HAProxy). Hai máy chủ A và B có 2 IP thực khác nhau. Nhưng chúng dùng chung 1 cái IP Ảo (Ví dụ `10.0.0.99`). Bằng giao thức VRRP, mạng sẽ trỏ IP 99 vào máy A. Nếu máy A chết, máy B lập tức giật lấy cái IP 99 đó. Khách hàng chỉ cần nhớ IP 99, không cần biết máy A hay B đang chạy.
 
 1. **Global DNS Failover (Route 53 / Cloudflare)**: The outermost layer of resilience. You host Datacenter A (Primary) in US-East and Datacenter B (Passive) in EU-West. AWS Route 53 continually executes active Health Checks against US-East. If a hurricane destroys US-East, Route 53 dynamically updates the DNS `A` records to point `api.example.com` directly to the EU-West IP addresses. Traffic fails over globally.
 2. **Stateful Failover (Redis Sentinel / Patroni for PostgreSQL)**: RDBMS failover cannot rely solely on Load Balancers; it requires electing a new "Master" to accept Writes. Tools like Redis Sentinel act as a cluster of intelligent Watchdogs. If the Master dies, the Sentinels use a Quorum vote to agree it's dead, explicitly promote a specific Slave to Master, and then publish the new Master's IP address to the application code so it can update its connection pool dynamically.
@@ -124,30 +109,20 @@ Visualizing an App Server failure behind a Load Balancer.
 
 ### Best Practices
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Failback (Chuyển ngược lại) phải làm bằng tay**: Khi máy A chết, tự động Failover sang máy B là đúng. NHƯNG, khi máy A sống lại, TUYỆT ĐỐI KHÔNG được tự động Failback (Chuyển từ B về A). Máy A vừa khởi động lại, còn đang rất yếu (chưa nạp cache, phần cứng chưa ổn định), nếu dội 100% traffic về nó, nó sẽ chết tiếp (Flapping). Việc đưa máy A vào lưới điện trở lại phải do Kỹ sư tự tay gõ lệnh sau khi đã kiểm tra kỹ lưỡng.
-2. **Luôn chạy thử Failover (Drills)**: Đừng tin vào Code Failover trừ khi bạn đã thấy nó chạy. 90% hệ thống CÓ CAI ĐẶT Failover, nhưng khi sự cố thật xảy ra thì Failover bị lỗi (Do cấu hình sai IP, sai Password, Firewall chặn). Phải định kỳ 6 tháng 1 lần chủ động tắt máy chủ để test Failover.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Failback (Chuyển ngược lại) phải làm bằng tay**: Khi máy A chết, tự động Failover sang máy B là đúng. NHƯNG, khi máy A sống lại, TUYỆT ĐỐI KHÔNG được tự động Failback (Chuyển từ B về A). Máy A vừa khởi động lại, còn đang rất yếu (chưa nạp cache, phần cứng chưa ổn định), nếu dội 100% traffic về nó, nó sẽ chết tiếp (Flapping). Việc đưa máy A vào lưới điện trở lại phải do Kỹ sư tự tay gõ lệnh sau khi đã kiểm tra kỹ lưỡng.
+> 2. **Luôn chạy thử Failover (Drills)**: Đừng tin vào Code Failover trừ khi bạn đã thấy nó chạy. 90% hệ thống CÓ CAI ĐẶT Failover, nhưng khi sự cố thật xảy ra thì Failover bị lỗi (Do cấu hình sai IP, sai Password, Firewall chặn). Phải định kỳ 6 tháng 1 lần chủ động tắt máy chủ để test Failover.
 
 1. **Automate Failover, but Manual Failback**: A critical operational rule. If Node A (Primary) panics, automated failover perfectly routes traffic to Node B (Secondary). However, when Node A eventually reboots and comes back online, you MUST NOT automatically Failback (transfer Primary status back to Node A). Node A's cache is completely cold, and the hardware might still be unstable. An automated failback will likely instantly crash Node A again, creating an infinite Ping-Pong loop of downtime. Failback must be a manual, calculated operational procedure executed during off-peak hours.
 2. **Continuous Failover Drills (Game Days)**: The absolute worst time to find out your automated Failover script has a typo is at 3:00 AM during a real outage. Configuration drift is real: someone updated a firewall rule 3 months ago that accidentally blocks the VRRP heartbeat protocol. You must actively execute "Game Days" (Chaos Engineering) where you intentionally terminate the Primary Database in Production. If the business survives, you have HA. If it drops, you fix the script.
 
 ### Common Pitfalls
 
-<details>
-<summary>🇻🇳 <b>Hiển thị bản dịch Tiếng Việt</b></summary>
-<br>
-
-1. **Hội chứng Split-Brain (Đa nhân cách)**: Máy A (Chính) và Máy B (Phụ). Mạng ở giữa bị đứt. Máy B tưởng máy A đã chết, nên B tự xưng làm Máy Chính. Thực ra A chưa chết, A vẫn xưng làm Máy Chính. Giao diện Load Balancer dội 50% khách vào A, 50% khách vào B. Dữ liệu bị ghi đè nát bét (Tài khoản ông A vừa mất tiền ở máy A, vừa có tiền ở máy B).
-   - *Cách giải quyết (Quorum)*: Bắt buộc phải có thêm máy C (Người phân xử). Khi đứt mạng, máy nào được máy C bầu chọn (2 phiếu) thì mới được làm Chính. Ai có 1 phiếu thì phải tự nguyện khóa mồm lại.
-2. **Failover Cascading (Chết chùm)**: Hệ thống bình thường cần 5 máy chủ để chạy mượt. Bạn có 1 máy dự phòng (Tổng 6 máy). Sự cố xảy ra làm CHÁY 2 máy. 4 máy còn lại phải gồng gánh 100% lượng khách. Vì quá tải, 4 máy kia chạy được 10 phút rồi cũng bốc khói nổ tung nốt.
-   - *Cách giải quyết*: Failover phải đi kèm với Auto-Scaling (Tự động thuê thêm Server). Và phải dùng **Rate Limiting** để chặn bớt khách lại, bảo vệ các máy chủ sống sót khỏi bị đè chết.
-
-</details>
+> [!NOTE]- Vietnamese Translation
+> 1. **Hội chứng Split-Brain (Đa nhân cách)**: Máy A (Chính) và Máy B (Phụ). Mạng ở giữa bị đứt. Máy B tưởng máy A đã chết, nên B tự xưng làm Máy Chính. Thực ra A chưa chết, A vẫn xưng làm Máy Chính. Giao diện Load Balancer dội 50% khách vào A, 50% khách vào B. Dữ liệu bị ghi đè nát bét (Tài khoản ông A vừa mất tiền ở máy A, vừa có tiền ở máy B).
+>    - *Cách giải quyết (Quorum)*: Bắt buộc phải có thêm máy C (Người phân xử). Khi đứt mạng, máy nào được máy C bầu chọn (2 phiếu) thì mới được làm Chính. Ai có 1 phiếu thì phải tự nguyện khóa mồm lại.
+> 2. **Failover Cascading (Chết chùm)**: Hệ thống bình thường cần 5 máy chủ để chạy mượt. Bạn có 1 máy dự phòng (Tổng 6 máy). Sự cố xảy ra làm CHÁY 2 máy. 4 máy còn lại phải gồng gánh 100% lượng khách. Vì quá tải, 4 máy kia chạy được 10 phút rồi cũng bốc khói nổ tung nốt.
+>    - *Cách giải quyết*: Failover phải đi kèm với Auto-Scaling (Tự động thuê thêm Server). Và phải dùng **Rate Limiting** để chặn bớt khách lại, bảo vệ các máy chủ sống sót khỏi bị đè chết.
 
 1. **The Split-Brain Catastrophe**: The most feared scenario in Database failover. Node A (Active) and Node B (Passive) are communicating via a heartbeat cable. Someone unplugs the heartbeat cable. Node B stops receiving heartbeats, assumes Node A is dead, and promotes itself to Active. However, Node A is perfectly healthy and is still receiving internet traffic. You now have TWO Active Masters independently mutating data without syncing. The database is permanently corrupted.
    - *The Fix (Quorum / STONITH)*: Never use a 2-node cluster for stateful failover. You MUST have a 3rd Node (An Arbiter or Witness). Failover requires a strict Quorum ($N/2 + 1$ votes). If the heartbeat cable breaks, Node A and Node B cannot talk. But Node A can talk to the Arbiter (2 votes). Node A stays Active. Node B only has 1 vote, so it mathematically demotes itself, preventing Split-Brain.
@@ -157,6 +132,6 @@ Visualizing an App Server failure behind a Load Balancer.
 
 ## Related Topics
 
-- For how to prevent the Split-Brain scenario, read about Quorum in **[Consensus Algorithms](../distributed-system/consensus.md)**.
-- For managing traffic when the remaining servers are overloaded, use **[Rate Limiting](../scalability/rate-limiting.md)**.
-- For moving traffic globally across countries, explore **[Disaster Recovery](./disaster-recovery.md)**.
+- For how to prevent the Split-Brain scenario, read about Quorum in **[[consensus|Consensus Algorithms]]**.
+- For managing traffic when the remaining servers are overloaded, use **[[rate-limiting]]**.
+- For moving traffic globally across countries, explore **[[disaster-recovery]]**.
