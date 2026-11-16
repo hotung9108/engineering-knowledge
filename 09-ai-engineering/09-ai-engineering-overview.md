@@ -47,10 +47,13 @@ graph TD
 | Subsection | Files | Mô tả |
 |---|---|---|
 | [01 ML Fundamentals](./01-ml-fundamentals/) | Concepts, Preprocessing, Evaluation | Supervised/Unsupervised/RL, Feature engineering |
-| [02 Deep Learning](./02-deep-learning/) | Neural Networks, NLP, Computer Vision | Architectures, Transformer, BERT, GPT |
+| [02 Deep Learning & Computer Vision](./02-deep-learning/) | [[speckle-filtering|SAR Speckle Filtering]], CNNs, ViT | Architectures, Remote Sensing, Image Despeckling |
 | [03 LLM Engineering](./03-llm-engineering/) | Fundamentals, Prompting, RAG, Fine-tuning, Agents | Large Language Model mastery |
 | [04 MLOps](./04-mlops/) | Pipeline, Serving, Monitoring, Experiment tracking | ML operations & deployment |
 | [05 AI Integration](./05-ai-integration/) | API design, Vector databases, Production | AI in production systems |
+
+### Chuyên đề Computer Vision & Viễn thám (Remote Sensing)
+- **[[speckle-filtering|SAR Speckle Noise & Despeckling Filter Taxonomy]]**: Khảo cứu toàn diện 10 bộ lọc nhiễu đốm hạt radar SAR (Mean, Median, Lee, Refined Lee, Frost, Kuan, Gamma-MAP, SRAD, Wavelet, SAR-BM3D).
 
 ---
 

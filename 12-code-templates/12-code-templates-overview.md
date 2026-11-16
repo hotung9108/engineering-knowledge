@@ -54,6 +54,12 @@ module: "12-code-templates"
 | [Kubernetes](./devops/kubernetes/) | K8s manifest templates | Kubernetes |
 | [Terraform](./devops/terraform/) | Infrastructure modules | Terraform |
 
+### Image Processing & Computer Vision
+
+| Template | Mô tả | Stack |
+|---|---|---|
+| [[sar_despeckling_suite|SAR Despeckling Suite]] | Bộ 6 thuật toán khử nhiễu đốm hạt radar (Lee, Frost, SRAD, v.v.) kèm đo lường ENL, EPI, SSI | Python + NumPy + SciPy |
+
 ### Monitoring
 
 | Template | Mô tả | Stack |

@@ -151,3 +151,4 @@ __global__ void multiply_matrices(float* A, float* B, float* C) {
 
 - To understand how the Operating System orchestrates CPU cores, see **[[process-thread|Process vs Thread]]**.
 - To understand how the GPU/CPU physically fetch data, review **[[cpu-cache-ram|CPU, Cache, and RAM]]**.
+- For real-world massive 2D/3D tensor convolution and iterative PDE benchmarks on GPU vs CPU, explore **[[speckle-filtering|SAR Speckle Noise & Despeckling Filter Taxonomy]]**.
